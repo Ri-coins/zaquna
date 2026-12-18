@@ -19,9 +19,6 @@ a{color:inherit}
 .logo span{color:#f97316}
 .logo:after{content:"";position:absolute;left:44%;right:2px;bottom:0;height:6px;background:#f97316;border-radius:50%;transform:rotate(-2deg)}
 .spacer{flex:1}
-.premium{border:0;background:#ffe7c7;color:#241a0d;border-radius:999px;padding:14px 22px;font-size:17px;font-weight:750;cursor:pointer;display:flex;gap:9px;align-items:center;box-shadow:0 4px 16px rgba(249,115,22,.12)}
-.premium .crown{color:#f59e0b;font-size:21px;line-height:1}
-.avatar{width:56px;height:56px;border:0;border-radius:50%;background:#ffe7c7;cursor:pointer;display:grid;place-items:center;font-size:27px;color:#191410}
 .searchToggle{width:42px;height:42px;flex:0 0 42px;border:1px solid #f3e3cb;border-radius:50%;background:#fff;color:#191410;font-size:21px;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 16px rgba(120,72,20,.10)}
 .searchToggle.on{background:#f97316;color:#fff;border-color:#f97316}
 .search{margin-top:12px;display:none;align-items:center;background:#fff;border-radius:999px;padding:4px 4px 4px 18px;box-shadow:0 8px 28px rgba(120,72,20,.10);border:1px solid #f3e3cb}
@@ -65,7 +62,7 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 .bottomnav button.on{color:#f97316}
 .bottomnav button.on:after{content:"";width:30px;height:3px;border-radius:99px;background:#f97316}
 @media(max-width:640px){
- .top{padding:12px 14px 8px}.logo{font-size:34px}.premium{padding:11px 14px;font-size:14px}.avatar{width:44px;height:44px}.searchToggle{width:40px;height:40px;flex-basis:40px}
+ .top{padding:12px 14px 8px}.logo{font-size:34px}.searchToggle{width:40px;height:40px;flex-basis:40px}
  .search button{width:40px;height:40px;flex-basis:40px;font-size:17px}.search input{font-size:16px}
  .grid{gap:12px;padding:10px 12px 20px}.col{gap:12px}.card{border-radius:22px}
  .heart{width:42px;height:42px}.dl{padding:9px 14px;font-size:14px;left:10px;bottom:10px}.dots{right:10px;bottom:10px;width:40px;height:40px}
@@ -75,8 +72,6 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 <header class="top">
  <div class="row1">
   <div class="logo">Za<span>quna</span></div><div class="spacer"></div>
-  <button class="premium" onclick="goSection('about')"><span class="crown">♛</span> Premium</button>
-  <button class="avatar" aria-label="Profile" onclick="goSection('about')">●</button>
   <button class="searchToggle" id="searchToggle" aria-label="Open search" aria-expanded="false" title="Search" onclick="toggleSearch()">⌕</button>
  </div>
  <div class="search" id="searchBar"><input id="q" placeholder="Search · খুঁজুন · खोजें · تلاش کریں · ابحث" aria-label="Search wallpapers" enterkeyhint="search"><button aria-label="Search" title="Search" onclick="resetRender()">⌕</button></div>
