@@ -32,10 +32,10 @@ a{color:inherit}
 .chip{white-space:nowrap;border:0;background:#ffedd5;color:#241a0d;border-radius:999px;padding:15px 24px;cursor:pointer;font-weight:700;font-size:17px;text-transform:capitalize;display:flex;gap:9px;align-items:center}
 .chip.on{background:#f97316;color:#fff;box-shadow:0 8px 20px rgba(249,115,22,.35)}
 .count{max-width:1500px;margin:2px auto 0;padding:4px 20px;color:#8a7a66;font-weight:650;font-size:14px}
-.grid{display:flex;gap:16px;align-items:flex-start;padding:12px 18px 24px;max-width:1500px;margin:auto}
-.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:16px}
-.card{margin:0;border-radius:26px;overflow:hidden;cursor:pointer;position:relative;background:#f3e3cb;box-shadow:0 8px 24px rgba(90,55,10,.13);content-visibility:auto;contain-intrinsic-size:auto 320px}
-.card img{width:100%;height:auto;display:block;opacity:0;transition:opacity .35s;background:linear-gradient(110deg,#f3e3cb 30%,#fff3e2 50%,#f3e3cb 70%)}
+.grid{display:flex;gap:14px;align-items:flex-start;padding:10px 16px 24px;max-width:1500px;margin:auto}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:14px}
+.card{margin:0;border-radius:22px;overflow:hidden;cursor:pointer;position:relative;background:#f3e3cb;box-shadow:0 6px 18px rgba(90,55,10,.12);flex:none;width:100%}
+.card img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s;background:linear-gradient(110deg,#f3e3cb 30%,#fff3e2 50%,#f3e3cb 70%)}
 .card img.loaded{opacity:1}
 .badge{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;z-index:3;backdrop-filter:blur(4px)}
 .heart{position:absolute;top:12px;right:12px;z-index:3;width:46px;height:46px;border:0;border-radius:50%;background:rgba(30,20,10,.55);color:#fff;font-size:23px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px)}
@@ -52,7 +52,7 @@ input,select,textarea{width:100%;padding:13px;border:1.5px solid #ecd9bd;border-
 #preview{max-width:220px;border-radius:16px;display:none;margin:12px auto}
 .btn{background:#191410;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}
 .btn.orange{background:#f97316}
-dialog{border:0;border-radius:26px;padding:0;max-width:min(1100px,96vw);width:1100px;max-height:94dvh;overflow-y:auto;background:#fff8ee;overscroll-behavior:contain;scrollbar-width:thin}.viewer{position:relative;background:#111}.viewer img{display:block;width:100%;height:min(88dvh,100%);object-fit:contain;background:#111}.vbtn{position:absolute;z-index:5;border:0;cursor:pointer;width:46px;height:46px;border-radius:50%;background:rgba(20,14,8,.62);color:#fff;font-size:22px;display:grid;place-items:center;backdrop-filter:blur(6px)}.vclose{top:14px;left:14px}.vfull{top:14px;right:14px}.vprev{left:12px;top:50%;transform:translateY(-50%)}.vnext{right:12px;top:50%;transform:translateY(-50%)}.vbar{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:34px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));display:flex;gap:10px;align-items:end;justify-content:space-between;pointer-events:none}.vbar b{font-size:17px;line-height:1.3}.vbar small{opacity:.85}.vacts{display:flex;gap:8px;pointer-events:auto}.vacts a,.vacts button{border:0;cursor:pointer;background:#f97316;color:#fff;border-radius:999px;padding:11px 16px;font-weight:800;text-decoration:none;font-size:15px;white-space:nowrap}.vacts button{background:rgba(255,255,255,.92);color:#191410}.viewer.hideui .vbtn,.viewer.hideui .vbar{opacity:0;pointer-events:none}.vbtn,.vbar{transition:opacity .2s}@media(max-width:700px){dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}.viewer img{height:100dvh}.modal{display:block}.side{padding:18px}}dialog::backdrop{background:rgba(20,12,4,.78)}.related{padding:8px 18px 26px}.related h3{margin:10px 2px 14px;font-size:22px}.relgrid{columns:3;column-gap:14px}.relgrid .card,.relgrid .ad{break-inside:avoid;margin-bottom:14px}#relSentinel{height:2px}.relLoading{text-align:center;color:#8a7a66;font-weight:650;min-height:24px}@media(max-width:700px){.relgrid{columns:2;column-gap:10px}.related{padding:6px 12px 22px}}
+dialog{border:0;border-radius:26px;padding:0;max-width:min(1100px,96vw);width:1100px;max-height:94dvh;overflow-y:auto;background:#fff8ee;overscroll-behavior:contain;scrollbar-width:thin}.viewer{position:relative;background:#111}.viewer img{display:block;width:100%;height:min(88dvh,100%);object-fit:contain;background:#111}.vbtn{position:absolute;z-index:5;border:0;cursor:pointer;width:46px;height:46px;border-radius:50%;background:rgba(20,14,8,.62);color:#fff;font-size:22px;display:grid;place-items:center;backdrop-filter:blur(6px)}.vclose{top:14px;left:14px}.vfull{top:14px;right:14px}.vprev{left:12px;top:50%;transform:translateY(-50%)}.vnext{right:12px;top:50%;transform:translateY(-50%)}.vbar{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:34px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));display:flex;gap:10px;align-items:end;justify-content:space-between;pointer-events:none}.vbar b{font-size:17px;line-height:1.3}.vbar small{opacity:.85}.vacts{display:flex;gap:8px;pointer-events:auto}.vacts a,.vacts button{border:0;cursor:pointer;background:#f97316;color:#fff;border-radius:999px;padding:11px 16px;font-weight:800;text-decoration:none;font-size:15px;white-space:nowrap}.vacts button{background:rgba(255,255,255,.92);color:#191410}.viewer.hideui .vbtn,.viewer.hideui .vbar{opacity:0;pointer-events:none}.vbtn,.vbar{transition:opacity .2s}@media(max-width:700px){dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}.viewer img{height:100dvh}.modal{display:block}.side{padding:18px}}dialog::backdrop{background:rgba(20,12,4,.78)}.related{padding:8px 18px 26px}.related h3{margin:10px 2px 14px;font-size:22px}.relgrid{columns:3;column-gap:10px}.relgrid .card,.relgrid .ad{break-inside:avoid;margin-bottom:10px}#relSentinel{height:2px}.relLoading{text-align:center;color:#8a7a66;font-weight:650;min-height:24px}@media(max-width:700px){.relgrid{columns:2;column-gap:8px}.relgrid .card,.relgrid .ad{margin-bottom:8px}.related{padding:6px 12px 22px}}
 .modal{display:grid;grid-template-columns:1fr 330px}@media(max-width:700px){.modal{grid-template-columns:1fr}}
 .modal>img{width:100%;height:100%;max-height:88dvh;object-fit:contain;background:#111}.side{padding:22px}.side .btn{margin:6px 4px 6px 0}
 footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
@@ -67,7 +67,7 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 @media(max-width:640px){
  .top{padding:12px 14px 8px}.logo{font-size:34px}.searchToggle{width:40px;height:40px;flex-basis:40px}
  .search button{width:40px;height:40px;flex-basis:40px;font-size:17px}.search input{font-size:16px}
- .grid{gap:12px;padding:10px 12px 20px}.col{gap:12px}.card{border-radius:22px}
+ .grid{gap:8px;padding:8px 8px 20px}.col{gap:8px}.card{border-radius:18px}
  .heart{width:42px;height:42px}.dl{padding:9px 14px;font-size:14px;left:10px;bottom:10px}.dots{right:10px;bottom:10px;width:40px;height:40px}
  .chip{padding:13px 19px;font-size:15px}
 }
@@ -315,18 +315,21 @@ function columnCount(){const w=innerWidth;return w>=1400?5:w>=1050?4:w>=700?3:2}
 function buildColumns(){const n=columnCount();$("grid").innerHTML="";cols=[];colHeights=Array(n).fill(0);
  for(let i=0;i<n;i++){const d=document.createElement("div");d.className="col";$("grid").appendChild(d);cols.push(d)}}
 function shortestColumn(){let m=0;for(let i=1;i<colHeights.length;i++)if(colHeights[i]<colHeights[m])m=i;return m}
-function addToMasonry(el,estimatedHeight){const c=shortestColumn();cols[c].appendChild(el);colHeights[c]+=estimatedHeight+0.04}
+function addToMasonry(el,estimatedHeight){const c=shortestColumn();cols[c].appendChild(el);colHeights[c]+=estimatedHeight+0.05}
 const seenObserver=("IntersectionObserver" in window)?new IntersectionObserver(es=>{
  for(const e of es)if(e.isIntersecting){seenObserver.unobserve(e.target);markSeen(e.target.dataset.pid);}
 },{threshold:0.35}):null;
-function cardElement(p,i){const w=p.w||736,h=p.h||1312;
- const el=document.createElement("article");el.className="card";el.title=p.title;el.dataset.pid=p.id;
+function displayRatio(p){let x=0;const id=p.id||"";for(let k=0;k<id.length;k++)x=(x*31+id.charCodeAt(k))>>>0;
+ const ratios=[0.82,1.0,1.18,1.34,1.5,1.78,1.25,1.62,0.95,1.42];
+ return ratios[x%ratios.length]}
+function cardElement(p,i){const w=p.w||736,h=p.h||1312,r=displayRatio(p);
+ const el=document.createElement("article");el.className="card";el.title=p.title;el.dataset.pid=p.id;el.style.aspectRatio="1/"+r;
  if(seenObserver)seenObserver.observe(el);
  el.onclick=()=>openPhoto(p.id);
  const eager=i<6,saved=savedSet.has(p.id);
  el.innerHTML=`<span class="badge">AI</span>
  <button class="heart${saved?" saved":""}" aria-label="Save photo">${saved?"♥":"♡"}</button>
- <img ${eager?`src="${esc(p.file)}" fetchpriority="high"`:`data-src="${esc(p.file)}"`} loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" style="aspect-ratio:${w}/${h}" alt="${esc(p.title)} — ${esc(p.category)} photo free download">
+ <img ${eager?`src="${esc(p.file)}" fetchpriority="high"`:`data-src="${esc(p.file)}"`} loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" style="object-position:center ${["model","fashion","portrait","dp","mehndi"].includes(p.category)?"24%":"50%"}" alt="${esc(p.title)} — ${esc(p.category)} photo free download">
  <a class="dl" href="${esc(p.file)}" download="zaquna-${esc(p.id)}.webp">⬇ Download</a>
  <button class="dots" aria-label="Photo details">•••</button>`;
  el.querySelector(".heart").onclick=e=>{e.stopPropagation();const b=e.currentTarget;
@@ -349,7 +352,7 @@ function appendBatch(count=BATCH){if(appending||shown>=filtered.length){updateMo
  appending=true;requestAnimationFrame(()=>{const end=Math.min(filtered.length,shown+count);
  for(let i=shown;i<end;i++){
   if(i&&i%24===0)addToMasonry(adElement(),12/9);
-  const p=filtered[i];addToMasonry(cardElement(p,i),(p.h||1312)/(p.w||736));
+  const p=filtered[i];addToMasonry(cardElement(p,i),displayRatio(p));
  }
  shown=end;appending=false;updateMoreUI();});}
 function resetRender(){
