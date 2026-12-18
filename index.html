@@ -51,9 +51,44 @@ input,select,textarea{width:100%;padding:13px;border:1.5px solid #ecd9bd;border-
 #preview{max-width:220px;border-radius:16px;display:none;margin:12px auto}
 .btn{background:#191410;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}
 .btn.orange{background:#f97316}
-dialog{border:0;border-radius:26px;padding:0;max-width:min(1100px,96vw);width:1100px;max-height:94dvh;overflow-y:auto;background:#ffffff;overscroll-behavior:contain;scrollbar-width:thin}.viewer{position:relative;background:#111}.viewer img{display:block;width:100%;height:min(88dvh,100%);object-fit:contain;background:#111}.vbtn{position:absolute;z-index:5;border:0;cursor:pointer;width:46px;height:46px;border-radius:50%;background:rgba(20,14,8,.62);color:#fff;font-size:22px;display:grid;place-items:center;backdrop-filter:blur(6px)}.vclose{top:14px;left:14px}.vfull{top:14px;right:14px}.vprev{left:12px;top:50%;transform:translateY(-50%)}.vnext{right:12px;top:50%;transform:translateY(-50%)}.vbar{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:34px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));display:flex;gap:10px;align-items:end;justify-content:space-between;pointer-events:none}.vbar b{font-size:17px;line-height:1.3}.vbar small{opacity:.85}.vacts{display:flex;gap:8px;pointer-events:auto}.vacts a,.vacts button{border:0;cursor:pointer;background:#f97316;color:#fff;border-radius:999px;padding:11px 16px;font-weight:800;text-decoration:none;font-size:15px;white-space:nowrap}.vacts button{background:rgba(255,255,255,.92);color:#191410}.viewer.hideui .vbtn,.viewer.hideui .vbar{opacity:0;pointer-events:none}.vbtn,.vbar{transition:opacity .2s}@media(max-width:700px){dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}.viewer img{height:100dvh}.modal{display:block}.side{padding:18px}}dialog::backdrop{background:rgba(20,12,4,.78)}.related{padding:8px 18px 26px}.related h3{margin:10px 2px 14px;font-size:22px}.relgrid{columns:3;column-gap:6px}.relgrid .card,.relgrid .ad{break-inside:avoid;margin-bottom:6px}#relSentinel{height:2px}.relLoading{text-align:center;color:#8a7a66;font-weight:650;min-height:24px}@media(max-width:700px){.relgrid{columns:2;column-gap:6px}.relgrid .card,.relgrid .ad{margin-bottom:6px}.related{padding:2px 6px 22px}}
-.modal{display:grid;grid-template-columns:1fr 330px}@media(max-width:700px){.modal{grid-template-columns:1fr}}
-.modal>img{width:100%;height:100%;max-height:88dvh;object-fit:contain;background:#111}.side{padding:22px}.side .btn{margin:6px 4px 6px 0}
+dialog{border:0;border-radius:26px;padding:0;max-width:min(760px,100vw);width:760px;max-height:96dvh;overflow-y:auto;background:#ffffff;overscroll-behavior:contain;scrollbar-width:thin}
+.viewer{position:relative;background:#ffffff;padding:8px 8px 0}
+.viewer img{display:block;width:100%;height:auto;max-height:82dvh;object-fit:contain;background:#f4f4f4;border-radius:24px}
+.viewer:fullscreen{background:#000;padding:0;display:grid;place-items:center}
+.viewer:fullscreen img{max-height:100dvh;border-radius:0;background:#000}
+.vbtn{position:absolute;z-index:5;border:0;cursor:pointer;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.94);color:#111;font-size:21px;display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.18);transition:opacity .2s}
+.vclose{top:18px;left:18px}.vfull{top:18px;right:18px}
+.vprev{left:16px;top:50%;transform:translateY(-50%)}.vnext{right:16px;top:50%;transform:translateY(-50%)}
+.viewer.hideui .vbtn{opacity:0;pointer-events:none}
+.detail{background:#ffffff;padding:14px 18px 6px}
+.actbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.actbtn{border:0;cursor:pointer;background:#f3f3f3;color:#111;border-radius:999px;padding:11px 16px;font-weight:750;font-size:15px;display:inline-flex;gap:7px;align-items:center;text-decoration:none;font-family:inherit}
+.actbtn:active{transform:scale(.97)}
+.actbtn .cnt{font-weight:800}
+.savebtn{margin-left:auto;background:#e60023;color:#fff;padding:12px 26px;font-weight:850}
+.savebtn.saved{background:#111111}
+.dlbtn{background:#f97316;color:#fff}
+.detail h2{margin:16px 0 4px;font-size:24px;line-height:1.25;color:#111}
+.detail .dmeta{margin:0;color:#5f5f5f;font-size:15px}
+.detail .dtags{margin:6px 0 0;color:#767676;font-size:14px;line-height:1.5}
+.detail .ailabel{margin:10px 0 0;color:#767676;font-size:13px}
+.detail .pagelink{display:inline-block;margin-top:10px;color:#111;font-weight:700;font-size:14px}
+.comments{margin-top:20px;border-top:1px solid #eeeeee;padding-top:16px}
+.comments h3{margin:0 0 4px;font-size:19px;color:#111}
+.comments .cnote{margin:0 0 12px;color:#767676;font-size:13px}
+.clist{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.citem{background:#f7f7f7;border-radius:16px;padding:10px 14px;color:#111;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.citem small{display:block;color:#8a8a8a;font-size:12px;margin-top:4px}
+.cempty{color:#8a8a8a;font-size:14px;margin:0}
+.cform{display:flex;gap:8px;align-items:center}
+.cform input{flex:1;margin:0;border:1.5px solid #e5e5e5;background:#fff}
+.cform button{flex:none;border:0;cursor:pointer;background:#111;color:#fff;border-radius:999px;padding:13px 20px;font-weight:800;font-family:inherit}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,80px);z-index:200;background:#111;color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;box-shadow:0 12px 32px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:transform .3s ease,opacity .3s ease;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:700px){dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}.viewer{padding:6px 6px 0}.viewer img{border-radius:20px;max-height:78dvh}.detail{padding:12px 14px 4px}.actbtn{padding:10px 13px;font-size:14px}.savebtn{padding:11px 22px}}
+dialog::backdrop{background:rgba(20,12,4,.78)}
+.related{padding:10px 18px 26px;background:#ffffff}.related h3{margin:10px 2px 14px;font-size:22px;color:#111}.relgrid{columns:3;column-gap:6px}.relgrid .card,.relgrid .ad{break-inside:avoid;margin-bottom:6px}#relSentinel{height:2px}.relLoading{text-align:center;color:#8a7a66;font-weight:650;min-height:24px}
+@media(max-width:700px){.relgrid{columns:2;column-gap:6px}.relgrid .card,.relgrid .ad{margin-bottom:6px}.related{padding:6px 6px 22px}}
 footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 .bottomnav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;transform:translateX(-50%);transition:transform .32s ease,opacity .32s ease;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.16);display:flex;gap:2px;padding:5px;border:1px solid rgba(0,0,0,.07)}
 .bottomnav.hide{transform:translate(-50%,calc(100% + 24px));opacity:0;pointer-events:none}
@@ -96,19 +131,32 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 <p>AI-generated images carry an <b>AI</b> label for transparency. Download free for personal use; check each photo before commercial use. No celebrity, logo or trademark images are published.</p></section>
 
 <dialog id="dlg"><div class="viewer" id="viewer"><img id="dimg" alt="">
-<button class="vbtn vclose" aria-label="Close" onclick="dlg.close()">✕</button>
+<button class="vbtn vclose" aria-label="Close" onclick="dlg.close()">←</button>
 <button class="vbtn vfull" aria-label="Fullscreen" onclick="toggleFull()">⛶</button>
 <button class="vbtn vprev" aria-label="Previous photo" onclick="stepPhoto(-1)">‹</button>
 <button class="vbtn vnext" aria-label="Next photo" onclick="stepPhoto(1)">›</button>
-<div class="vbar"><div><b id="vtitle"></b><br><small id="vcount"></small></div>
-<div class="vacts"><a id="vdl" download>⬇ Download</a><button onclick="sharePhoto()">Share</button></div></div></div>
-<div class="modal"><div class="side">
-<h2 id="dtitle"></h2><p id="dmeta"></p><p id="dtags"></p>
-<a class="btn orange" id="ddl" download>⬇ Download free</a>
-<button class="btn" onclick="sharePhoto()">Share</button>
-<a class="btn" id="dpage" href="#">Open photo page</a>
-<div class="ad" style="aspect-ratio:auto;padding:22px;margin-top:16px">Ad space<small>Photo-size ad</small></div>
-<p><small>AI-generated image — labelled for transparency.</small></p></div></div><div class="related"><h3>More like this</h3><div class="relgrid" id="relGrid"></div><div id="relSentinel" aria-hidden="true"></div><p class="relLoading" id="relLoading" role="status"></p></div></dialog>
+</div>
+<div class="detail">
+<div class="actbar">
+<button class="actbtn" id="commentBtn" onclick="focusComment()" aria-label="Comment">💬 Comment <span class="cnt" id="commentCount"></span></button>
+<button class="actbtn" onclick="sharePhoto()" aria-label="Share">↗ Share</button>
+<a class="actbtn dlbtn" id="ddl" download>⬇ Download</a>
+<button class="actbtn savebtn" id="saveBtn" onclick="toggleSave()">Save</button>
+</div>
+<h2 id="dtitle"></h2>
+<p class="dmeta" id="dmeta"></p>
+<p class="dtags" id="dtags"></p>
+<p class="ailabel">AI photo · AI-generated image — labelled for transparency.</p>
+<a class="pagelink" id="dpage" href="#">Open photo page</a>
+<div class="comments" id="comments">
+<h3>Comments</h3>
+<p class="cnote">Comments are saved on this device only for now.</p>
+<div class="clist" id="commentList"></div>
+<div class="cform"><input id="commentInput" maxlength="300" placeholder="Add a comment" aria-label="Add a comment" enterkeyhint="send"><button onclick="postComment()">Post</button></div>
+</div>
+</div>
+<div class="related"><h3>More to explore</h3><div class="relgrid" id="relGrid"></div><div id="relSentinel" aria-hidden="true"></div><p class="relLoading" id="relLoading" role="status"></p></div></dialog>
+<div class="toast" id="toast" role="status"></div>
 
 <footer><nav id="catLinks" aria-label="Photo categories" style="display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;max-width:900px;margin:0 auto 14px;text-transform:capitalize"></nav>© 2026 Zaquna · zaquna.online · Free photo library<br><a href="#report">Report / DMCA</a></footer>
 
@@ -418,7 +466,7 @@ function appendRelated(){
   grid.appendChild(cardElement(relList[i],i));
  }
  relShown=end;
- $("relLoading").textContent=relShown<relList.length?"Scroll for more like this…":"You reached the end";}
+ $("relLoading").textContent=relShown<relList.length?"Scroll for more to explore…":"You reached the end";}
 function renderRelated(){
  relList=relatedFor(current);relShown=0;$("relGrid").innerHTML="";appendRelated();}
 if("IntersectionObserver" in window){
@@ -433,15 +481,16 @@ $("dlg").addEventListener("close",clearPhotoParam);
 function openPhoto(id){const next=photos.find(p=>p.id==id);if(!next)return;
  if(current&&current.id!==next.id)relVisited.add(current.id);
  current=next;relVisited.add(current.id);
- $("dimg").src=current.file;$("dimg").alt=current.title;$("dtitle").textContent=current.title;
- $("dmeta").textContent=current.category+" · "+(current.w||"")+"×"+(current.h||"")+" · free download";
+ $("dimg").src=current.file;$("dimg").alt=current.title;
+ if(current.w&&current.h)$("dimg").style.aspectRatio=current.w+"/"+current.h;
+ $("viewer").classList.remove("hideui");
+ $("dtitle").textContent=current.title;
+ const vi=filtered.findIndex(p=>p.id===current.id);
+ $("dmeta").textContent=(vi>=0?(vi+1)+" / "+filtered.length+" · ":"")+current.category+" · "+(current.w||"")+"×"+(current.h||"")+" · free download";
  $("dtags").textContent=(current.tags||[]).map(t=>"#"+t).join(" ");
  $("ddl").href=current.file;$("ddl").download="zaquna-"+current.id+".webp";$("ddl").onclick=()=>signal(current,6);
- $("vdl").href=current.file;$("vdl").download="zaquna-"+current.id+".webp";$("vdl").onclick=()=>signal(current,6);
- $("vtitle").textContent=current.title;
- const vi=filtered.findIndex(p=>p.id===current.id);
- $("vcount").textContent=(vi>=0?(vi+1)+" / "+filtered.length+" · ":"")+current.category+" · AI photo";
  $("dpage").href="photo/"+current.id;signal(current,3);
+ renderSave();renderComments();
  if(!$("dlg").open)$("dlg").showModal();
  $("dlg").scrollTop=0;renderRelated();
  clearPhotoParam();}
@@ -458,8 +507,36 @@ $("viewer").addEventListener("touchend",e=>{if(touchX===null)return;
 $("dimg").addEventListener("click",()=>$("viewer").classList.toggle("hideui"));
 document.addEventListener("keydown",e=>{if(!$("dlg").open)return;
  if(e.key==="ArrowRight")stepPhoto(1);else if(e.key==="ArrowLeft")stepPhoto(-1);});
+/* ---- Viewer actions: Save + local comments (real, on-device only) ---- */
+let toastTimer=null;
+function showToast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600);}
+function renderSave(){if(!current)return;const b=$("saveBtn"),on=savedSet.has(current.id);
+ b.textContent=on?"Saved":"Save";b.classList.toggle("saved",on);
+ b.setAttribute("aria-pressed",on?"true":"false");}
+function toggleSave(){if(!current)return;
+ if(savedSet.has(current.id)){savedSet.delete(current.id);persistSaved();renderSave();showToast("Removed from Saved");}
+ else{savedSet.add(current.id);persistSaved();renderSave();signal(current,5);showToast("Saved");}
+ if(showSaved)resetRender();}
+function loadComments(){return loadJSON("zaquna_comments_v1",{})}
+function photoComments(){if(!current)return[];const all=loadComments();
+ return Array.isArray(all[current.id])?all[current.id]:[]}
+function renderComments(){const list=photoComments();
+ $("commentCount").textContent=list.length?list.length:"";
+ $("commentList").innerHTML=list.length?list.map(c=>
+  `<div class="citem">${esc(c.text)}<small>${esc(new Date(c.at).toLocaleString())}</small></div>`).join("")
+  :'<p class="cempty">No comments yet. Be the first to comment.</p>';}
+function focusComment(){$("comments").scrollIntoView({behavior:"smooth",block:"start"});
+ setTimeout(()=>$("commentInput").focus(),350);}
+function postComment(){if(!current)return;const inp=$("commentInput"),text=inp.value.trim();
+ if(!text){inp.focus();return}
+ const all=loadComments();if(!Array.isArray(all[current.id]))all[current.id]=[];
+ all[current.id].push({text:text.slice(0,300),at:new Date().toISOString()});
+ try{localStorage.setItem("zaquna_comments_v1",JSON.stringify(all))}catch(e){}
+ inp.value="";renderComments();signal(current,2);showToast("Comment posted");}
+$("commentInput").addEventListener("keydown",e=>{if(e.key==="Enter")postComment()});
 function sharePhoto(){const url=location.origin+"/photo/"+current.id;
- navigator.share?navigator.share({title:current.title+" — Zaquna",url}):navigator.clipboard.writeText(url).then(()=>alert("Link copied"))}
+ navigator.share?navigator.share({title:current.title+" — Zaquna",url}):navigator.clipboard.writeText(url).then(()=>showToast("Link copied"))}
 function report(){if(!$("rurl").value||!$("rreason").value){$("rstatus").textContent="URL and reason required.";return}
  const q2=JSON.parse(localStorage.getItem("zaquna_reports")||"[]");q2.push({url:$("rurl").value,reason:$("rreason").value,at:new Date().toISOString()});
  localStorage.setItem("zaquna_reports",JSON.stringify(q2));$("rstatus").textContent="✅ Report received. We review within 48 hours.";}
