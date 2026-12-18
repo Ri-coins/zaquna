@@ -71,7 +71,7 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
  <div class="row1">
   <div class="logo">Za<span>quna</span></div><div class="spacer"></div>
   <button class="premium" onclick="goSection('about')"><span class="crown">♛</span> Premium</button>
-  <button class="avatar" aria-label="Profile" onclick="goSection('upload')">●</button>
+  <button class="avatar" aria-label="Profile" onclick="goSection('about')">●</button>
  </div>
  <div class="search"><span class="mag">⌕</span><input id="q" placeholder="Search wallpapers..." aria-label="Search wallpapers"><button aria-label="Search" onclick="resetRender()">→</button></div>
  <nav class="chips" id="chips" aria-label="Categories"></nav>
@@ -83,18 +83,8 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 <p class="loading" id="loading" role="status"></p>
 <button class="more" id="moreBtn" onclick="more()">Load more photos</button>
 
-<section class="box" id="upload"><h2>Upload a photo</h2>
-<p>Only upload photos you own. Adult, copyrighted, celebrity, brand-logo and trademark images are not accepted. Every submission is scanned and enters a review queue before publishing. By submitting you confirm the photo is yours to share.</p>
-<div id="drop">Tap or drop your photo here<input type="file" id="file" accept="image/*" hidden></div>
-<img id="preview" alt="Upload preview">
-<label>Title<input id="utitle" placeholder="e.g. Sunset over the river"></label>
-<label>Category<select id="ucat"></select></label>
-<label>Tags<input id="utags" placeholder="sunset, river, nature"></label>
-<label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="uown" style="width:auto;margin-top:4px"> I own this photo and agree to the upload rules.</label>
-<button class="btn orange" onclick="queueUpload()">Submit for review</button><p id="ustatus"></p></section>
-
 <section class="box" id="report"><h2>Report / DMCA</h2>
-<p>Copyright or trademark owner? Send the photo URL and proof of ownership. We remove infringing content and repeat infringers lose upload access.</p>
+<p>Copyright or trademark owner? Send the photo URL and proof of ownership. We remove infringing content and repeat infringers are blocked.</p>
 <label>Photo URL<input id="rurl" placeholder="https://zaquna.online/…"></label>
 <label>Reason<textarea id="rreason" rows="3"></textarea></label>
 <button class="btn" onclick="report()">Send report</button><p id="rstatus"></p></section>
@@ -111,7 +101,7 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 <div class="ad" style="aspect-ratio:auto;padding:22px;margin-top:16px">Ad space<small>Photo-size ad</small></div>
 <p><small>AI-generated image — labelled for transparency.</small></p></div></div></dialog>
 
-<footer>© 2026 Zaquna · zaquna.online · Free photo library<br><a href="#upload">Upload</a> · <a href="#report">Report / DMCA</a></footer>
+<footer>© 2026 Zaquna · zaquna.online · Free photo library<br><a href="#report">Report / DMCA</a></footer>
 
 <nav class="bottomnav" aria-label="Main">
  <button id="navHome" class="on" onclick="navGo('home')"><span class="ic">⌂</span>Home</button>
@@ -130,7 +120,6 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const savedSet=new Set(JSON.parse(localStorage.getItem("zaquna_saved")||"[]"));
 function persistSaved(){localStorage.setItem("zaquna_saved",JSON.stringify([...savedSet]))}
 $("chips").innerHTML=CATS.map(c=>`<button class="chip${c=='all'?' on':''}" data-c="${c}">${ICONS[c]||""} ${c=='all'?'Trending':c=='dp'?'DP':c}</button>`).join("");
-$("ucat").innerHTML=CATS.slice(1).map(c=>`<option>${c}</option>`).join("");
 $("chips").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;showSaved=false;setNav("home");
  document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.c==cat));resetRender()};
 let searchTimer;$("q").oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(resetRender,150)};
@@ -210,7 +199,7 @@ function navGo(name){setNav(name);
   resetRender();scrollTo({top:0,behavior:"smooth"});}
  else if(name==="explore"){showSaved=false;resetRender();scrollTo({top:0,behavior:"smooth"});setTimeout(()=>$("q").focus(),350);}
  else if(name==="saved"){showSaved=true;resetRender();scrollTo({top:0,behavior:"smooth"});}
- else{goSection("upload");}}
+ else{goSection("about");}}
 function openPhoto(id){current=photos.find(p=>p.id==id);if(!current)return;
  $("dimg").src=current.file;$("dimg").alt=current.title;$("dtitle").textContent=current.title;
  $("dmeta").textContent=current.category+" · "+(current.w||"")+"×"+(current.h||"")+" · free download";
@@ -219,19 +208,6 @@ function openPhoto(id){current=photos.find(p=>p.id==id);if(!current)return;
  history.replaceState(null,"","?photo="+current.id);}
 function sharePhoto(){const url=location.origin+location.pathname+"?photo="+current.id;
  navigator.share?navigator.share({title:current.title+" — Zaquna",url}):navigator.clipboard.writeText(url).then(()=>alert("Link copied"))}
-let uploadData="";
-$("drop").onclick=()=>$("file").click();
-$("file").onchange=()=>readFile($("file").files[0]);
-$("drop").ondragover=e=>e.preventDefault();
-$("drop").ondrop=e=>{e.preventDefault();readFile(e.dataTransfer.files[0])};
-function readFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{uploadData=r.result;$("preview").src=uploadData;$("preview").style.display="block"};r.readAsDataURL(f)}
-function queueUpload(){
- if(!uploadData||!$("utitle").value.trim()){$("ustatus").textContent="Photo and title are required.";return}
- if(!$("uown").checked){$("ustatus").textContent="Please confirm you own this photo.";return}
- const queue=JSON.parse(localStorage.getItem("zaquna_upload_queue")||"[]");
- queue.push({title:$("utitle").value,category:$("ucat").value,tags:$("utags").value,status:"pending_review",at:new Date().toISOString()});
- localStorage.setItem("zaquna_upload_queue",JSON.stringify(queue));
- $("ustatus").textContent="✅ Submitted for review. Queue: "+queue.length+" photo(s).";}
 function report(){if(!$("rurl").value||!$("rreason").value){$("rstatus").textContent="URL and reason required.";return}
  const q2=JSON.parse(localStorage.getItem("zaquna_reports")||"[]");q2.push({url:$("rurl").value,reason:$("rreason").value,at:new Date().toISOString()});
  localStorage.setItem("zaquna_reports",JSON.stringify(q2));$("rstatus").textContent="✅ Report received. We review within 48 hours.";}
