@@ -111,8 +111,8 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 </nav>
 
 <script>
-const CATS=["all","nature","cars","abstract","dp","model","fashion","mehndi","portrait","islamic","amoled","animals","architecture","food","travel","space","flowers","city","ocean","mountains","interior","technology","sports","art"];
-const ICONS={all:"🔥",nature:"🌿",cars:"🚗",abstract:"▦",dp:"👤",model:"✨",fashion:"👗",mehndi:"🌿",portrait:"🖼",islamic:"🕌",amoled:"🌑",animals:"🐾",architecture:"🏛",food:"🍽",travel:"✈",space:"🚀",flowers:"🌸",city:"🏙",ocean:"🌊",mountains:"⛰",interior:"🛋",technology:"💻",sports:"⚽",art:"🎨"};
+const CATS=["all","nature","cars","abstract","dp","model","fashion","mehndi","portrait","islamic","amoled","animals","architecture","food","travel","space","flowers","city","ocean","mountains","interior","technology","sports","art","moon"];
+const ICONS={all:"🔥",nature:"🌿",cars:"🚗",abstract:"▦",dp:"👤",model:"✨",fashion:"👗",mehndi:"🌿",portrait:"🖼",islamic:"🕌",amoled:"🌑",animals:"🐾",architecture:"🏛",food:"🍽",travel:"✈",space:"🚀",flowers:"🌸",city:"🏙",ocean:"🌊",mountains:"⛰",interior:"🛋",technology:"💻",sports:"⚽",art:"🎨",moon:"🌙"};
 let photos=[],cat="all",current=null,shown=0,filtered=[],cols=[],colHeights=[],appending=false,showSaved=false;
 const BATCH=60;
 const $=id=>document.getElementById(id);
@@ -299,7 +299,7 @@ let searchTimer;$("q").oninput=()=>{clearTimeout(searchTimer);searchTimer=setTim
 $("q").onkeydown=e=>{if(e.key==="Enter")resetRender()};
 const params=new URLSearchParams(location.search); if(params.get('q'))$("q").value=params.get('q');
 async function load(){try{photos=await(await fetch("data.json")).json()}catch(e){photos=[]}
- $("statPhotos").textContent=photos.length.toLocaleString()+" photos in 22 categories, free download.";resetRender();}
+ $("statPhotos").textContent=photos.length.toLocaleString()+" photos in "+(CATS.length-1)+" categories, free download.";resetRender();}
 const lazyObserver=("IntersectionObserver" in window)?new IntersectionObserver(entries=>{
  for(const e of entries){if(!e.isIntersecting)continue;const img=e.target;lazyObserver.unobserve(img);
   img.onload=()=>img.classList.add("loaded");img.onerror=()=>img.classList.add("loaded");
