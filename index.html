@@ -78,7 +78,6 @@ dialog{border:0;border-radius:26px;padding:0;max-width:min(760px,100vw);width:76
 @keyframes floatheart{to{transform:translateY(-34px) scale(1.25);opacity:0}}
 .savebtn{margin-left:auto;background:#e60023;color:#fff;padding:12px 26px;font-weight:850}
 .savebtn.saved{background:#111111}
-.dlbtn{background:#f97316;color:#fff}
 .detail h2{margin:16px 0 4px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:#111111}
 .detail .dmeta{margin:0;color:#5f5f5f;font-size:14px;font-weight:500}
 .detail .dtags{margin:6px 0 0;color:#555555;font-size:14px;font-weight:500;line-height:1.55}
@@ -152,7 +151,6 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 <button class="actbtn likebtn" id="likeBtn" onclick="toggleLike()" aria-label="Like" aria-pressed="false"><span class="zheart" aria-hidden="true"><svg viewBox="0 0 24 22"><defs><linearGradient id="zheartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs><path fill="url(#zheartGrad)" d="M12 21C7 16.8 2.5 13.2 2.5 8.9 2.5 5.6 5 3.2 8 3.2c1.7 0 3.2.8 4 2 .8-1.2 2.3-2 4-2 3 0 5.5 2.4 5.5 5.7 0 4.3-4.5 7.9-9.5 12.1z"/></svg><b>Z</b></span><span id="likeLabel">Like</span></button>
 <button class="actbtn" id="commentBtn" onclick="focusComment()" aria-label="Comment">💬 Comment <span class="cnt" id="commentCount"></span></button>
 <button class="actbtn" onclick="sharePhoto()" aria-label="Share">↗ Share</button>
-<a class="actbtn dlbtn" id="ddl" download>⬇ Download</a>
 <button class="actbtn savebtn" id="saveBtn" onclick="toggleSave()">Save</button>
 </div>
 <h2 id="dtitle"></h2>
@@ -502,7 +500,6 @@ function openPhoto(id){const next=photos.find(p=>p.id==id);if(!next)return;
  const seenTags=new Set(),cleanTags=[];
  (current.tags||[]).forEach(t=>{const tag=String(t).trim().replace(/^#+/,"").replace(/\s+/g,"-");const key=tag.toLowerCase();if(tag&&!seenTags.has(key)){seenTags.add(key);cleanTags.push("#"+tag)}});
  $("dtags").textContent=cleanTags.slice(0,8).join("  ");
- $("ddl").href=current.file;$("ddl").download="zaquna-"+current.id+".webp";$("ddl").onclick=()=>signal(current,6);
  $("dpage").href="photo/"+current.id;signal(current,3);
  renderSave();renderLike();renderComments();
  if(!$("dlg").open)$("dlg").showModal();
