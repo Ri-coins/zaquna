@@ -327,16 +327,8 @@ function cardElement(p,i){const w=p.w||736,h=p.h||1312,r=displayRatio(p);
  if(seenObserver)seenObserver.observe(el);
  el.onclick=()=>openPhoto(p.id);
  const eager=i<6,saved=savedSet.has(p.id);
- el.innerHTML=`<span class="badge">AI</span>
- <button class="heart${saved?" saved":""}" aria-label="Save photo">${saved?"♥":"♡"}</button>
- <img ${eager?`src="${esc(p.file)}" fetchpriority="high"`:`data-src="${esc(p.file)}"`} loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" style="object-position:center ${["model","fashion","portrait","dp","mehndi"].includes(p.category)?"24%":"50%"}" alt="${esc(p.title)} — ${esc(p.category)} photo free download">
- <a class="dl" href="${esc(p.file)}" download="zaquna-${esc(p.id)}.webp">⬇ Download</a>
+ el.innerHTML=` <img ${eager?`src="${esc(p.file)}" fetchpriority="high"`:`data-src="${esc(p.file)}"`} loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" style="object-position:center ${["model","fashion","portrait","dp","mehndi"].includes(p.category)?"24%":"50%"}" alt="${esc(p.title)} — ${esc(p.category)} photo free download">
  <button class="dots" aria-label="Photo details">•••</button>`;
- el.querySelector(".heart").onclick=e=>{e.stopPropagation();const b=e.currentTarget;
-  if(savedSet.has(p.id)){savedSet.delete(p.id);b.classList.remove("saved");b.textContent="♡";signal(p,-4)}
-  else{savedSet.add(p.id);b.classList.add("saved");b.textContent="♥";signal(p,5)}
-  persistSaved();if(showSaved)resetRender();};
- el.querySelector(".dl").onclick=e=>{e.stopPropagation();signal(p,6)};
  el.querySelector(".dots").onclick=e=>{e.stopPropagation();openPhoto(p.id)};
  const img=el.querySelector("img");
  if(eager){if(img.complete)img.classList.add("loaded");else img.onload=()=>img.classList.add("loaded")}
