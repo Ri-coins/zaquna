@@ -13,7 +13,8 @@
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#ffffff;color:#111111;padding-bottom:96px}
 a{color:inherit}
-.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);padding:4px 12px 2px;max-width:1500px;margin:auto}
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);padding:4px 12px 2px;max-width:1500px;margin:auto;transition:transform .32s ease,opacity .32s ease}
+.top.hide{transform:translateY(-110%);opacity:0;pointer-events:none}
 .row1{display:flex;align-items:center;gap:12px}
 .logo{display:flex;align-items:flex-start;gap:1px;line-height:0;flex:none;margin-top:-8px}.logo .licon{height:38px;width:auto;display:block}.logo .ltext{height:19px;width:auto;display:block;margin-top:13px;margin-left:-3px}
 .spacer{flex:1}
@@ -367,7 +368,7 @@ addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(
  const target=shown;shown=0;buildColumns();appendBatch(target);
 },180)});
 function setNav(name){["Home","Explore","Saved"].forEach(n=>$("nav"+n).classList.toggle("on",n.toLowerCase()===name))}
-function toggleSearch(force){const bar=$("searchBar"),btn=$("searchToggle");const open=typeof force==="boolean"?force:!bar.classList.contains("open");bar.classList.toggle("open",open);btn.classList.toggle("on",open);btn.setAttribute("aria-expanded",open);btn.setAttribute("aria-label",open?"Close search":"Open search");if(open)setTimeout(()=>$("q").focus(),50);else if($("q").value){$("q").value="";resetRender()}}
+function toggleSearch(force){const bar=$("searchBar"),btn=$("searchToggle");const open=typeof force==="boolean"?force:!bar.classList.contains("open");bar.classList.toggle("open",open);btn.classList.toggle("on",open);btn.setAttribute("aria-expanded",open);btn.setAttribute("aria-label",open?"Close search":"Open search");if(open){document.querySelector(".top").classList.remove("hide");setTimeout(()=>$("q").focus(),50)}else if($("q").value){$("q").value="";resetRender()}}
 function goSection(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
 function navGo(name){setNav(name);
  if(name==="home"){showSaved=false;feedMode="foryou";cat="all";$("q").value="";toggleSearch(false);
@@ -466,13 +467,13 @@ function report(){if(!$("rurl").value||!$("rreason").value){$("rstatus").textCon
  localStorage.setItem("zaquna_reports",JSON.stringify(q2));$("rstatus").textContent="✅ Report received. We review within 48 hours.";}
 clearPhotoParam();load();
 
-/* Bottom nav: hide on scroll down, show on scroll up or after 3.5s idle (browser-style) */
-(()=>{const nav=$("bottomNav");if(!nav)return;let lastY=scrollY,timer=null;
- const show=()=>nav.classList.remove("hide");
- const arm=()=>{clearTimeout(timer);timer=setTimeout(show,3500)};
+/* Header + bottom nav: hide on scroll down, show on scroll up; header returns 3s after scrolling stops, bottom nav after 3.5s. Header stays while search is open. */
+(()=>{const nav=$("bottomNav"),top=document.querySelector(".top");if(!nav)return;let lastY=scrollY,timer=null,topTimer=null;
+ const show=()=>{nav.classList.remove("hide");if(top)top.classList.remove("hide")};
+ const arm=()=>{clearTimeout(timer);timer=setTimeout(()=>nav.classList.remove("hide"),3500);clearTimeout(topTimer);topTimer=setTimeout(()=>{if(top)top.classList.remove("hide")},3000)};
  addEventListener("scroll",()=>{const y=scrollY;
   if(y<80||y<lastY-6)show();
-  else if(y>lastY+6&&y>140)nav.classList.add("hide");
+  else if(y>lastY+6&&y>140){nav.classList.add("hide");if(top&&!$("searchBar").classList.contains("open"))top.classList.add("hide")}
   lastY=y;arm();},{passive:true});
  nav.addEventListener("touchstart",()=>{clearTimeout(timer);show()},{passive:true});
  arm();})();
