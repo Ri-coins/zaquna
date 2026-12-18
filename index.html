@@ -437,6 +437,11 @@ if("IntersectionObserver" in window){
  new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&$("dlg").open)appendRelated()},
  {root:$("dlg"),rootMargin:"800px 0px"}).observe($("relSentinel"));
 }
+/* Never keep ?photo= in the URL: refresh must stay on home, not reopen
+   the last viewed photo. Share links use /photo/<id> pages instead. */
+function clearPhotoParam(){const u=new URL(location.href);if(!u.searchParams.has("photo"))return;
+ u.searchParams.delete("photo");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash);}
+$("dlg").addEventListener("close",clearPhotoParam);
 function openPhoto(id){const next=photos.find(p=>p.id==id);if(!next)return;
  if(current&&current.id!==next.id)relVisited.add(current.id);
  current=next;relVisited.add(current.id);
@@ -451,7 +456,7 @@ function openPhoto(id){const next=photos.find(p=>p.id==id);if(!next)return;
  $("dpage").href="photo/"+current.id;signal(current,3);
  if(!$("dlg").open)$("dlg").showModal();
  $("dlg").scrollTop=0;renderRelated();
- history.replaceState(null,"","?photo="+current.id);}
+ clearPhotoParam();}
 function stepPhoto(d){const list=filtered.length?filtered:photos;let i=list.findIndex(p=>p.id===current.id);
  if(i<0)i=0;const n=list[(i+d+list.length)%list.length];if(n)openPhoto(n.id)}
 function toggleFull(){const v=$("viewer");
@@ -470,7 +475,7 @@ function sharePhoto(){const url=location.origin+"/photo/"+current.id;
 function report(){if(!$("rurl").value||!$("rreason").value){$("rstatus").textContent="URL and reason required.";return}
  const q2=JSON.parse(localStorage.getItem("zaquna_reports")||"[]");q2.push({url:$("rurl").value,reason:$("rreason").value,at:new Date().toISOString()});
  localStorage.setItem("zaquna_reports",JSON.stringify(q2));$("rstatus").textContent="✅ Report received. We review within 48 hours.";}
-load().then(()=>{const pid=params.get('photo');if(pid)openPhoto(pid)});
+clearPhotoParam();load();
 
 /* Bottom nav: hide on scroll down, show on scroll up or after 3.5s idle (browser-style) */
 (()=>{const nav=$("bottomNav");if(!nav)return;let lastY=scrollY,timer=null;
