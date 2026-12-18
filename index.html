@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zaquna — Free Photos, Wallpapers, DP & Visual Ideas</title>
+<meta name="description" content="Zaquna is a free Pinterest-style photo library. Search and download wallpapers, DP, model, fashion, nature, Islamic, AMOLED, cars, animals and more. AI-generated images are labelled.">
+<link rel="canonical" href="https://zaquna.online/">
+<meta property="og:title" content="Zaquna — Free Photo Library"><meta property="og:description" content="Free photos, wallpapers & DP for every idea."><meta property="og:type" content="website"><meta property="og:url" content="https://zaquna.online/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23fff3e2'/><text x='50' y='72' font-size='62' text-anchor='middle' fill='%23f97316' font-family='Arial' font-weight='900'>Z</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Zaquna","url":"https://zaquna.online/","potentialAction":{"@type":"SearchAction","target":"https://zaquna.online/?q={query}","query-input":"required name=query"}}</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#fff8ee;color:#191410;padding-bottom:118px}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:40;background:rgba(255,248,238,.94);backdrop-filter:blur(14px);padding:14px 18px 10px;max-width:1500px;margin:auto}
+.row1{display:flex;align-items:center;gap:12px}
+.logo{font-size:42px;font-weight:950;letter-spacing:-2.5px;line-height:1;position:relative;padding-bottom:7px;white-space:nowrap}
+.logo span{color:#f97316}
+.logo:after{content:"";position:absolute;left:44%;right:2px;bottom:0;height:6px;background:#f97316;border-radius:50%;transform:rotate(-2deg)}
+.spacer{flex:1}
+.premium{border:0;background:#ffe7c7;color:#241a0d;border-radius:999px;padding:14px 22px;font-size:17px;font-weight:750;cursor:pointer;display:flex;gap:9px;align-items:center;box-shadow:0 4px 16px rgba(249,115,22,.12)}
+.premium .crown{color:#f59e0b;font-size:21px;line-height:1}
+.avatar{width:56px;height:56px;border:0;border-radius:50%;background:#ffe7c7;cursor:pointer;display:grid;place-items:center;font-size:27px;color:#191410}
+.search{margin-top:16px;display:flex;align-items:center;background:#fff;border-radius:999px;padding:6px 6px 6px 22px;box-shadow:0 8px 28px rgba(120,72,20,.10);border:1px solid #f3e3cb}
+.search .mag{font-size:25px;color:#333;margin-right:12px}
+.search input{flex:1;border:0;outline:0;background:transparent;font-size:18px;min-width:0;color:#191410}
+.search input::placeholder{color:#a8a29e}
+.search button{border:0;background:#f97316;color:#fff;width:86px;height:56px;border-radius:999px;font-size:28px;cursor:pointer;font-weight:800}
+.chips{display:flex;gap:12px;overflow-x:auto;padding:18px 2px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:0;background:#ffedd5;color:#241a0d;border-radius:999px;padding:15px 24px;cursor:pointer;font-weight:700;font-size:17px;text-transform:capitalize;display:flex;gap:9px;align-items:center}
+.chip.on{background:#f97316;color:#fff;box-shadow:0 8px 20px rgba(249,115,22,.35)}
+.count{max-width:1500px;margin:2px auto 0;padding:4px 20px;color:#8a7a66;font-weight:650;font-size:14px}
+.grid{display:flex;gap:16px;align-items:flex-start;padding:12px 18px 24px;max-width:1500px;margin:auto}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:16px}
+.card{margin:0;border-radius:26px;overflow:hidden;cursor:pointer;position:relative;background:#f3e3cb;box-shadow:0 8px 24px rgba(90,55,10,.13)}
+.card img{width:100%;height:auto;display:block;opacity:0;transition:opacity .35s;background:linear-gradient(110deg,#f3e3cb 30%,#fff3e2 50%,#f3e3cb 70%)}
+.card img.loaded{opacity:1}
+.badge{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;z-index:3;backdrop-filter:blur(4px)}
+.heart{position:absolute;top:12px;right:12px;z-index:3;width:46px;height:46px;border:0;border-radius:50%;background:rgba(30,20,10,.55);color:#fff;font-size:23px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px)}
+.heart.saved{background:#f97316}
+.dl{position:absolute;left:14px;bottom:14px;z-index:3;background:rgba(25,18,10,.72);color:#fff;border-radius:999px;padding:11px 18px;font-weight:750;font-size:15px;text-decoration:none;display:flex;gap:8px;align-items:center;backdrop-filter:blur(4px)}
+.dots{position:absolute;right:14px;bottom:14px;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:rgba(25,18,10,.72);color:#fff;font-size:20px;cursor:pointer;letter-spacing:2px}
+.ad{margin:0;border:2px dashed #f0c48a;background:#fff3e2;border-radius:26px;aspect-ratio:9/12;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#b07a2e;font-weight:850;text-align:center;padding:16px}
+#sentinel{height:2px}.loading{text-align:center;color:#8a7a66;font-weight:650;min-height:24px}
+.more{display:block;margin:8px auto 30px;background:#f97316;color:#fff;border:0;border-radius:999px;padding:14px 28px;font-weight:800;cursor:pointer;font-size:16px}
+section.box{max-width:920px;margin:26px auto;padding:26px;background:#fff;border-radius:26px;border:1px solid #f3e3cb;width:calc(100% - 36px);box-shadow:0 8px 28px rgba(120,72,20,.07)}
+section.box p{color:#5c5042;line-height:1.65}
+input,select,textarea{width:100%;padding:13px;border:1.5px solid #ecd9bd;border-radius:14px;margin:6px 0 14px;font:inherit;background:#fffdf9}
+#drop{border:2px dashed #e8c48f;border-radius:18px;padding:34px;text-align:center;cursor:pointer;font-weight:700;background:#fff8ee}
+#preview{max-width:220px;border-radius:16px;display:none;margin:12px auto}
+.btn{background:#191410;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.orange{background:#f97316}
+dialog{border:0;border-radius:26px;padding:0;max-width:min(940px,94vw);width:940px}dialog::backdrop{background:rgba(20,12,4,.78)}
+.modal{display:grid;grid-template-columns:1fr 330px}@media(max-width:700px){.modal{grid-template-columns:1fr}}
+.modal>img{width:100%;height:100%;max-height:88vh;object-fit:cover;background:#111}.side{padding:22px}.side .btn{margin:6px 4px 6px 0}
+footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
+.bottomnav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;max-width:760px;margin:auto;background:rgba(255,251,244,.97);border-radius:34px;box-shadow:0 14px 40px rgba(90,55,10,.22);display:flex;padding:10px 8px;border:1px solid #f6e7d0}
+.bottomnav button{flex:1;border:0;background:transparent;cursor:pointer;font:inherit;color:#241a0d;font-size:15px;font-weight:650;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:24px}
+.bottomnav .ic{font-size:27px;line-height:1}
+.bottomnav button.on{color:#f97316}
+.bottomnav button.on:after{content:"";width:44px;height:3px;border-radius:99px;background:#f97316}
+@media(max-width:640px){
+ .top{padding:12px 14px 8px}.logo{font-size:36px}.premium{padding:12px 16px;font-size:15px}.avatar{width:50px;height:50px}
+ .search button{width:72px;height:52px}.search input{font-size:16px}
+ .grid{gap:12px;padding:10px 12px 20px}.col{gap:12px}.card{border-radius:22px}
+ .heart{width:42px;height:42px}.dl{padding:9px 14px;font-size:14px;left:10px;bottom:10px}.dots{right:10px;bottom:10px;width:40px;height:40px}
+ .chip{padding:13px 19px;font-size:15px}
+}
+</style></head><body>
+<header class="top">
+ <div class="row1">
+  <div class="logo">Za<span>quna</span></div><div class="spacer"></div>
+  <button class="premium" onclick="goSection('about')"><span class="crown">♛</span> Premium</button>
+  <button class="avatar" aria-label="Profile" onclick="goSection('upload')">●</button>
+ </div>
+ <div class="search"><span class="mag">⌕</span><input id="q" placeholder="Search wallpapers..." aria-label="Search wallpapers"><button aria-label="Search" onclick="resetRender()">→</button></div>
+ <nav class="chips" id="chips" aria-label="Categories"></nav>
+</header>
+
+<p class="count" id="count">Loading photos…</p>
+<main class="grid" id="grid" aria-live="polite"></main>
+<div id="sentinel" aria-hidden="true"></div>
+<p class="loading" id="loading" role="status"></p>
+<button class="more" id="moreBtn" onclick="more()">Load more photos</button>
+
+<section class="box" id="upload"><h2>Upload a photo</h2>
+<p>Only upload photos you own. Adult, copyrighted, celebrity, brand-logo and trademark images are not accepted. Every submission is scanned and enters a review queue before publishing. By submitting you confirm the photo is yours to share.</p>
+<div id="drop">Tap or drop your photo here<input type="file" id="file" accept="image/*" hidden></div>
+<img id="preview" alt="Upload preview">
+<label>Title<input id="utitle" placeholder="e.g. Sunset over the river"></label>
+<label>Category<select id="ucat"></select></label>
+<label>Tags<input id="utags" placeholder="sunset, river, nature"></label>
+<label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="uown" style="width:auto;margin-top:4px"> I own this photo and agree to the upload rules.</label>
+<button class="btn orange" onclick="queueUpload()">Submit for review</button><p id="ustatus"></p></section>
+
+<section class="box" id="report"><h2>Report / DMCA</h2>
+<p>Copyright or trademark owner? Send the photo URL and proof of ownership. We remove infringing content and repeat infringers lose upload access.</p>
+<label>Photo URL<input id="rurl" placeholder="https://zaquna.online/…"></label>
+<label>Reason<textarea id="rreason" rows="3"></textarea></label>
+<button class="btn" onclick="report()">Send report</button><p id="rstatus"></p></section>
+
+<section class="box" id="about"><h2>About Zaquna</h2>
+<p>Zaquna is a Pinterest-style photo library — any photo, any category, searchable: DP and model photos, fashion, wallpapers, nature, Islamic, AMOLED dark, cars, animals, architecture, food, travel, space and more. <span id="statPhotos"></span></p>
+<p>AI-generated images carry an <b>AI</b> label for transparency. Download free for personal use; check each photo before commercial use. No celebrity, logo or trademark images are published.</p></section>
+
+<dialog id="dlg"><div class="modal"><img id="dimg" alt=""><div class="side">
+<button class="btn" onclick="dlg.close()">✕ Close</button>
+<h2 id="dtitle"></h2><p id="dmeta"></p><p id="dtags"></p>
+<a class="btn orange" id="ddl" download>⬇ Download free</a>
+<button class="btn" onclick="sharePhoto()">Share</button>
+<div class="ad" style="aspect-ratio:auto;padding:22px;margin-top:16px">Ad space<small>Photo-size ad</small></div>
+<p><small>AI-generated image — labelled for transparency.</small></p></div></div></dialog>
+
+<footer>© 2026 Zaquna · zaquna.online · Free photo library<br><a href="#upload">Upload</a> · <a href="#report">Report / DMCA</a></footer>
+
+<nav class="bottomnav" aria-label="Main">
+ <button id="navHome" class="on" onclick="navGo('home')"><span class="ic">⌂</span>Home</button>
+ <button id="navExplore" onclick="navGo('explore')"><span class="ic">⌕</span>Explore</button>
+ <button id="navSaved" onclick="navGo('saved')"><span class="ic">🔖</span>Saved</button>
+ <button id="navProfile" onclick="navGo('profile')"><span class="ic">⚙</span>Profile</button>
+</nav>
+
+<script>
+const CATS=["all","nature","cars","abstract","dp","model","fashion","mehndi","portrait","islamic","amoled","animals","architecture","food","travel","space","flowers","city","ocean","mountains","interior","technology","sports","art"];
+const ICONS={all:"🔥",nature:"🌿",cars:"🚗",abstract:"▦",dp:"👤",model:"✨",fashion:"👗",mehndi:"🌿",portrait:"🖼",islamic:"🕌",amoled:"🌑",animals:"🐾",architecture:"🏛",food:"🍽",travel:"✈",space:"🚀",flowers:"🌸",city:"🏙",ocean:"🌊",mountains:"⛰",interior:"🛋",technology:"💻",sports:"⚽",art:"🎨"};
+let photos=[],cat="all",current=null,shown=0,filtered=[],cols=[],colHeights=[],appending=false,showSaved=false;
+const BATCH=60;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const savedSet=new Set(JSON.parse(localStorage.getItem("zaquna_saved")||"[]"));
+function persistSaved(){localStorage.setItem("zaquna_saved",JSON.stringify([...savedSet]))}
+$("chips").innerHTML=CATS.map(c=>`<button class="chip${c=='all'?' on':''}" data-c="${c}">${ICONS[c]||""} ${c=='all'?'Trending':c=='dp'?'DP':c}</button>`).join("");
+$("ucat").innerHTML=CATS.slice(1).map(c=>`<option>${c}</option>`).join("");
+$("chips").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;showSaved=false;setNav("home");
+ document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.c==cat));resetRender()};
+let searchTimer;$("q").oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(resetRender,150)};
+$("q").onkeydown=e=>{if(e.key==="Enter")resetRender()};
+const params=new URLSearchParams(location.search); if(params.get('q'))$("q").value=params.get('q');
+/* Trending order: interleave categories so the masonry mixes subjects + heights. */
+function trending(list){const byCat={};list.forEach(p=>{(byCat[p.category]=byCat[p.category]||[]).push(p)});
+ const keys=Object.keys(byCat),out=[];let added=true;
+ while(added){added=false;for(const k of keys){if(byCat[k].length){out.push(byCat[k].shift());added=true}}}
+ return out}
+async function load(){try{photos=trending(await(await fetch("data.json")).json())}catch(e){photos=[]}
+ $("statPhotos").textContent=photos.length.toLocaleString()+" photos in 22 categories, free download.";resetRender();}
+const lazyObserver=("IntersectionObserver" in window)?new IntersectionObserver(entries=>{
+ for(const e of entries){if(!e.isIntersecting)continue;const img=e.target;lazyObserver.unobserve(img);
+  img.onload=()=>img.classList.add("loaded");img.onerror=()=>img.classList.add("loaded");
+  if(img.dataset.src)img.src=img.dataset.src;}
+},{rootMargin:"900px 0px",threshold:0.01}):null;
+function columnCount(){const w=innerWidth;return w>=1400?5:w>=1050?4:w>=700?3:2}
+function buildColumns(){const n=columnCount();$("grid").innerHTML="";cols=[];colHeights=Array(n).fill(0);
+ for(let i=0;i<n;i++){const d=document.createElement("div");d.className="col";$("grid").appendChild(d);cols.push(d)}}
+function shortestColumn(){let m=0;for(let i=1;i<colHeights.length;i++)if(colHeights[i]<colHeights[m])m=i;return m}
+function addToMasonry(el,estimatedHeight){const c=shortestColumn();cols[c].appendChild(el);colHeights[c]+=estimatedHeight+0.04}
+function cardElement(p,i){const w=p.w||736,h=p.h||1312;
+ const el=document.createElement("article");el.className="card";el.title=p.title;
+ el.onclick=()=>openPhoto(p.id);
+ const eager=i<6,saved=savedSet.has(p.id);
+ el.innerHTML=`<span class="badge">AI</span>
+ <button class="heart${saved?" saved":""}" aria-label="Save photo">${saved?"♥":"♡"}</button>
+ <img ${eager?`src="${esc(p.file)}" fetchpriority="high"`:`data-src="${esc(p.file)}"`} loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" style="aspect-ratio:${w}/${h}" alt="${esc(p.title)} — ${esc(p.category)} photo free download">
+ <a class="dl" href="${esc(p.file)}" download>⬇ Download</a>
+ <button class="dots" aria-label="Photo details">•••</button>`;
+ el.querySelector(".heart").onclick=e=>{e.stopPropagation();const b=e.currentTarget;
+  if(savedSet.has(p.id)){savedSet.delete(p.id);b.classList.remove("saved");b.textContent="♡"}
+  else{savedSet.add(p.id);b.classList.add("saved");b.textContent="♥"}
+  persistSaved();if(showSaved)resetRender();};
+ el.querySelector(".dl").onclick=e=>e.stopPropagation();
+ el.querySelector(".dots").onclick=e=>{e.stopPropagation();openPhoto(p.id)};
+ const img=el.querySelector("img");
+ if(eager){if(img.complete)img.classList.add("loaded");else img.onload=()=>img.classList.add("loaded")}
+ else if(lazyObserver)lazyObserver.observe(img);
+ else{img.src=p.file;img.classList.add("loaded")}
+ return el}
+function adElement(){const el=document.createElement("div");el.className="ad";
+ el.innerHTML="Ad space<small>Your ad here</small>";return el}
+function updateMoreUI(){const hasMore=shown<filtered.length;
+ $("moreBtn").style.display=hasMore?"block":"none";
+ $("loading").textContent=hasMore?"Scroll for more photos…":(filtered.length?"You reached the end · "+filtered.length.toLocaleString()+" photos":"");}
+function appendBatch(count=BATCH){if(appending||shown>=filtered.length){updateMoreUI();return}
+ appending=true;const end=Math.min(filtered.length,shown+count);
+ for(let i=shown;i<end;i++){
+  if(i&&i%24===0)addToMasonry(adElement(),12/9);
+  const p=filtered[i];addToMasonry(cardElement(p,i),(p.h||1312)/(p.w||736));
+ }
+ shown=end;appending=false;updateMoreUI();}
+function resetRender(){
+ const s=$("q").value.toLowerCase().trim();
+ filtered=photos.filter(p=>(!showSaved||savedSet.has(p.id))&&(cat=="all"||p.category==cat)&&(!s||(p.title+" "+p.category+" "+(p.tags||[]).join(" ")).toLowerCase().includes(s)));
+ $("count").textContent=filtered.length.toLocaleString()+" photos"+(showSaved?" saved":"")+(cat!="all"?" in "+cat:"")+(s?` for \u201c${s}\u201d`:"");
+ shown=0;buildColumns();
+ if(!filtered.length){$("grid").innerHTML=showSaved?"<p>No saved photos yet. Tap ♡ on any photo to save it here.</p>":"<p>No photos found. Try another search.</p>";updateMoreUI();return}
+ appendBatch();}
+function more(){appendBatch()}
+if("IntersectionObserver" in window){
+ new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))appendBatch()},
+ {rootMargin:"1000px 0px"}).observe($("sentinel"));
+}
+let resizeTimer,lastCols=columnCount();
+addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{
+ const n=columnCount();if(n===lastCols||!filtered.length)return;lastCols=n;
+ const target=shown;shown=0;buildColumns();appendBatch(target);
+},180)});
+function setNav(name){["Home","Explore","Saved","Profile"].forEach(n=>$("nav"+n).classList.toggle("on",n.toLowerCase()===name))}
+function goSection(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
+function navGo(name){setNav(name);
+ if(name==="home"){showSaved=false;cat="all";$("q").value="";
+  document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.c=="all"));
+  resetRender();scrollTo({top:0,behavior:"smooth"});}
+ else if(name==="explore"){showSaved=false;resetRender();scrollTo({top:0,behavior:"smooth"});setTimeout(()=>$("q").focus(),350);}
+ else if(name==="saved"){showSaved=true;resetRender();scrollTo({top:0,behavior:"smooth"});}
+ else{goSection("upload");}}
+function openPhoto(id){current=photos.find(p=>p.id==id);if(!current)return;
+ $("dimg").src=current.file;$("dimg").alt=current.title;$("dtitle").textContent=current.title;
+ $("dmeta").textContent=current.category+" · "+(current.w||"")+"×"+(current.h||"")+" · free download";
+ $("dtags").textContent=(current.tags||[]).map(t=>"#"+t).join(" ");
+ $("ddl").href=current.file;$("dlg").showModal();
+ history.replaceState(null,"","?photo="+current.id);}
+function sharePhoto(){const url=location.origin+location.pathname+"?photo="+current.id;
+ navigator.share?navigator.share({title:current.title+" — Zaquna",url}):navigator.clipboard.writeText(url).then(()=>alert("Link copied"))}
+let uploadData="";
+$("drop").onclick=()=>$("file").click();
+$("file").onchange=()=>readFile($("file").files[0]);
+$("drop").ondragover=e=>e.preventDefault();
+$("drop").ondrop=e=>{e.preventDefault();readFile(e.dataTransfer.files[0])};
+function readFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{uploadData=r.result;$("preview").src=uploadData;$("preview").style.display="block"};r.readAsDataURL(f)}
+function queueUpload(){
+ if(!uploadData||!$("utitle").value.trim()){$("ustatus").textContent="Photo and title are required.";return}
+ if(!$("uown").checked){$("ustatus").textContent="Please confirm you own this photo.";return}
+ const queue=JSON.parse(localStorage.getItem("zaquna_upload_queue")||"[]");
+ queue.push({title:$("utitle").value,category:$("ucat").value,tags:$("utags").value,status:"pending_review",at:new Date().toISOString()});
+ localStorage.setItem("zaquna_upload_queue",JSON.stringify(queue));
+ $("ustatus").textContent="✅ Submitted for review. Queue: "+queue.length+" photo(s).";}
+function report(){if(!$("rurl").value||!$("rreason").value){$("rstatus").textContent="URL and reason required.";return}
+ const q2=JSON.parse(localStorage.getItem("zaquna_reports")||"[]");q2.push({url:$("rurl").value,reason:$("rreason").value,at:new Date().toISOString()});
+ localStorage.setItem("zaquna_reports",JSON.stringify(q2));$("rstatus").textContent="✅ Report received. We review within 48 hours.";}
+load().then(()=>{const pid=params.get('photo');if(pid)openPhoto(pid)});
+</script></body></html>
