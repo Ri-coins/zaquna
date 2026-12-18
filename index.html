@@ -368,7 +368,7 @@ addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(
  const target=shown;shown=0;buildColumns();appendBatch(target);
 },180)});
 function setNav(name){["Home","Explore","Saved"].forEach(n=>$("nav"+n).classList.toggle("on",n.toLowerCase()===name))}
-function toggleSearch(force){const bar=$("searchBar"),btn=$("searchToggle");const open=typeof force==="boolean"?force:!bar.classList.contains("open");bar.classList.toggle("open",open);btn.classList.toggle("on",open);btn.setAttribute("aria-expanded",open);btn.setAttribute("aria-label",open?"Close search":"Open search");if(open){document.querySelector(".top").classList.remove("hide");setTimeout(()=>$("q").focus(),50)}else if($("q").value){$("q").value="";resetRender()}}
+function toggleSearch(force){const bar=$("searchBar"),btn=$("searchToggle");const open=typeof force==="boolean"?force:!bar.classList.contains("open");bar.classList.toggle("open",open);btn.classList.toggle("on",open);btn.setAttribute("aria-expanded",open);btn.setAttribute("aria-label",open?"Close search":"Open search");if(open){document.querySelector(".top").classList.remove("hide");setTimeout(()=>$("q").focus(),50)}else{if(scrollY>=80)document.querySelector(".top").classList.add("hide");if($("q").value){$("q").value="";resetRender()}}}
 function goSection(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
 function navGo(name){setNav(name);
  if(name==="home"){showSaved=false;feedMode="foryou";cat="all";$("q").value="";toggleSearch(false);
@@ -467,15 +467,22 @@ function report(){if(!$("rurl").value||!$("rreason").value){$("rstatus").textCon
  localStorage.setItem("zaquna_reports",JSON.stringify(q2));$("rstatus").textContent="✅ Report received. We review within 48 hours.";}
 clearPhotoParam();load();
 
-/* Header + bottom nav: hide on scroll down, show on scroll up; header returns 3s after scrolling stops, bottom nav after 3.5s. Header stays while search is open. */
-(()=>{const nav=$("bottomNav"),top=document.querySelector(".top");if(!nav)return;let lastY=scrollY,timer=null,topTimer=null;
- const show=()=>{nav.classList.remove("hide");if(top)top.classList.remove("hide")};
- const arm=()=>{clearTimeout(timer);timer=setTimeout(()=>nav.classList.remove("hide"),3500);clearTimeout(topTimer);topTimer=setTimeout(()=>{if(top)top.classList.remove("hide")},3000)};
+/* Header: shown only at the very top (first load / refresh / Home tap
+   scrolls back to top). Once scrolled down it hides and does NOT return
+   on scroll up or after a timer — only back at the top, or while the
+   search bar is open (Explore). Bottom nav keeps its own rule: hide on
+   scroll down, show on scroll up or 3.5s after scrolling stops. */
+(()=>{const nav=$("bottomNav"),top=document.querySelector(".top");if(!nav)return;let lastY=scrollY,timer=null;
+ const arm=()=>{clearTimeout(timer);timer=setTimeout(()=>nav.classList.remove("hide"),3500)};
+ const syncTop=()=>{if(!top)return;
+  if(scrollY<80||$("searchBar").classList.contains("open"))top.classList.remove("hide");
+  else top.classList.add("hide")};
  addEventListener("scroll",()=>{const y=scrollY;
-  if(y<80||y<lastY-6)show();
-  else if(y>lastY+6&&y>140){nav.classList.add("hide");if(top&&!$("searchBar").classList.contains("open"))top.classList.add("hide")}
+  if(y<80||y<lastY-6)nav.classList.remove("hide");
+  else if(y>lastY+6&&y>140)nav.classList.add("hide");
+  syncTop();
   lastY=y;arm();},{passive:true});
- nav.addEventListener("touchstart",()=>{clearTimeout(timer);show()},{passive:true});
- arm();})();
+ nav.addEventListener("touchstart",()=>{clearTimeout(timer);nav.classList.remove("hide")},{passive:true});
+ syncTop();arm();})();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script></body></html>
