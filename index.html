@@ -22,9 +22,12 @@ a{color:inherit}
 .premium{border:0;background:#ffe7c7;color:#241a0d;border-radius:999px;padding:14px 22px;font-size:17px;font-weight:750;cursor:pointer;display:flex;gap:9px;align-items:center;box-shadow:0 4px 16px rgba(249,115,22,.12)}
 .premium .crown{color:#f59e0b;font-size:21px;line-height:1}
 .avatar{width:56px;height:56px;border:0;border-radius:50%;background:#ffe7c7;cursor:pointer;display:grid;place-items:center;font-size:27px;color:#191410}
-.search{margin-top:12px;display:flex;align-items:center;background:#fff;border-radius:999px;padding:4px 4px 4px 18px;box-shadow:0 8px 28px rgba(120,72,20,.10);border:1px solid #f3e3cb}
+.searchToggle{width:42px;height:42px;flex:0 0 42px;border:1px solid #f3e3cb;border-radius:50%;background:#fff;color:#191410;font-size:21px;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 16px rgba(120,72,20,.10)}
+.searchToggle.on{background:#f97316;color:#fff;border-color:#f97316}
+.search{margin-top:12px;display:none;align-items:center;background:#fff;border-radius:999px;padding:4px 4px 4px 18px;box-shadow:0 8px 28px rgba(120,72,20,.10);border:1px solid #f3e3cb}
 .search .mag{font-size:17px;color:#8a7a66;margin-right:9px;line-height:1}
 .search input{flex:1;border:0;outline:0;background:transparent;font-size:18px;min-width:0;color:#191410}
+.search.open{display:flex}
 .search input::placeholder{color:#a8a29e}
 .search button{border:0;background:#f97316;color:#fff;width:44px;height:44px;flex:0 0 44px;border-radius:50%;font-size:19px;cursor:pointer;font-weight:800;display:grid;place-items:center}
 .chips{display:flex;gap:12px;overflow-x:auto;padding:18px 2px 8px;scrollbar-width:none}
@@ -62,7 +65,7 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 .bottomnav button.on{color:#f97316}
 .bottomnav button.on:after{content:"";width:30px;height:3px;border-radius:99px;background:#f97316}
 @media(max-width:640px){
- .top{padding:12px 14px 8px}.logo{font-size:36px}.premium{padding:12px 16px;font-size:15px}.avatar{width:50px;height:50px}
+ .top{padding:12px 14px 8px}.logo{font-size:34px}.premium{padding:11px 14px;font-size:14px}.avatar{width:44px;height:44px}.searchToggle{width:40px;height:40px;flex-basis:40px}
  .search button{width:40px;height:40px;flex-basis:40px;font-size:17px}.search input{font-size:16px}
  .grid{gap:12px;padding:10px 12px 20px}.col{gap:12px}.card{border-radius:22px}
  .heart{width:42px;height:42px}.dl{padding:9px 14px;font-size:14px;left:10px;bottom:10px}.dots{right:10px;bottom:10px;width:40px;height:40px}
@@ -74,8 +77,9 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
   <div class="logo">Za<span>quna</span></div><div class="spacer"></div>
   <button class="premium" onclick="goSection('about')"><span class="crown">♛</span> Premium</button>
   <button class="avatar" aria-label="Profile" onclick="goSection('about')">●</button>
+  <button class="searchToggle" id="searchToggle" aria-label="Open search" aria-expanded="false" title="Search" onclick="toggleSearch()">⌕</button>
  </div>
- <div class="search"><input id="q" placeholder="Search · খুঁজুন · खोजें · تلاش کریں · ابحث" aria-label="Search wallpapers" enterkeyhint="search"><button aria-label="Search" title="Search" onclick="resetRender()">⌕</button></div>
+ <div class="search" id="searchBar"><input id="q" placeholder="Search · খুঁজুন · खोजें · تلاش کریں · ابحث" aria-label="Search wallpapers" enterkeyhint="search"><button aria-label="Search" title="Search" onclick="resetRender()">⌕</button></div>
 </header>
 
 <p class="count" id="count">Loading photos…</p>
@@ -300,8 +304,8 @@ function photoMatches(p,queryTokens){
 decayScores();
 $("catLinks").innerHTML=CATS.slice(1).map(c=>`<a href="category/${c}">${c} photos</a>`).join("");
 let searchTimer;$("q").oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(resetRender,150)};
-$("q").onkeydown=e=>{if(e.key==="Enter")resetRender()};
-const params=new URLSearchParams(location.search); if(params.get('q'))$("q").value=params.get('q');
+$("q").onkeydown=e=>{if(e.key==="Enter")resetRender();if(e.key==="Escape")toggleSearch(false)};
+const params=new URLSearchParams(location.search); if(params.get('q')){$("q").value=params.get('q');toggleSearch(true)}
 async function load(){try{const raw=await(await fetch("data.json")).json();photos=Array.isArray(raw[0])?raw.map(a=>({id:a[0],category:a[1],title:a[2],tags:a[3],file:"photos/"+a[1]+"/"+a[0]+".webp",w:a[4],h:a[5]})):raw}catch(e){photos=[]}
  $("statPhotos").textContent=photos.length.toLocaleString()+" photos in "+(CATS.length-1)+" categories, free download.";resetRender();}
 const lazyObserver=("IntersectionObserver" in window)?new IntersectionObserver(entries=>{
@@ -373,13 +377,14 @@ addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(
  const target=shown;shown=0;buildColumns();appendBatch(target);
 },180)});
 function setNav(name){["Home","Explore","Saved"].forEach(n=>$("nav"+n).classList.toggle("on",n.toLowerCase()===name))}
+function toggleSearch(force){const bar=$("searchBar"),btn=$("searchToggle");const open=typeof force==="boolean"?force:!bar.classList.contains("open");bar.classList.toggle("open",open);btn.classList.toggle("on",open);btn.setAttribute("aria-expanded",open);btn.setAttribute("aria-label",open?"Close search":"Open search");if(open)setTimeout(()=>$("q").focus(),50);else if($("q").value){$("q").value="";resetRender()}}
 function goSection(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
 function navGo(name){setNav(name);
- if(name==="home"){showSaved=false;feedMode="foryou";cat="all";$("q").value="";
+ if(name==="home"){showSaved=false;feedMode="foryou";cat="all";$("q").value="";toggleSearch(false);
   document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.c=="all"));
   resetRender();scrollTo({top:0,behavior:"smooth"});}
  else if(name==="explore"){showSaved=false;feedMode="discover";cat="all";$("q").value="";
-  document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.c=="all"));resetRender();scrollTo({top:0,behavior:"smooth"});setTimeout(()=>$("q").focus(),350);}
+  document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.c=="all"));resetRender();scrollTo({top:0,behavior:"smooth"});toggleSearch(true);}
  else if(name==="saved"){showSaved=true;resetRender();scrollTo({top:0,behavior:"smooth"});}
  else{goSection("about");}}
 /* ---- Related photos (Pinterest-style detail feed) ----
