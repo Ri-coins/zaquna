@@ -39,7 +39,7 @@ a{color:inherit}
 .heart{position:absolute;top:12px;right:12px;z-index:3;width:46px;height:46px;border:0;border-radius:50%;background:rgba(30,20,10,.55);color:#fff;font-size:23px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px)}
 .heart.saved{background:#f97316}
 .dl{position:absolute;left:14px;bottom:14px;z-index:3;background:rgba(25,18,10,.72);color:#fff;border-radius:999px;padding:11px 18px;font-weight:750;font-size:15px;text-decoration:none;display:flex;gap:8px;align-items:center;backdrop-filter:blur(4px)}
-.dots{flex:none;width:30px;height:26px;border:0;border-radius:999px;background:transparent;color:#6b5a45;font-size:15px;font-weight:800;cursor:pointer;letter-spacing:1px;padding:0}
+.dots{flex:none;width:22px;height:22px;border:0;border-radius:999px;background:transparent;color:#8a7a66;font-size:11px;font-weight:400;cursor:pointer;letter-spacing:0;padding:0;margin-left:-3px}
 .ad{margin:0;border:2px dashed #f0c48a;background:#fff3e2;border-radius:26px;aspect-ratio:9/12;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#b07a2e;font-weight:850;text-align:center;padding:16px}
 #sentinel{height:2px}.loading{text-align:center;color:#8a7a66;font-weight:650;min-height:24px}
 .more{display:block;margin:8px auto 30px;background:#f97316;color:#fff;border:0;border-radius:999px;padding:14px 28px;font-weight:800;cursor:pointer;font-size:16px}
@@ -325,7 +325,7 @@ function cardElement(p,i){const w=p.w||736,h=p.h||1312,r=displayRatio(p);
  if(seenObserver)seenObserver.observe(el);
  el.onclick=()=>openPhoto(p.id);
  const eager=i<6,saved=savedSet.has(p.id);
- el.innerHTML=`<div class="ph" style="aspect-ratio:1/${r}"><img ${eager?`src="${esc(p.file)}" fetchpriority="high"`:`data-src="${esc(p.file)}"`} loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" style="object-position:center ${["model","fashion","portrait","dp","mehndi"].includes(p.category)?"24%":"50%"}" alt="${esc(p.title)} — ${esc(p.category)} photo free download"></div><div class="trow"><span class="ctitle">${esc(p.title)}</span><button class="dots" aria-label="Photo details">•••</button></div>`;
+ el.innerHTML=`<div class="ph" style="aspect-ratio:1/${r}"><img ${eager?`src="${esc(p.file)}" fetchpriority="high"`:`data-src="${esc(p.file)}"`} loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" style="object-position:center ${["model","fashion","portrait","dp","mehndi"].includes(p.category)?"24%":"50%"}" alt="${esc(p.title)} — ${esc(p.category)} photo free download"></div><div class="trow"><button class="dots" aria-label="Photo details">•••</button><span class="ctitle">${esc(p.title)}</span></div>`;
  el.querySelector(".dots").onclick=e=>{e.stopPropagation();openPhoto(p.id)};
  const img=el.querySelector("img");
  if(eager){if(img.complete)img.classList.add("loaded");else img.onload=()=>img.classList.add("loaded")}
