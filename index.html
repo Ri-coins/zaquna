@@ -2,10 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zaquna — Free Photos, Wallpapers, DP & Visual Ideas</title>
 <meta name="description" content="Zaquna is a free Pinterest-style photo library. Search and download wallpapers, DP, model, fashion, nature, Islamic, AMOLED, cars, animals and more. AI-generated images are labelled.">
-<link rel="canonical" href="https://zaquna.online/">
-<meta property="og:title" content="Zaquna — Free Photo Library"><meta property="og:description" content="Free photos, wallpapers & DP for every idea."><meta property="og:type" content="website"><meta property="og:url" content="https://zaquna.online/">
+<link rel="canonical" href="https://www.zaquna.online/">
+<link rel="preload" href="data.json" as="fetch" crossorigin>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#fff8ee">
+<meta property="og:title" content="Zaquna — Free Photo Library"><meta property="og:description" content="Free photos, wallpapers & DP for every idea."><meta property="og:type" content="website"><meta property="og:url" content="https://www.zaquna.online/"><meta property="og:image" content="https://www.zaquna.online/photos/moon/moon-0001.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23fff3e2'/><text x='50' y='72' font-size='62' text-anchor='middle' fill='%23f97316' font-family='Arial' font-weight='900'>Z</text></svg>">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Zaquna","url":"https://zaquna.online/","potentialAction":{"@type":"SearchAction","target":"https://zaquna.online/?q={query}","query-input":"required name=query"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Zaquna","url":"https://www.zaquna.online/","potentialAction":{"@type":"SearchAction","target":"https://www.zaquna.online/?q={query}","query-input":"required name=query"}}</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -20,11 +22,11 @@ a{color:inherit}
 .premium{border:0;background:#ffe7c7;color:#241a0d;border-radius:999px;padding:14px 22px;font-size:17px;font-weight:750;cursor:pointer;display:flex;gap:9px;align-items:center;box-shadow:0 4px 16px rgba(249,115,22,.12)}
 .premium .crown{color:#f59e0b;font-size:21px;line-height:1}
 .avatar{width:56px;height:56px;border:0;border-radius:50%;background:#ffe7c7;cursor:pointer;display:grid;place-items:center;font-size:27px;color:#191410}
-.search{margin-top:16px;display:flex;align-items:center;background:#fff;border-radius:999px;padding:6px 6px 6px 22px;box-shadow:0 8px 28px rgba(120,72,20,.10);border:1px solid #f3e3cb}
-.search .mag{font-size:25px;color:#333;margin-right:12px}
+.search{margin-top:12px;display:flex;align-items:center;background:#fff;border-radius:999px;padding:4px 4px 4px 18px;box-shadow:0 8px 28px rgba(120,72,20,.10);border:1px solid #f3e3cb}
+.search .mag{font-size:17px;color:#8a7a66;margin-right:9px;line-height:1}
 .search input{flex:1;border:0;outline:0;background:transparent;font-size:18px;min-width:0;color:#191410}
 .search input::placeholder{color:#a8a29e}
-.search button{border:0;background:#f97316;color:#fff;width:86px;height:56px;border-radius:999px;font-size:28px;cursor:pointer;font-weight:800}
+.search button{border:0;background:#f97316;color:#fff;width:44px;height:44px;flex:0 0 44px;border-radius:50%;font-size:19px;cursor:pointer;font-weight:800;display:grid;place-items:center}
 .chips{display:flex;gap:12px;overflow-x:auto;padding:18px 2px 8px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{white-space:nowrap;border:0;background:#ffedd5;color:#241a0d;border-radius:999px;padding:15px 24px;cursor:pointer;font-weight:700;font-size:17px;text-transform:capitalize;display:flex;gap:9px;align-items:center}
@@ -32,7 +34,7 @@ a{color:inherit}
 .count{max-width:1500px;margin:2px auto 0;padding:4px 20px;color:#8a7a66;font-weight:650;font-size:14px}
 .grid{display:flex;gap:16px;align-items:flex-start;padding:12px 18px 24px;max-width:1500px;margin:auto}
 .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:16px}
-.card{margin:0;border-radius:26px;overflow:hidden;cursor:pointer;position:relative;background:#f3e3cb;box-shadow:0 8px 24px rgba(90,55,10,.13)}
+.card{margin:0;border-radius:26px;overflow:hidden;cursor:pointer;position:relative;background:#f3e3cb;box-shadow:0 8px 24px rgba(90,55,10,.13);content-visibility:auto;contain-intrinsic-size:auto 320px}
 .card img{width:100%;height:auto;display:block;opacity:0;transition:opacity .35s;background:linear-gradient(110deg,#f3e3cb 30%,#fff3e2 50%,#f3e3cb 70%)}
 .card img.loaded{opacity:1}
 .badge{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;z-index:3;backdrop-filter:blur(4px)}
@@ -50,9 +52,9 @@ input,select,textarea{width:100%;padding:13px;border:1.5px solid #ecd9bd;border-
 #preview{max-width:220px;border-radius:16px;display:none;margin:12px auto}
 .btn{background:#191410;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}
 .btn.orange{background:#f97316}
-dialog{border:0;border-radius:26px;padding:0;max-width:min(1100px,96vw);width:1100px;max-height:94dvh;overflow-y:auto;background:#fff8ee;overscroll-behavior:contain}dialog::backdrop{background:rgba(20,12,4,.78)}.related{padding:8px 18px 26px}.related h3{margin:10px 2px 14px;font-size:22px}.relgrid{columns:3;column-gap:14px}.relgrid .card,.relgrid .ad{break-inside:avoid;margin-bottom:14px}#relSentinel{height:2px}.relLoading{text-align:center;color:#8a7a66;font-weight:650;min-height:24px}@media(max-width:700px){.relgrid{columns:2;column-gap:10px}.related{padding:6px 12px 22px}}
+dialog{border:0;border-radius:26px;padding:0;max-width:min(1100px,96vw);width:1100px;max-height:94dvh;overflow-y:auto;background:#fff8ee;overscroll-behavior:contain;scrollbar-width:thin}.viewer{position:relative;background:#111}.viewer img{display:block;width:100%;height:min(88dvh,100%);object-fit:contain;background:#111}.vbtn{position:absolute;z-index:5;border:0;cursor:pointer;width:46px;height:46px;border-radius:50%;background:rgba(20,14,8,.62);color:#fff;font-size:22px;display:grid;place-items:center;backdrop-filter:blur(6px)}.vclose{top:14px;left:14px}.vfull{top:14px;right:14px}.vprev{left:12px;top:50%;transform:translateY(-50%)}.vnext{right:12px;top:50%;transform:translateY(-50%)}.vbar{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:34px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));display:flex;gap:10px;align-items:end;justify-content:space-between;pointer-events:none}.vbar b{font-size:17px;line-height:1.3}.vbar small{opacity:.85}.vacts{display:flex;gap:8px;pointer-events:auto}.vacts a,.vacts button{border:0;cursor:pointer;background:#f97316;color:#fff;border-radius:999px;padding:11px 16px;font-weight:800;text-decoration:none;font-size:15px;white-space:nowrap}.vacts button{background:rgba(255,255,255,.92);color:#191410}.viewer.hideui .vbtn,.viewer.hideui .vbar{opacity:0;pointer-events:none}.vbtn,.vbar{transition:opacity .2s}@media(max-width:700px){dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}.viewer img{height:100dvh}.modal{display:block}.side{padding:18px}}dialog::backdrop{background:rgba(20,12,4,.78)}.related{padding:8px 18px 26px}.related h3{margin:10px 2px 14px;font-size:22px}.relgrid{columns:3;column-gap:14px}.relgrid .card,.relgrid .ad{break-inside:avoid;margin-bottom:14px}#relSentinel{height:2px}.relLoading{text-align:center;color:#8a7a66;font-weight:650;min-height:24px}@media(max-width:700px){.relgrid{columns:2;column-gap:10px}.related{padding:6px 12px 22px}}
 .modal{display:grid;grid-template-columns:1fr 330px}@media(max-width:700px){.modal{grid-template-columns:1fr}}
-.modal>img{width:100%;height:100%;max-height:88vh;object-fit:cover;background:#111}.side{padding:22px}.side .btn{margin:6px 4px 6px 0}
+.modal>img{width:100%;height:100%;max-height:88dvh;object-fit:contain;background:#111}.side{padding:22px}.side .btn{margin:6px 4px 6px 0}
 footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 .bottomnav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;max-width:760px;margin:auto;background:rgba(255,251,244,.97);border-radius:34px;box-shadow:0 14px 40px rgba(90,55,10,.22);display:flex;padding:10px 8px;border:1px solid #f6e7d0}
 .bottomnav button{flex:1;border:0;background:transparent;cursor:pointer;font:inherit;color:#241a0d;font-size:15px;font-weight:650;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:24px}
@@ -61,7 +63,7 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 .bottomnav button.on:after{content:"";width:44px;height:3px;border-radius:99px;background:#f97316}
 @media(max-width:640px){
  .top{padding:12px 14px 8px}.logo{font-size:36px}.premium{padding:12px 16px;font-size:15px}.avatar{width:50px;height:50px}
- .search button{width:72px;height:52px}.search input{font-size:16px}
+ .search button{width:40px;height:40px;flex-basis:40px;font-size:17px}.search input{font-size:16px}
  .grid{gap:12px;padding:10px 12px 20px}.col{gap:12px}.card{border-radius:22px}
  .heart{width:42px;height:42px}.dl{padding:9px 14px;font-size:14px;left:10px;bottom:10px}.dots{right:10px;bottom:10px;width:40px;height:40px}
  .chip{padding:13px 19px;font-size:15px}
@@ -73,8 +75,7 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
   <button class="premium" onclick="goSection('about')"><span class="crown">♛</span> Premium</button>
   <button class="avatar" aria-label="Profile" onclick="goSection('about')">●</button>
  </div>
- <div class="search"><span class="mag">⌕</span><input id="q" placeholder="Search · খুঁজুন · खोजें · تلاش کریں · ابحث" aria-label="Search wallpapers"><button aria-label="Search" onclick="resetRender()">→</button></div>
- <nav class="chips" id="chips" aria-label="Categories"></nav>
+ <div class="search"><input id="q" placeholder="Search · খুঁজুন · खोजें · تلاش کریں · ابحث" aria-label="Search wallpapers" enterkeyhint="search"><button aria-label="Search" title="Search" onclick="resetRender()">⌕</button></div>
 </header>
 
 <p class="count" id="count">Loading photos…</p>
@@ -93,15 +94,22 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 <p>Zaquna is a Pinterest-style photo library — any photo, any category, searchable: DP and model photos, fashion, wallpapers, nature, Islamic, AMOLED dark, cars, animals, architecture, food, travel, space and more. <span id="statPhotos"></span></p>
 <p>AI-generated images carry an <b>AI</b> label for transparency. Download free for personal use; check each photo before commercial use. No celebrity, logo or trademark images are published.</p></section>
 
-<dialog id="dlg"><div class="modal"><img id="dimg" alt=""><div class="side">
-<button class="btn" onclick="dlg.close()">✕ Close</button>
+<dialog id="dlg"><div class="viewer" id="viewer"><img id="dimg" alt="">
+<button class="vbtn vclose" aria-label="Close" onclick="dlg.close()">✕</button>
+<button class="vbtn vfull" aria-label="Fullscreen" onclick="toggleFull()">⛶</button>
+<button class="vbtn vprev" aria-label="Previous photo" onclick="stepPhoto(-1)">‹</button>
+<button class="vbtn vnext" aria-label="Next photo" onclick="stepPhoto(1)">›</button>
+<div class="vbar"><div><b id="vtitle"></b><br><small id="vcount"></small></div>
+<div class="vacts"><a id="vdl" download>⬇ Download</a><button onclick="sharePhoto()">Share</button></div></div></div>
+<div class="modal"><div class="side">
 <h2 id="dtitle"></h2><p id="dmeta"></p><p id="dtags"></p>
 <a class="btn orange" id="ddl" download>⬇ Download free</a>
 <button class="btn" onclick="sharePhoto()">Share</button>
+<a class="btn" id="dpage" href="#">Open photo page</a>
 <div class="ad" style="aspect-ratio:auto;padding:22px;margin-top:16px">Ad space<small>Photo-size ad</small></div>
 <p><small>AI-generated image — labelled for transparency.</small></p></div></div><div class="related"><h3>More like this</h3><div class="relgrid" id="relGrid"></div><div id="relSentinel" aria-hidden="true"></div><p class="relLoading" id="relLoading" role="status"></p></div></dialog>
 
-<footer>© 2026 Zaquna · zaquna.online · Free photo library<br><a href="#report">Report / DMCA</a></footer>
+<footer><nav id="catLinks" aria-label="Photo categories" style="display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;max-width:900px;margin:0 auto 14px;text-transform:capitalize"></nav>© 2026 Zaquna · zaquna.online · Free photo library<br><a href="#report">Report / DMCA</a></footer>
 
 <nav class="bottomnav" aria-label="Main">
  <button id="navHome" class="on" onclick="navGo('home')"><span class="ic">⌂</span>Home</button>
@@ -114,7 +122,7 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 const CATS=["all","nature","cars","abstract","dp","model","fashion","mehndi","portrait","islamic","amoled","animals","architecture","food","travel","space","flowers","city","ocean","mountains","interior","technology","sports","art","moon"];
 const ICONS={all:"🔥",nature:"🌿",cars:"🚗",abstract:"▦",dp:"👤",model:"✨",fashion:"👗",mehndi:"🌿",portrait:"🖼",islamic:"🕌",amoled:"🌑",animals:"🐾",architecture:"🏛",food:"🍽",travel:"✈",space:"🚀",flowers:"🌸",city:"🏙",ocean:"🌊",mountains:"⛰",interior:"🛋",technology:"💻",sports:"⚽",art:"🎨",moon:"🌙"};
 let photos=[],cat="all",current=null,shown=0,filtered=[],cols=[],colHeights=[],appending=false,showSaved=false;
-const BATCH=60;
+const BATCH=40;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const savedSet=new Set(JSON.parse(localStorage.getItem("zaquna_saved")||"[]"));
@@ -291,14 +299,11 @@ function photoMatches(p,queryTokens){
 /*MLSEARCH_END*/
 
 decayScores();
-$("chips").innerHTML=CATS.map(c=>`<button class="chip${c=='all'?' on':''}" data-c="${c}">${ICONS[c]||""} ${c=='all'?'Trending':c=='dp'?'DP':c}</button>`).join("");
-$("chips").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;showSaved=false;feedMode="foryou";setNav("home");
- if(cat!=="all")bump("cat",cat,2);
- document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.c==cat));resetRender()};
+$("catLinks").innerHTML=CATS.slice(1).map(c=>`<a href="category/${c}">${c} photos</a>`).join("");
 let searchTimer;$("q").oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(resetRender,150)};
 $("q").onkeydown=e=>{if(e.key==="Enter")resetRender()};
 const params=new URLSearchParams(location.search); if(params.get('q'))$("q").value=params.get('q');
-async function load(){try{photos=await(await fetch("data.json")).json()}catch(e){photos=[]}
+async function load(){try{const raw=await(await fetch("data.json")).json();photos=Array.isArray(raw[0])?raw.map(a=>({id:a[0],category:a[1],title:a[2],tags:a[3],file:"photos/"+a[1]+"/"+a[0]+".webp",w:a[4],h:a[5]})):raw}catch(e){photos=[]}
  $("statPhotos").textContent=photos.length.toLocaleString()+" photos in "+(CATS.length-1)+" categories, free download.";resetRender();}
 const lazyObserver=("IntersectionObserver" in window)?new IntersectionObserver(entries=>{
  for(const e of entries){if(!e.isIntersecting)continue;const img=e.target;lazyObserver.unobserve(img);
@@ -321,7 +326,7 @@ function cardElement(p,i){const w=p.w||736,h=p.h||1312;
  el.innerHTML=`<span class="badge">AI</span>
  <button class="heart${saved?" saved":""}" aria-label="Save photo">${saved?"♥":"♡"}</button>
  <img ${eager?`src="${esc(p.file)}" fetchpriority="high"`:`data-src="${esc(p.file)}"`} loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" style="aspect-ratio:${w}/${h}" alt="${esc(p.title)} — ${esc(p.category)} photo free download">
- <a class="dl" href="${esc(p.file)}" download>⬇ Download</a>
+ <a class="dl" href="${esc(p.file)}" download="zaquna-${esc(p.id)}.webp">⬇ Download</a>
  <button class="dots" aria-label="Photo details">•••</button>`;
  el.querySelector(".heart").onclick=e=>{e.stopPropagation();const b=e.currentTarget;
   if(savedSet.has(p.id)){savedSet.delete(p.id);b.classList.remove("saved");b.textContent="♡";signal(p,-4)}
@@ -340,12 +345,12 @@ function updateMoreUI(){const hasMore=shown<filtered.length;
  $("moreBtn").style.display=hasMore?"block":"none";
  $("loading").textContent=hasMore?"Scroll for more photos…":(filtered.length?"You reached the end · "+filtered.length.toLocaleString()+" photos":"");}
 function appendBatch(count=BATCH){if(appending||shown>=filtered.length){updateMoreUI();return}
- appending=true;const end=Math.min(filtered.length,shown+count);
+ appending=true;requestAnimationFrame(()=>{const end=Math.min(filtered.length,shown+count);
  for(let i=shown;i<end;i++){
   if(i&&i%24===0)addToMasonry(adElement(),12/9);
   const p=filtered[i];addToMasonry(cardElement(p,i),(p.h||1312)/(p.w||736));
  }
- shown=end;appending=false;updateMoreUI();}
+ shown=end;appending=false;updateMoreUI();});}
 function resetRender(){
  const s=$("q").value.trim();
  const qTokens=expandQuery(s);
@@ -361,7 +366,7 @@ function resetRender(){
 function more(){appendBatch()}
 if("IntersectionObserver" in window){
  new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))appendBatch()},
- {rootMargin:"1000px 0px"}).observe($("sentinel"));
+ {rootMargin:"1400px 0px"}).observe($("sentinel"));
 }
 let resizeTimer,lastCols=columnCount();
 addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{
@@ -433,14 +438,33 @@ function openPhoto(id){const next=photos.find(p=>p.id==id);if(!next)return;
  $("dimg").src=current.file;$("dimg").alt=current.title;$("dtitle").textContent=current.title;
  $("dmeta").textContent=current.category+" · "+(current.w||"")+"×"+(current.h||"")+" · free download";
  $("dtags").textContent=(current.tags||[]).map(t=>"#"+t).join(" ");
- $("ddl").href=current.file;$("ddl").onclick=()=>signal(current,6);signal(current,3);
+ $("ddl").href=current.file;$("ddl").download="zaquna-"+current.id+".webp";$("ddl").onclick=()=>signal(current,6);
+ $("vdl").href=current.file;$("vdl").download="zaquna-"+current.id+".webp";$("vdl").onclick=()=>signal(current,6);
+ $("vtitle").textContent=current.title;
+ const vi=filtered.findIndex(p=>p.id===current.id);
+ $("vcount").textContent=(vi>=0?(vi+1)+" / "+filtered.length+" · ":"")+current.category+" · AI photo";
+ $("dpage").href="photo/"+current.id;signal(current,3);
  if(!$("dlg").open)$("dlg").showModal();
  $("dlg").scrollTop=0;renderRelated();
  history.replaceState(null,"","?photo="+current.id);}
-function sharePhoto(){const url=location.origin+location.pathname+"?photo="+current.id;
+function stepPhoto(d){const list=filtered.length?filtered:photos;let i=list.findIndex(p=>p.id===current.id);
+ if(i<0)i=0;const n=list[(i+d+list.length)%list.length];if(n)openPhoto(n.id)}
+function toggleFull(){const v=$("viewer");
+ if(document.fullscreenElement)document.exitFullscreen();
+ else if(v.requestFullscreen)v.requestFullscreen().catch(()=>{});}
+let touchX=null,touchY=null;
+$("viewer").addEventListener("touchstart",e=>{touchX=e.touches[0].clientX;touchY=e.touches[0].clientY},{passive:true});
+$("viewer").addEventListener("touchend",e=>{if(touchX===null)return;
+ const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=null;
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)stepPhoto(dx<0?1:-1);},{passive:true});
+$("dimg").addEventListener("click",()=>$("viewer").classList.toggle("hideui"));
+document.addEventListener("keydown",e=>{if(!$("dlg").open)return;
+ if(e.key==="ArrowRight")stepPhoto(1);else if(e.key==="ArrowLeft")stepPhoto(-1);});
+function sharePhoto(){const url=location.origin+"/photo/"+current.id;
  navigator.share?navigator.share({title:current.title+" — Zaquna",url}):navigator.clipboard.writeText(url).then(()=>alert("Link copied"))}
 function report(){if(!$("rurl").value||!$("rreason").value){$("rstatus").textContent="URL and reason required.";return}
  const q2=JSON.parse(localStorage.getItem("zaquna_reports")||"[]");q2.push({url:$("rurl").value,reason:$("rreason").value,at:new Date().toISOString()});
  localStorage.setItem("zaquna_reports",JSON.stringify(q2));$("rstatus").textContent="✅ Report received. We review within 48 hours.";}
 load().then(()=>{const pid=params.get('photo');if(pid)openPhoto(pid)});
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script></body></html>
