@@ -23,7 +23,7 @@ const desc=c=>CATDESC[c]||`Free ${c} photos and wallpapers to search and downloa
 const byCat={};for(const p of photos)(byCat[p.category]??=[]).push(p);
 const css=`*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#fff8ee;color:#191410}
 a{color:inherit}header{display:flex;align-items:center;gap:12px;padding:14px 18px;max-width:1100px;margin:auto}
-.logo{display:flex;align-items:center;gap:8px;line-height:0}.logo .licon{height:48px;width:auto;display:block}.logo .ltext{height:25px;width:auto;display:block}
+.logo{display:flex;align-items:center;gap:3px;line-height:0;margin-top:-4px}.logo .licon{height:36px;width:auto;display:block}.logo .ltext{height:19px;width:auto;display:block}
 main{max-width:1100px;margin:auto;padding:0 16px 40px}h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:14px 0 8px}
 .meta{color:#8a7a66}.hero{display:block;margin:14px auto;max-width:min(560px,100%);width:100%;height:auto;border-radius:24px;background:#111}
 .btn{display:inline-block;background:#f97316;color:#fff;border-radius:999px;padding:13px 24px;font-weight:800;text-decoration:none;margin:8px 8px 8px 0}
