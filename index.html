@@ -52,31 +52,34 @@ input,select,textarea{width:100%;padding:13px;border:1.5px solid #ecd9bd;border-
 .btn{background:#191410;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}
 .btn.orange{background:#f97316}
 dialog{border:0;border-radius:26px;padding:0;max-width:min(760px,100vw);width:760px;max-height:96dvh;overflow-y:auto;background:#ffffff;overscroll-behavior:contain;scrollbar-width:thin}
-.viewer{position:relative;background:#ffffff;padding:0}
-.viewer img{display:block;width:100%;height:auto;background:#ffffff;border-radius:18px}
-.viewer:fullscreen{background:#000;padding:0;display:grid;place-items:center}
+.viewer{position:relative;background:#ffffff;padding:0;height:min(60dvh,680px);overflow:hidden;border-radius:18px}
+.viewer img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 32%;background:#ffffff;border-radius:18px}
+.vaillabel{position:absolute;left:14px;bottom:12px;z-index:4;color:#fff;font-size:12.5px;font-weight:650;letter-spacing:.01em;text-shadow:0 1px 8px rgba(0,0,0,.65);pointer-events:none;transition:opacity .2s}
+.viewer:fullscreen{background:#000;padding:0;display:grid;place-items:center;height:100dvh;border-radius:0}
+.viewer:fullscreen .vaillabel{display:none}
 .viewer:fullscreen img{width:auto;max-width:100vw;max-height:100dvh;object-fit:contain;border-radius:0;background:#000}
 .vbtn{position:absolute;z-index:5;border:0;cursor:pointer;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.78);color:#111;font-size:18px;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .2s}
 .vclose{top:12px;left:12px}.vfull{top:12px;right:12px}
 .vprev{left:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;background:rgba(255,255,255,.62);font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.12)}.vnext{right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;background:rgba(255,255,255,.62);font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.viewer.hideui .vbtn{opacity:0;pointer-events:none}
-.detail{background:#ffffff;padding:14px 18px 6px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.actbar{display:flex;align-items:stretch;background:linear-gradient(180deg,#fffdf8,#fff6ea);border:1px solid #f3e2cc;border-radius:999px;box-shadow:0 12px 32px rgba(234,88,12,.13),0 2px 8px rgba(0,0,0,.05);padding:9px 8px;margin:2px 0 4px}
-.actbtn{flex:1 1 0;min-width:0;position:relative;border:0;cursor:pointer;background:transparent;color:#201713;border-radius:999px;padding:3px 2px;font-weight:750;font-size:14.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:inherit;line-height:1.1}
+.viewer.hideui .vbtn,.viewer.hideui .vaillabel{opacity:0;pointer-events:none}
+.detail{background:#ffffff;padding:10px 16px 2px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.actbar{display:flex;align-items:stretch;background:linear-gradient(180deg,#fffdf8,#fff6ea);border:1px solid #f3e2cc;border-radius:999px;box-shadow:0 12px 32px rgba(234,88,12,.13),0 2px 8px rgba(0,0,0,.05);padding:6px 6px;margin:0}
+.actbtn{flex:1 1 0;min-width:0;position:relative;border:0;cursor:pointer;background:transparent;color:#201713;border-radius:999px;padding:3px 2px;font-weight:750;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:inherit;line-height:1.1}
 .actbtn+.actbtn::before{content:"";position:absolute;left:0;top:16%;height:68%;width:1px;background:#ecdcc4}
 .actbtn:active{transform:scale(.96)}
-.actbtn .aic{height:40px;display:grid;place-items:center;line-height:0;position:relative}
+.actbtn .aic{height:34px;display:grid;place-items:center;line-height:0;position:relative}
 .actbtn .aic svg{display:block}
 .actbtn .cnt{position:absolute;top:-4px;right:-14px;background:#ea580c;color:#fff;font-size:10.5px;font-weight:850;min-width:18px;height:18px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
 .actbtn .cnt:empty{display:none}
-.likebtn .zheart{position:relative;display:grid;place-items:center;width:56px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff3e2 0 58%,rgba(255,237,213,0) 72%)}
-.likebtn .zheart svg{width:40px;height:37px;display:block;filter:drop-shadow(0 4px 8px rgba(234,88,12,.35))}
-.likebtn .zheart b{position:absolute;inset:0;display:grid;place-items:center;color:#ffffff;font-size:19px;font-weight:900;font-style:italic;transform:translateY(-2px)}
+.likebtn .zheart{position:relative;display:grid;place-items:center;width:48px;height:38px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff3e2 0 58%,rgba(255,237,213,0) 72%)}
+.likebtn .zheart svg{width:34px;height:32px;display:block;filter:drop-shadow(0 4px 8px rgba(234,88,12,.35))}
+.likebtn .zheart b{position:absolute;inset:0;display:grid;place-items:center;color:#ffffff;font-size:16px;font-weight:900;font-style:italic;transform:translateY(-2px)}
 .likebtn.liked .zheart{background:radial-gradient(circle at 50% 45%,#ffe3c2 0 62%,rgba(255,227,194,0) 74%)}
 .likebtn.liked{color:#c2410c}
 .likebtn.pop{animation:likepop .35s ease}
 @keyframes likepop{40%{transform:scale(1.08)}}
-.savebtn .aic svg{width:29px;height:34px}
+.savebtn .aic svg{width:24px;height:28px}
+.actbtn .aic>svg{width:27px;height:27px}
 .savebtn.saved{color:#c2410c}
 .savebtn.saved .aic svg path{fill:#c2410c}
 .likeburst{position:fixed;inset:0;z-index:300;display:grid;place-items:center;pointer-events:none}
@@ -88,14 +91,19 @@ dialog{border:0;border-radius:26px;padding:0;max-width:min(760px,100vw);width:76
 .likeburst .mini{position:absolute;color:#f97316;animation:lbmini 1.15s ease-out forwards}
 @keyframes lbburst{0%{transform:scale(.6);opacity:0}22%{transform:scale(1.06);opacity:1}34%{transform:scale(1)}78%{opacity:1}100%{transform:scale(1.02) translateY(-8px);opacity:0}}
 @keyframes lbmini{0%{transform:translateY(8px) scale(.6);opacity:0}35%{opacity:1}100%{transform:translateY(-26px) scale(1.15);opacity:0}}
-.detail h2{margin:16px 0 4px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:#111111}
-.detail .dmeta{margin:0;color:#5f5f5f;font-size:14px;font-weight:500}
-.detail .dtags{margin:6px 0 0;color:#555555;font-size:14px;font-weight:500;line-height:1.55}
-.detail .ailabel{margin:10px 0 0;color:#767676;font-size:13px}
-.detail .pagelink{display:inline-block;margin-top:10px;color:#111;font-weight:700;font-size:14px}
-.comments{margin-top:20px;border-top:1px solid #eeeeee;padding-top:16px}
-.comments h3{margin:0 0 4px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:19px;font-weight:700;color:#111111}
-.comments .cnote{margin:0 0 12px;color:#767676;font-size:13px}
+.detail h2{margin:10px 0 2px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:18.5px;font-weight:750;letter-spacing:-.01em;line-height:1.25;color:#111111}
+.detail .dmeta{margin:0;color:#5f5f5f;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.detail .dtags{margin:3px 0 0;color:#555555;font-size:12.5px;font-weight:500;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detail .ailabel{margin:5px 0 0;color:#767676;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detail .pagelink{display:inline-block;margin-top:5px;color:#111;font-weight:700;font-size:12.5px}
+.csheetbg{position:fixed;inset:0;z-index:118;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+.csheetbg.open{opacity:1;pointer-events:auto}
+.comments{position:fixed;left:0;right:0;bottom:0;z-index:120;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);padding:16px 18px calc(16px + env(safe-area-inset-bottom));max-height:72dvh;overflow-y:auto;transform:translateY(110%);visibility:hidden;transition:transform .3s ease,visibility .3s}
+.comments.open{transform:translateY(0);visibility:visible}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cclose{border:0;background:#f3f3f3;color:#111;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;display:grid;place-items:center;flex:none}
+.comments h3{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;font-weight:750;color:#111111}
+.comments .cnote{margin:4px 0 12px;color:#767676;font-size:12px}
 .clist{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .citem{background:#f7f7f7;border-radius:16px;padding:10px 14px;color:#111;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
 .citem small{display:block;color:#8a8a8a;font-size:12px;margin-top:4px}
@@ -105,9 +113,9 @@ dialog{border:0;border-radius:26px;padding:0;max-width:min(760px,100vw);width:76
 .cform button{flex:none;border:0;cursor:pointer;background:#111;color:#fff;border-radius:999px;padding:13px 20px;font-weight:800;font-family:inherit}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,80px);z-index:200;background:#111;color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;box-shadow:0 12px 32px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:transform .3s ease,opacity .3s ease;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0);opacity:1}
-@media(max-width:700px){dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}.viewer{padding:0}.viewer img{border-radius:16px}.detail{padding:12px 14px 4px}.detail h2{font-size:21px}.actbtn{padding:3px 1px;font-size:13.5px}.actbar{padding:8px 4px}}
+@media(max-width:700px){dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}.viewer{padding:0;height:58dvh;border-radius:0 0 16px 16px}.viewer img{border-radius:0 0 16px 16px}.detail{padding:9px 14px 2px}.detail h2{font-size:18px}.detail .pagelink{display:none}.actbtn{padding:2px 1px;font-size:12.5px}.actbar{padding:5px 4px}}
 dialog::backdrop{background:rgba(20,12,4,.78)}
-.related{padding:10px 18px 26px;background:#ffffff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}.related h3{margin:10px 2px 14px;font-size:22px;font-weight:700;color:#111111}.relgrid{columns:3;column-gap:6px}.relgrid .card,.relgrid .ad{break-inside:avoid;margin-bottom:6px}#relSentinel{height:2px}.relLoading{text-align:center;color:#8a7a66;font-weight:650;min-height:24px}
+.related{padding:4px 16px 26px;background:#ffffff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}.related h3{margin:8px 2px 10px;font-size:18px;font-weight:700;color:#111111}.relgrid{columns:3;column-gap:6px}.relgrid .card,.relgrid .ad{break-inside:avoid;margin-bottom:6px}#relSentinel{height:2px}.relLoading{text-align:center;color:#8a7a66;font-weight:650;min-height:24px}
 @media(max-width:700px){.relgrid{columns:2;column-gap:6px}.relgrid .card,.relgrid .ad{margin-bottom:6px}.related{padding:6px 6px 22px}}
 footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 .bottomnav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;transform:translateX(-50%);transition:transform .32s ease,opacity .32s ease;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.16);display:flex;gap:2px;padding:5px;border:1px solid rgba(0,0,0,.07)}
@@ -150,7 +158,7 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 <p>Zaquna is a Pinterest-style photo library — any photo, any category, searchable: DP and model photos, fashion, wallpapers, nature, Islamic, AMOLED dark, cars, animals, architecture, food, travel, space and more. <span id="statPhotos"></span></p>
 <p>AI-generated images carry an <b>AI</b> label for transparency. Download free for personal use; check each photo before commercial use. No celebrity, logo or trademark images are published.</p></section>
 
-<dialog id="dlg"><div class="viewer" id="viewer"><img id="dimg" alt="">
+<dialog id="dlg"><div class="viewer" id="viewer"><img id="dimg" alt=""><span class="vaillabel">AI photo</span>
 <button class="vbtn vclose" aria-label="Close" onclick="dlg.close()">←</button>
 <button class="vbtn vfull" aria-label="Fullscreen" onclick="toggleFull()">⛶</button>
 <button class="vbtn vprev" aria-label="Previous photo" onclick="stepPhoto(-1)">‹</button>
@@ -168,8 +176,9 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 <p class="dtags" id="dtags"></p>
 <p class="ailabel">AI photo · AI-generated image — labelled for transparency.</p>
 <a class="pagelink" id="dpage" href="#">Open photo page</a>
-<div class="comments" id="comments">
-<h3>Comments</h3>
+<div class="csheetbg" id="commentBg" onclick="closeComments()"></div>
+<div class="comments" id="comments" role="dialog" aria-label="Comments">
+<div class="chead"><h3>Comments</h3><button class="cclose" aria-label="Close comments" onclick="closeComments()">✕</button></div>
 <p class="cnote">Comments are saved on this device only for now.</p>
 <div class="clist" id="commentList"></div>
 <div class="cform"><input id="commentInput" maxlength="300" placeholder="Add a comment" aria-label="Add a comment" enterkeyhint="send"><button onclick="postComment()">Post</button></div>
@@ -511,7 +520,7 @@ function openPhoto(id){const next=photos.find(p=>p.id==id);if(!next)return;
  (current.tags||[]).forEach(t=>{const tag=String(t).trim().replace(/^#+/,"").replace(/\s+/g,"-");const key=tag.toLowerCase();if(tag&&!seenTags.has(key)){seenTags.add(key);cleanTags.push("#"+tag)}});
  $("dtags").textContent=cleanTags.slice(0,8).join("  ");
  $("dpage").href="photo/"+current.id;signal(current,3);
- renderSave();renderLike();renderComments();
+ closeComments();renderSave();renderLike();renderComments();
  if(!$("dlg").open)$("dlg").showModal();
  $("dlg").scrollTop=0;renderRelated();
  clearPhotoParam();}
@@ -563,8 +572,9 @@ function renderComments(){const list=photoComments();
  $("commentList").innerHTML=list.length?list.map(c=>
   `<div class="citem">${esc(c.text)}<small>${esc(new Date(c.at).toLocaleString())}</small></div>`).join("")
   :'<p class="cempty">No comments yet. Be the first to comment.</p>';}
-function focusComment(){$("comments").scrollIntoView({behavior:"smooth",block:"start"});
- setTimeout(()=>$("commentInput").focus(),350);}
+function focusComment(){$("comments").classList.add("open");$("commentBg").classList.add("open");
+ setTimeout(()=>$("commentInput").focus(),300);}
+function closeComments(){$("comments").classList.remove("open");$("commentBg").classList.remove("open");}
 function postComment(){if(!current)return;const inp=$("commentInput"),text=inp.value.trim();
  if(!text){inp.focus();return}
  const all=loadComments();if(!Array.isArray(all[current.id]))all[current.id]=[];
