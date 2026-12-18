@@ -6,7 +6,7 @@
 <link rel="preload" href="data.json" as="fetch" crossorigin>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#fff8ee">
 <meta property="og:title" content="Zaquna — Free Photo Library"><meta property="og:description" content="Free photos, wallpapers & DP for every idea."><meta property="og:type" content="website"><meta property="og:url" content="https://www.zaquna.online/"><meta property="og:image" content="https://www.zaquna.online/photos/moon/moon-0001.webp"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23fff3e2'/><text x='50' y='72' font-size='62' text-anchor='middle' fill='%23f97316' font-family='Arial' font-weight='900'>Z</text></svg>">
+<link rel="icon" href="/photos/brand/zaquna-icon.webp?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Zaquna","url":"https://www.zaquna.online/","potentialAction":{"@type":"SearchAction","target":"https://www.zaquna.online/?q={query}","query-input":"required name=query"}}</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -15,9 +15,7 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-se
 a{color:inherit}
 .top{position:sticky;top:0;z-index:40;background:rgba(255,248,238,.94);backdrop-filter:blur(14px);padding:14px 18px 10px;max-width:1500px;margin:auto}
 .row1{display:flex;align-items:center;gap:12px}
-.logo{font-size:42px;font-weight:950;letter-spacing:-2.5px;line-height:1;position:relative;padding-bottom:7px;white-space:nowrap}
-.logo span{color:#f97316}
-.logo:after{content:"";position:absolute;left:44%;right:2px;bottom:0;height:6px;background:#f97316;border-radius:50%;transform:rotate(-2deg)}
+.logo{display:flex;align-items:center;gap:8px;line-height:0;flex:none}.logo .licon{height:54px;width:auto;display:block}.logo .ltext{height:28px;width:auto;display:block}
 .spacer{flex:1}
 .searchToggle{width:42px;height:42px;flex:0 0 42px;border:1px solid #f3e3cb;border-radius:50%;background:#fff;color:#191410;font-size:21px;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 16px rgba(120,72,20,.10)}
 .searchToggle.on{background:#f97316;color:#fff;border-color:#f97316}
@@ -65,7 +63,7 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 .bottomnav button.on{color:#f97316;background:#fff0df}
 .bottomnav button.on .ic svg{fill:rgba(249,115,22,.16)}
 @media(max-width:640px){
- .top{padding:12px 14px 8px}.logo{font-size:34px}.searchToggle{width:40px;height:40px;flex-basis:40px}
+ .top{padding:10px 14px 8px}.logo .licon{height:46px}.logo .ltext{height:24px}.searchToggle{width:40px;height:40px;flex-basis:40px}
  .search button{width:40px;height:40px;flex-basis:40px;font-size:17px}.search input{font-size:16px}
  .grid{gap:2px;padding:2px 2px 20px}.col{gap:2px}.card{border-radius:18px}
  .heart{width:42px;height:42px}.dl{padding:9px 14px;font-size:14px;left:10px;bottom:10px}.dots{right:10px;bottom:10px;width:40px;height:40px}
@@ -74,7 +72,7 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 </style></head><body>
 <header class="top">
  <div class="row1">
-  <div class="logo">Za<span>quna</span></div><div class="spacer"></div>
+  <a class="logo" href="/" aria-label="Zaquna home"><img class="licon" src="/photos/brand/zaquna-icon.webp?v=2" alt="" width="162" height="160" fetchpriority="high"><img class="ltext" src="/photos/brand/zaquna-text.webp?v=2" alt="Zaquna" width="493" height="120"></a><div class="spacer"></div>
   <button class="searchToggle" id="searchToggle" aria-label="Open search" aria-expanded="false" title="Search" onclick="toggleSearch()">⌕</button>
  </div>
  <div class="search" id="searchBar"><input id="q" placeholder="Search · খুঁজুন · खोजें · تلاش کریں · ابحث" aria-label="Search wallpapers" enterkeyhint="search"><button aria-label="Search" title="Search" onclick="resetRender()">⌕</button></div>

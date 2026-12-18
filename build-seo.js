@@ -23,7 +23,7 @@ const desc=c=>CATDESC[c]||`Free ${c} photos and wallpapers to search and downloa
 const byCat={};for(const p of photos)(byCat[p.category]??=[]).push(p);
 const css=`*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#fff8ee;color:#191410}
 a{color:inherit}header{display:flex;align-items:center;gap:12px;padding:14px 18px;max-width:1100px;margin:auto}
-.logo{font-size:34px;font-weight:950;letter-spacing:-2px;text-decoration:none}.logo span{color:#f97316}
+.logo{display:flex;align-items:center;gap:8px;line-height:0}.logo .licon{height:48px;width:auto;display:block}.logo .ltext{height:25px;width:auto;display:block}
 main{max-width:1100px;margin:auto;padding:0 16px 40px}h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:14px 0 8px}
 .meta{color:#8a7a66}.hero{display:block;margin:14px auto;max-width:min(560px,100%);width:100%;height:auto;border-radius:24px;background:#111}
 .btn{display:inline-block;background:#f97316;color:#fff;border-radius:999px;padding:13px 24px;font-weight:800;text-decoration:none;margin:8px 8px 8px 0}
@@ -38,9 +38,9 @@ const head=(title,d,url,img,ld)=>`<!DOCTYPE html><html lang="en"><head><meta cha
 <meta property="og:description" content="${esc(d)}"><meta property="og:type" content="website">
 <meta property="og:url" content="${url}"><meta property="og:image" content="${img}">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fff8ee">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23fff3e2'/><text x='50' y='72' font-size='62' text-anchor='middle' fill='%23f97316' font-family='Arial' font-weight='900'>Z</text></svg>">
+<link rel="icon" href="/photos/brand/zaquna-icon.webp?v=2">
 <script type="application/ld+json">${JSON.stringify(ld)}</script><style>${css}</style></head><body>
-<header><a class="logo" href="/">Za<span>quna</span></a></header>`;
+<header><a class="logo" href="/" aria-label="Zaquna home"><img class="licon" src="/photos/brand/zaquna-icon.webp?v=2" alt="" width="162" height="160"><img class="ltext" src="/photos/brand/zaquna-text.webp?v=2" alt="Zaquna" width="493" height="120"></a></header>`;
 const foot=`<footer>© 2026 Zaquna · <a href="/">Free photo library</a> · AI-generated images are labelled AI.<br>
 ${Object.keys(byCat).sort().map(c=>`<a href="/category/${c}">${cap(c)}</a>`).join(' · ')}</footer></body></html>`;
 function related(p,n=24){
