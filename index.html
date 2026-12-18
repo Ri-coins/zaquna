@@ -73,7 +73,7 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
   <button class="premium" onclick="goSection('about')"><span class="crown">♛</span> Premium</button>
   <button class="avatar" aria-label="Profile" onclick="goSection('about')">●</button>
  </div>
- <div class="search"><span class="mag">⌕</span><input id="q" placeholder="Search wallpapers..." aria-label="Search wallpapers"><button aria-label="Search" onclick="resetRender()">→</button></div>
+ <div class="search"><span class="mag">⌕</span><input id="q" placeholder="Search · খুঁজুন · खोजें · تلاش کریں · ابحث" aria-label="Search wallpapers"><button aria-label="Search" onclick="resetRender()">→</button></div>
  <nav class="chips" id="chips" aria-label="Categories"></nav>
 </header>
 
@@ -191,6 +191,105 @@ function rankFeed(list,mode){
  }
  for(const it of rest)out.push(it.p); /* tail: still unique, seen-penalised */
  return out;}
+
+/*MLSEARCH_START*/
+/* ---- Multilingual search: Bengali / Hindi / Urdu / Arabic + roman ----
+   Photo titles/tags are English; a foreign word expands to its English
+   equivalents, so মেহেদি / मेहंदी / مہندی / حناء all find "mehndi". */
+const SYN_GROUPS=[
+[["mehndi","henna"],["মেহেদি","মেহেন্দি","মেহেদী","হেনা","मेहंदी","मेहँदी","हिना","مہندی","حنا","حناء","حنة","mehandi","mehendi"]],
+[["dp","profile","picture","avatar"],["ডিপি","প্রোফাইল","डीपी","प्रोफ़ाइल","ڈی","پی","پروفائل","بروفايل","شخصية","pfp"]],
+[["model"],["মডেল","मॉडल","ماڈل","عارض","عارضة","موديل"]],
+[["fashion","outfit","dress"],["ফ্যাশন","পোশাক","জামা","শাড়ি","फैशन","कपड़े","साड़ी","पोशाक","فیشن","کپڑے","لباس","ساڑی","أزياء","ملابس","فستان","saree","poshak"]],
+[["nature","tree","forest"],["প্রকৃতি","গাছ","বন","জঙ্গল","प्रकृति","पेड़","जंगल","قدرت","درخت","جنگل","طبيعة","شجرة","غابة","prokriti","prakriti","gach","ped"]],
+[["car","cars"],["গাড়ি","কার","गाड़ी","कार","گاڑی","کار","سيارة","سيارات","gari","gaadi"]],
+[["abstract"],["বিমূর্ত","अमूर्त","تجریدی","تجريدي"]],
+[["portrait","face"],["প্রতিকৃতি","মুখ","पोर्ट्रेट","चेहरा","پورٹریٹ","چہرہ","بورتريه","وجه","mukh","chehra"]],
+[["islamic","mosque","eid","ramadan"],["ইসলামিক","ইসলাম","মসজিদ","ঈদ","রমজান","কাবা","इस्लामिक","मस्जिद","ईद","रमज़ान","काबा","اسلامی","مسجد","عید","رمضان","کعبہ","إسلامي","عيد","كعبة","masjid","kaaba"]],
+[["amoled","black","dark"],["কালো","অন্ধকার","ডার্ক","काला","अंधेरा","डार्क","کالا","اندھیرا","ڈارک","أسود","مظلم","داكن","kalo","kala"]],
+[["animals","animal"],["পশু","প্রাণী","जानवर","جانور","حيوانات","حيوان","poshu","janwar"]],
+[["lion"],["সিংহ","शेर","شیر","أسد","singho","sher"]],
+[["tiger"],["বাঘ","बाघ","باگھ","نمر","bagh"]],
+[["cat"],["বিড়াল","बिल्ली","بلی","قطة","biral","billi"]],
+[["dog"],["কুকুর","कुत्ता","کتا","كلب","kukur","kutta"]],
+[["bird"],["পাখি","पक्षी","پرندہ","طائر","pakhi"]],
+[["horse"],["ঘোড়া","घोड़ा","گھوڑا","حصان","ghora","ghoda"]],
+[["deer"],["হরিণ","हिरण","ہرن","غزال","horin","hiran"]],
+[["architecture","building","house","palace"],["ভবন","বাড়ি","স্থাপত্য","প্রাসাদ","इमारत","घर","महल","عمارت","گھر","محل","عمارة","مبنى","منزل","قصر","bari","ghar","mahal"]],
+[["food"],["খাবার","খাদ্য","खाना","भोजन","کھانا","خوراک","طعام","أكل","khabar","khana"]],
+[["biryani"],["বিরিয়ানি","बिरयानी","بریانی","برياني"]],
+[["travel"],["ভ্রমণ","সফর","यात्रा","सफर","سفر","سیاحت","سياحة","رحلة","bhromon","yatra","safar"]],
+[["space","galaxy"],["মহাকাশ","अंतरिक्ष","خلا","فضاء","mohakash"]],
+[["star","stars"],["তারা","तारा","ستارہ","نجم","tara"]],
+[["moon"],["চাঁদ","चाँद","چاند","قمر","chand"]],
+[["planet"],["গ্রহ","ग्रह","سیارہ","كوكب"]],
+[["flowers","flower","rose","roses"],["ফুল","গোলাপ","फूल","गुलाब","پھول","گلاب","زهرة","ورد","ورود","ful","phool","golap","gulab"]],
+[["city"],["শহর","शहर","شہر","مدينة","shohor","shahar"]],
+[["ocean","sea","beach"],["সমুদ্র","সাগর","समुद्र","सागर","سمندر","بحر","محيط","shomudro","samudra","sagar","samandar"]],
+[["mountain","mountains"],["পাহাড়","পর্বত","पहाड़","पर्वत","پہاڑ","جبل","جبال","pahar","pahad"]],
+[["interior","room","home"],["ঘর","রুম","কক্ষ","कमरा","کمرہ","غرفة","ديكور","ghor","kamra"]],
+[["technology","computer","phone"],["প্রযুক্তি","কম্পিউটার","মোবাইল","ফোন","तकनीक","कंप्यूटर","मोबाइल","फोन","ٹیکنالوجی","کمپیوٹر","موبائل","فون","تقنية","كمبيوتر","هاتف","جوال"]],
+[["sports","sport"],["খেলা","खेल","کھیل","رياضة","khela","khel"]],
+[["cricket"],["ক্রিকেট","क्रिकेट","کرکٹ","كريكيت"]],
+[["football"],["ফুটবল","फुटबॉल","فٹبال","كرة"]],
+[["art","painting"],["শিল্প","আঁকা","চিত্র","कला","चित्र","पेंटिंग","فن","پینٹنگ","رسم","لوحة","shilpo","kala"]],
+[["background","wallpaper"],["wallpaper","wallpapers","ওয়ালপেপার","वॉलपेपर","وال","پیپر","خلفية","خلفيات"]],
+[["girl","woman"],["মেয়ে","মহিলা","নারী","लड़की","महिला","औरत","لڑکی","عورت","خاتون","فتاة","امرأة","بنت","meye","ladki","larki"]],
+[["boy","man"],["ছেলে","পুরুষ","লোক","लड़का","आदमी","पुरुष","لڑکا","آدمی","مرد","ولد","رجل","شاب","chele","ladka","larka"]],
+[["anime","cartoon"],["অ্যানিমে","কার্টুন","एनीमे","कार्टून","اینیمی","کارٹون","أنمي","كرتون"]],
+[["bridal","bride","wedding"],["কনে","বিয়ে","বিবাহ","दुल्हन","शादी","विवाह","دلہن","شادی","عروس","زفاف","kone","biye","dulhan","shadi","shaadi"]],
+[["sunset"],["সূর্যাস্ত","सूर्यास्त","غروب"]],
+[["sky"],["আকাশ","आसमान","آسمان","سماء","akash","aasman"]],
+[["cloud"],["মেঘ","बादल","بادل","غيم","megh","badal"]],
+[["rain"],["বৃষ্টি","बारिश","بارش","مطر","brishti","barish"]],
+[["snow"],["বরফ","बर्फ","برف","ثلج","borof","barf"]],
+[["beautiful","cute","aesthetic","elegant"],["সুন্দর","सुंदर","खूबसूरत","خوبصورت","پیارا","جميل","جميلة","shundor","sundar","khubsurat"]],
+[["hand","hands"],["হাত","हाथ","ہاتھ","يد","hat","haath"]],
+[["feet","foot"],["পা","पैर","پاؤں","قدم","pa","pair"]],
+[["finger"],["আঙুল","उंगली","انگلی","إصبع","angul","ungli"]],
+[["design"],["ডিজাইন","নকশা","डिज़ाइन","ڈیزائن","تصميم","نقش","noksha"]],
+[["photo","picture","image"],["ফটো","ছবি","फोटो","तस्वीर","فوٹو","صورة","صور","chobi","tasveer","tasvir"]],
+[["night"],["রাত","रात","رات","ليل","raat"]],
+[["love","heart"],["ভালোবাসা","হৃদয়","प्यार","दिल","محبت","دل","حب","قلب","bhalobasha","pyaar","mohabbat"]],
+[["red"],["লাল","लाल","سرخ","أحمر","lal"]],
+[["blue"],["নীল","नीला","نیلا","أزرق","nil","neela"]],
+[["green"],["সবুজ","हरा","سبز","أخضر","shobuj","hara"]],
+[["pink"],["গোলাপি","गुलाबी","گلابی","وردي","golapi","gulabi"]],
+[["white"],["সাদা","सफेद","سفید","أبيض","shada","safed"]],
+[["yellow","golden"],["হলুদ","पीला","پیلا","أصفر","holud","peela"]],
+[["purple"],["বেগুনি","बैंगनी","جامنی","بنفسجي","beguni"]],
+[["garden"],["বাগান","बगीचा","باغ","حديقة","bagan","bagicha"]],
+[["river","lake"],["নদী","झील","ندی","نهر","بحيرة","nodi"]],
+[["village"],["গ্রাম","गाँव","گاؤں","قرية","gram","gaon"]],
+[["butterfly"],["প্রজাপতি","तितली","تتلی","فراشة","projapoti","titli"]],
+[["mandala"],["মণ্ডল","मंडल","منڈل","ماندالا"]],
+[["arabic"],["আরবি","अरबी","عربی","عربي"]],
+[["traditional"],["ঐতিহ্যবাহী","पारंपरिक","روایتی","تقليدي"]],
+[["simple","minimal"],["সহজ","सरल","آسان","بسيط","shohoj","saral"]],
+[["colorful"],["রঙিন","रंगीन","رنگین","ملون","rongin","rangeen"]]
+];
+function normQ(s){return String(s??"").toLowerCase().normalize("NFKD")
+ .replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640\u200c\u200d]/g,"")
+ .replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[إأآ]/g,"ا")
+ .replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/\s+/g," ").trim()}
+const SYN_MAP={};
+for(const[en,words]of SYN_GROUPS)for(const w of words)SYN_MAP[normQ(w)]=en;
+function expandQuery(q){return normQ(q).split(" ").filter(Boolean)
+ .map(t=>({orig:t,alts:SYN_MAP[t]||[]}));}
+function photoWords(p){if(p._words)return p._words;
+ const hay=normQ(p.title+" "+p.category+" "+(p.tags||[]).join(" "));
+ return p._words=new Set(hay.split(/[^\p{L}\p{N}]+/u).filter(Boolean));}
+function photoMatches(p,queryTokens){
+ if(!queryTokens.length)return true;
+ const words=photoWords(p);
+ return queryTokens.every(({orig,alts})=>{
+  /* expansions must match a whole word (গাড়ি->car must not hit cartoon) */
+  if(alts.some(a=>words.has(a)||words.has(a+"s")))return true;
+  /* original token: exact or prefix, so partial English typing works */
+  for(const w of words)if(w===orig||(orig.length>=3&&w.startsWith(orig)&&w.length-orig.length<=3))return true;
+  return false;});}
+/*MLSEARCH_END*/
+
 decayScores();
 $("chips").innerHTML=CATS.map(c=>`<button class="chip${c=='all'?' on':''}" data-c="${c}">${ICONS[c]||""} ${c=='all'?'Trending':c=='dp'?'DP':c}</button>`).join("");
 $("chips").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;showSaved=false;feedMode="foryou";setNav("home");
@@ -248,9 +347,11 @@ function appendBatch(count=BATCH){if(appending||shown>=filtered.length){updateMo
  }
  shown=end;appending=false;updateMoreUI();}
 function resetRender(){
- const s=$("q").value.toLowerCase().trim();
- const base=photos.filter(p=>(!showSaved||savedSet.has(p.id))&&(cat=="all"||p.category==cat)&&(!s||(p.title+" "+p.category+" "+(p.tags||[]).join(" ")).toLowerCase().includes(s)));
- if(s&&s.length>2){bump("cat",s,3);bump("tag",s,2);}
+ const s=$("q").value.trim();
+ const qTokens=expandQuery(s);
+ const base=photos.filter(p=>(!showSaved||savedSet.has(p.id))&&(cat=="all"||p.category==cat)&&photoMatches(p,qTokens));
+ if(s&&s.length>2){for(const t of qTokens){const c=t.alts.find(a=>CATS.includes(a));
+  if(c)bump("cat",c,3);bump("tag",t.alts[0]||t.orig,2);}}
  filtered=showSaved?base:rankFeed(base,s?"discover":feedMode);
  const hasInterest=Object.keys(interest.cat).length>0;
  $("count").textContent=filtered.length.toLocaleString()+" photos"+(showSaved?" saved":cat!="all"?" in "+cat:s?` for \u201c${s}\u201d`:feedMode==="discover"?" · Explore — fresh mix":hasInterest?" · For you — based on your interest":" · Fresh mix");
