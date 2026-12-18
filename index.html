@@ -119,18 +119,87 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const savedSet=new Set(JSON.parse(localStorage.getItem("zaquna_saved")||"[]"));
 function persistSaved(){localStorage.setItem("zaquna_saved",JSON.stringify([...savedSet]))}
+/* ---- Zaquna feed algorithm (Pinterest-style, on-device only) ----
+   Interest profile in localStorage: category/tag scores from open/save/
+   download/search/chip signals, 14-day decay. Seen photos are pushed
+   down next visit (never repeated in one feed). Greedy diversity pick:
+   no category floods the screen, order differs every visit. */
+let feedMode="foryou"; /* foryou = interest-ranked, discover = pure varied */
+const SESSION_SEED=Math.random()*1e9;
+function loadJSON(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+let interest=loadJSON("zaquna_interest_v1",{cat:{},tag:{}});
+let seenMap=loadJSON("zaquna_seen_v1",{}); /* id -> ts, capped */
+function decayScores(){const now=Date.now();let dirty=false;
+ for(const g of["cat","tag"])for(const k in interest[g]){const e=interest[g][k];
+  const f=Math.exp(-(now-e.t)/(14*864e5));e.s*=f;e.t=now;if(e.s<0.05){delete interest[g][k];dirty=true}}
+ if(dirty)persistInterest();}
+function persistInterest(){try{localStorage.setItem("zaquna_interest_v1",JSON.stringify(interest))}catch(e){}}
+function bump(group,key,amt){if(!key)return;const e=interest[group][key]||{s:0,t:Date.now()};
+ e.s=Math.max(0,Math.min(60,e.s+amt));e.t=Date.now();interest[group][key]=e;persistInterest();}
+function signal(p,amt){if(!p)return;bump("cat",p.category,amt);
+ (p.tags||[]).slice(0,5).forEach(t=>bump("tag",String(t).toLowerCase(),amt*0.35));}
+function markSeen(id){seenMap[id]=Date.now();
+ const keys=Object.keys(seenMap);if(keys.length>900){keys.sort((a,b)=>seenMap[a]-seenMap[b]);
+  keys.slice(0,keys.length-900).forEach(k=>delete seenMap[k]);}
+ try{localStorage.setItem("zaquna_seen_v1",JSON.stringify(seenMap))}catch(e){}}
+function hashRand(str){let h=(SESSION_SEED^str.length)>>>0;
+ for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=(h<<13)|(h>>>19)}
+ h=Math.imul(h^(h>>>16),2246822507);h=Math.imul(h^(h>>>13),3266489909);
+ return ((h^(h>>>16))>>>0)/4294967296}
+function photoScore(p,mode){
+ let sc=hashRand(p.id)*3.0; /* per-visit variety */
+ if(mode==="foryou"){
+  const c=interest.cat[p.category];if(c)sc+=Math.log1p(c.s)*1.15;
+  let ts=0;(p.tags||[]).forEach(t=>{const e=interest.tag[String(t).toLowerCase()];if(e)ts+=Math.log1p(e.s)});
+  sc+=Math.min(ts,6)*0.3;
+  if(savedSet.has(p.id))sc+=0.8;
+ }
+ const seenAt=seenMap[p.id];
+ if(seenAt){const ageH=(Date.now()-seenAt)/36e5;sc-=ageH<24?7:ageH<24*7?4:1.5;} /* fresh first */
+ return sc;}
+function rankFeed(list,mode){
+ /* dedupe by id+file: same photo can never repeat in one feed */
+ const seenIds=new Set(),uniq=[];
+ for(const p of list){const k=p.id+"|"+p.file;if(seenIds.has(k))continue;seenIds.add(k);uniq.push(p)}
+ const all=uniq.map(p=>({p,s:photoScore(p,mode)})).sort((a,b)=>b.s-a.s);
+ /* candidate pool: top scored + best of every category, so a strong
+    interest can never push all other categories out of reach */
+ const scored=all.slice(0,500),rest=[],perCat={};
+ for(const it of all.slice(500)){const c=it.p.category;
+  if((perCat[c]=(perCat[c]||0)+1)<=20)scored.push(it);else rest.push(it)}
+ /* greedy diversity with O(1) recent-window counts (fast on phones):
+    interest lifts a category, but it can never flood the screen */
+ const out=[],recent=[],catCount={},tagCount={};
+ const bumpCount=(p,d)=>{catCount[p.category]=(catCount[p.category]||0)+d;
+  (p.tags||[]).forEach(t=>{tagCount[t]=(tagCount[t]||0)+d});};
+ while(scored.length){
+  let bestI=0,bestV=-Infinity;
+  const scan=scored.length; /* pool is capped, full scan is cheap */
+  const distinctRecent=Object.keys(catCount).filter(k=>catCount[k]>0).length;
+  for(let i=0;i<scan;i++){const it=scored[i];let v=it.s;
+   const sameCat=catCount[it.p.category]||0;
+   let sameTag=0;(it.p.tags||[]).forEach(t=>{sameTag+=tagCount[t]||0});
+   v-=sameCat*2.7+Math.min(sameTag,8)*0.18;
+   if(sameCat>=6)v-=60; /* hard cap: max ~6 of one category per 14 */
+   if(recent.length>=10&&distinctRecent<5&&sameCat>0)v-=9; /* keep mix varied */
+   const n=recent.length;
+   if(n>1&&recent[n-1].category===it.p.category&&recent[n-2].category===it.p.category)v-=25;
+   if(v>bestV){bestV=v;bestI=i}}
+  const pick=scored.splice(bestI,1)[0].p;out.push(pick);
+  recent.push(pick);bumpCount(pick,1);
+  if(recent.length>14)bumpCount(recent.shift(),-1);
+ }
+ for(const it of rest)out.push(it.p); /* tail: still unique, seen-penalised */
+ return out;}
+decayScores();
 $("chips").innerHTML=CATS.map(c=>`<button class="chip${c=='all'?' on':''}" data-c="${c}">${ICONS[c]||""} ${c=='all'?'Trending':c=='dp'?'DP':c}</button>`).join("");
-$("chips").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;showSaved=false;setNav("home");
+$("chips").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;showSaved=false;feedMode="foryou";setNav("home");
+ if(cat!=="all")bump("cat",cat,2);
  document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.c==cat));resetRender()};
 let searchTimer;$("q").oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(resetRender,150)};
 $("q").onkeydown=e=>{if(e.key==="Enter")resetRender()};
 const params=new URLSearchParams(location.search); if(params.get('q'))$("q").value=params.get('q');
-/* Trending order: interleave categories so the masonry mixes subjects + heights. */
-function trending(list){const byCat={};list.forEach(p=>{(byCat[p.category]=byCat[p.category]||[]).push(p)});
- const keys=Object.keys(byCat),out=[];let added=true;
- while(added){added=false;for(const k of keys){if(byCat[k].length){out.push(byCat[k].shift());added=true}}}
- return out}
-async function load(){try{photos=trending(await(await fetch("data.json")).json())}catch(e){photos=[]}
+async function load(){try{photos=await(await fetch("data.json")).json()}catch(e){photos=[]}
  $("statPhotos").textContent=photos.length.toLocaleString()+" photos in 22 categories, free download.";resetRender();}
 const lazyObserver=("IntersectionObserver" in window)?new IntersectionObserver(entries=>{
  for(const e of entries){if(!e.isIntersecting)continue;const img=e.target;lazyObserver.unobserve(img);
@@ -142,8 +211,12 @@ function buildColumns(){const n=columnCount();$("grid").innerHTML="";cols=[];col
  for(let i=0;i<n;i++){const d=document.createElement("div");d.className="col";$("grid").appendChild(d);cols.push(d)}}
 function shortestColumn(){let m=0;for(let i=1;i<colHeights.length;i++)if(colHeights[i]<colHeights[m])m=i;return m}
 function addToMasonry(el,estimatedHeight){const c=shortestColumn();cols[c].appendChild(el);colHeights[c]+=estimatedHeight+0.04}
+const seenObserver=("IntersectionObserver" in window)?new IntersectionObserver(es=>{
+ for(const e of es)if(e.isIntersecting){seenObserver.unobserve(e.target);markSeen(e.target.dataset.pid);}
+},{threshold:0.35}):null;
 function cardElement(p,i){const w=p.w||736,h=p.h||1312;
- const el=document.createElement("article");el.className="card";el.title=p.title;
+ const el=document.createElement("article");el.className="card";el.title=p.title;el.dataset.pid=p.id;
+ if(seenObserver)seenObserver.observe(el);
  el.onclick=()=>openPhoto(p.id);
  const eager=i<6,saved=savedSet.has(p.id);
  el.innerHTML=`<span class="badge">AI</span>
@@ -152,10 +225,10 @@ function cardElement(p,i){const w=p.w||736,h=p.h||1312;
  <a class="dl" href="${esc(p.file)}" download>⬇ Download</a>
  <button class="dots" aria-label="Photo details">•••</button>`;
  el.querySelector(".heart").onclick=e=>{e.stopPropagation();const b=e.currentTarget;
-  if(savedSet.has(p.id)){savedSet.delete(p.id);b.classList.remove("saved");b.textContent="♡"}
-  else{savedSet.add(p.id);b.classList.add("saved");b.textContent="♥"}
+  if(savedSet.has(p.id)){savedSet.delete(p.id);b.classList.remove("saved");b.textContent="♡";signal(p,-4)}
+  else{savedSet.add(p.id);b.classList.add("saved");b.textContent="♥";signal(p,5)}
   persistSaved();if(showSaved)resetRender();};
- el.querySelector(".dl").onclick=e=>e.stopPropagation();
+ el.querySelector(".dl").onclick=e=>{e.stopPropagation();signal(p,6)};
  el.querySelector(".dots").onclick=e=>{e.stopPropagation();openPhoto(p.id)};
  const img=el.querySelector("img");
  if(eager){if(img.complete)img.classList.add("loaded");else img.onload=()=>img.classList.add("loaded")}
@@ -176,8 +249,11 @@ function appendBatch(count=BATCH){if(appending||shown>=filtered.length){updateMo
  shown=end;appending=false;updateMoreUI();}
 function resetRender(){
  const s=$("q").value.toLowerCase().trim();
- filtered=photos.filter(p=>(!showSaved||savedSet.has(p.id))&&(cat=="all"||p.category==cat)&&(!s||(p.title+" "+p.category+" "+(p.tags||[]).join(" ")).toLowerCase().includes(s)));
- $("count").textContent=filtered.length.toLocaleString()+" photos"+(showSaved?" saved":"")+(cat!="all"?" in "+cat:"")+(s?` for \u201c${s}\u201d`:"");
+ const base=photos.filter(p=>(!showSaved||savedSet.has(p.id))&&(cat=="all"||p.category==cat)&&(!s||(p.title+" "+p.category+" "+(p.tags||[]).join(" ")).toLowerCase().includes(s)));
+ if(s&&s.length>2){bump("cat",s,3);bump("tag",s,2);}
+ filtered=showSaved?base:rankFeed(base,s?"discover":feedMode);
+ const hasInterest=Object.keys(interest.cat).length>0;
+ $("count").textContent=filtered.length.toLocaleString()+" photos"+(showSaved?" saved":cat!="all"?" in "+cat:s?` for \u201c${s}\u201d`:feedMode==="discover"?" · Explore — fresh mix":hasInterest?" · For you — based on your interest":" · Fresh mix");
  shown=0;buildColumns();
  if(!filtered.length){$("grid").innerHTML=showSaved?"<p>No saved photos yet. Tap ♡ on any photo to save it here.</p>":"<p>No photos found. Try another search.</p>";updateMoreUI();return}
  appendBatch();}
@@ -194,17 +270,18 @@ addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(
 function setNav(name){["Home","Explore","Saved","Profile"].forEach(n=>$("nav"+n).classList.toggle("on",n.toLowerCase()===name))}
 function goSection(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
 function navGo(name){setNav(name);
- if(name==="home"){showSaved=false;cat="all";$("q").value="";
+ if(name==="home"){showSaved=false;feedMode="foryou";cat="all";$("q").value="";
   document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.c=="all"));
   resetRender();scrollTo({top:0,behavior:"smooth"});}
- else if(name==="explore"){showSaved=false;resetRender();scrollTo({top:0,behavior:"smooth"});setTimeout(()=>$("q").focus(),350);}
+ else if(name==="explore"){showSaved=false;feedMode="discover";cat="all";$("q").value="";
+  document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.c=="all"));resetRender();scrollTo({top:0,behavior:"smooth"});setTimeout(()=>$("q").focus(),350);}
  else if(name==="saved"){showSaved=true;resetRender();scrollTo({top:0,behavior:"smooth"});}
  else{goSection("about");}}
 function openPhoto(id){current=photos.find(p=>p.id==id);if(!current)return;
  $("dimg").src=current.file;$("dimg").alt=current.title;$("dtitle").textContent=current.title;
  $("dmeta").textContent=current.category+" · "+(current.w||"")+"×"+(current.h||"")+" · free download";
  $("dtags").textContent=(current.tags||[]).map(t=>"#"+t).join(" ");
- $("ddl").href=current.file;$("dlg").showModal();
+ $("ddl").href=current.file;$("ddl").onclick=()=>signal(current,6);signal(current,3);$("dlg").showModal();
  history.replaceState(null,"","?photo="+current.id);}
 function sharePhoto(){const url=location.origin+location.pathname+"?photo="+current.id;
  navigator.share?navigator.share({title:current.title+" — Zaquna",url}):navigator.clipboard.writeText(url).then(()=>alert("Link copied"))}
