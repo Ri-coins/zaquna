@@ -61,23 +61,33 @@ dialog{border:0;border-radius:26px;padding:0;max-width:min(760px,100vw);width:76
 .vprev{left:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;background:rgba(255,255,255,.62);font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.12)}.vnext{right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;background:rgba(255,255,255,.62);font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .viewer.hideui .vbtn{opacity:0;pointer-events:none}
 .detail{background:#ffffff;padding:14px 18px 6px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.actbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.actbtn{border:0;cursor:pointer;background:#f3f3f3;color:#111;border-radius:999px;padding:11px 16px;font-weight:750;font-size:15px;display:inline-flex;gap:7px;align-items:center;text-decoration:none;font-family:inherit}
-.actbtn:active{transform:scale(.97)}
-.actbtn .cnt{font-weight:800}
-.likebtn{position:relative;background:#fff3e8;color:#111111}
-.likebtn .zheart{position:relative;display:inline-grid;place-items:center;width:24px;height:22px;flex:none}
-.likebtn .zheart svg{width:24px;height:22px;display:block}
-.likebtn .zheart b{position:absolute;inset:0;display:grid;place-items:center;color:#ffffff;font-size:11px;font-weight:900;font-style:italic;transform:translateY(-1px)}
-.likebtn.liked{background:#ea580c;color:#ffffff}
-.likebtn.liked .zheart svg path{fill:#ffffff}
-.likebtn.liked .zheart b{color:#ea580c}
+.actbar{display:flex;align-items:stretch;background:linear-gradient(180deg,#fffdf8,#fff6ea);border:1px solid #f3e2cc;border-radius:999px;box-shadow:0 12px 32px rgba(234,88,12,.13),0 2px 8px rgba(0,0,0,.05);padding:9px 8px;margin:2px 0 4px}
+.actbtn{flex:1 1 0;min-width:0;position:relative;border:0;cursor:pointer;background:transparent;color:#201713;border-radius:999px;padding:3px 2px;font-weight:750;font-size:14.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:inherit;line-height:1.1}
+.actbtn+.actbtn::before{content:"";position:absolute;left:0;top:16%;height:68%;width:1px;background:#ecdcc4}
+.actbtn:active{transform:scale(.96)}
+.actbtn .aic{height:40px;display:grid;place-items:center;line-height:0;position:relative}
+.actbtn .aic svg{display:block}
+.actbtn .cnt{position:absolute;top:-4px;right:-14px;background:#ea580c;color:#fff;font-size:10.5px;font-weight:850;min-width:18px;height:18px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.actbtn .cnt:empty{display:none}
+.likebtn .zheart{position:relative;display:grid;place-items:center;width:56px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff3e2 0 58%,rgba(255,237,213,0) 72%)}
+.likebtn .zheart svg{width:40px;height:37px;display:block;filter:drop-shadow(0 4px 8px rgba(234,88,12,.35))}
+.likebtn .zheart b{position:absolute;inset:0;display:grid;place-items:center;color:#ffffff;font-size:19px;font-weight:900;font-style:italic;transform:translateY(-2px)}
+.likebtn.liked .zheart{background:radial-gradient(circle at 50% 45%,#ffe3c2 0 62%,rgba(255,227,194,0) 74%)}
+.likebtn.liked{color:#c2410c}
 .likebtn.pop{animation:likepop .35s ease}
-@keyframes likepop{40%{transform:scale(1.12)}}
-.floatheart{position:absolute;left:16px;top:2px;color:#f97316;font-size:13px;pointer-events:none;animation:floatheart .9s ease-out forwards;z-index:6}
-@keyframes floatheart{to{transform:translateY(-34px) scale(1.25);opacity:0}}
-.savebtn{margin-left:auto;background:#e60023;color:#fff;padding:12px 26px;font-weight:850}
-.savebtn.saved{background:#111111}
+@keyframes likepop{40%{transform:scale(1.08)}}
+.savebtn .aic svg{width:29px;height:34px}
+.savebtn.saved{color:#c2410c}
+.savebtn.saved .aic svg path{fill:#c2410c}
+.likeburst{position:fixed;inset:0;z-index:300;display:grid;place-items:center;pointer-events:none}
+.likeburst .lbcard{position:relative;background:rgba(255,250,242,.96);border-radius:28px;padding:30px 44px 20px;text-align:center;box-shadow:0 18px 50px rgba(234,88,12,.28);animation:lbburst 1.15s ease forwards}
+.likeburst .lbheart{position:relative;display:inline-grid;place-items:center}
+.likeburst .lbheart svg{width:104px;height:96px;display:block;filter:drop-shadow(0 10px 20px rgba(234,88,12,.4))}
+.likeburst .lbheart b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:50px;font-weight:900;font-style:italic;transform:translateY(-5px)}
+.likeburst .lblabel{margin-top:8px;color:#ea580c;font-size:19px;font-weight:850}
+.likeburst .mini{position:absolute;color:#f97316;animation:lbmini 1.15s ease-out forwards}
+@keyframes lbburst{0%{transform:scale(.6);opacity:0}22%{transform:scale(1.06);opacity:1}34%{transform:scale(1)}78%{opacity:1}100%{transform:scale(1.02) translateY(-8px);opacity:0}}
+@keyframes lbmini{0%{transform:translateY(8px) scale(.6);opacity:0}35%{opacity:1}100%{transform:translateY(-26px) scale(1.15);opacity:0}}
 .detail h2{margin:16px 0 4px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:#111111}
 .detail .dmeta{margin:0;color:#5f5f5f;font-size:14px;font-weight:500}
 .detail .dtags{margin:6px 0 0;color:#555555;font-size:14px;font-weight:500;line-height:1.55}
@@ -95,7 +105,7 @@ dialog{border:0;border-radius:26px;padding:0;max-width:min(760px,100vw);width:76
 .cform button{flex:none;border:0;cursor:pointer;background:#111;color:#fff;border-radius:999px;padding:13px 20px;font-weight:800;font-family:inherit}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,80px);z-index:200;background:#111;color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;box-shadow:0 12px 32px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:transform .3s ease,opacity .3s ease;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0);opacity:1}
-@media(max-width:700px){dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}.viewer{padding:0}.viewer img{border-radius:16px}.detail{padding:12px 14px 4px}.detail h2{font-size:21px}.actbtn{padding:10px 13px;font-size:14px}.savebtn{padding:11px 22px}}
+@media(max-width:700px){dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}.viewer{padding:0}.viewer img{border-radius:16px}.detail{padding:12px 14px 4px}.detail h2{font-size:21px}.actbtn{padding:3px 1px;font-size:13.5px}.actbar{padding:8px 4px}}
 dialog::backdrop{background:rgba(20,12,4,.78)}
 .related{padding:10px 18px 26px;background:#ffffff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}.related h3{margin:10px 2px 14px;font-size:22px;font-weight:700;color:#111111}.relgrid{columns:3;column-gap:6px}.relgrid .card,.relgrid .ad{break-inside:avoid;margin-bottom:6px}#relSentinel{height:2px}.relLoading{text-align:center;color:#8a7a66;font-weight:650;min-height:24px}
 @media(max-width:700px){.relgrid{columns:2;column-gap:6px}.relgrid .card,.relgrid .ad{margin-bottom:6px}.related{padding:6px 6px 22px}}
@@ -148,10 +158,10 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 </div>
 <div class="detail">
 <div class="actbar">
-<button class="actbtn likebtn" id="likeBtn" onclick="toggleLike()" aria-label="Like" aria-pressed="false"><span class="zheart" aria-hidden="true"><svg viewBox="0 0 24 22"><defs><linearGradient id="zheartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs><path fill="url(#zheartGrad)" d="M12 21C7 16.8 2.5 13.2 2.5 8.9 2.5 5.6 5 3.2 8 3.2c1.7 0 3.2.8 4 2 .8-1.2 2.3-2 4-2 3 0 5.5 2.4 5.5 5.7 0 4.3-4.5 7.9-9.5 12.1z"/></svg><b>Z</b></span><span id="likeLabel">Like</span></button>
-<button class="actbtn" id="commentBtn" onclick="focusComment()" aria-label="Comment">💬 Comment <span class="cnt" id="commentCount"></span></button>
-<button class="actbtn" onclick="sharePhoto()" aria-label="Share">↗ Share</button>
-<button class="actbtn savebtn" id="saveBtn" onclick="toggleSave()">Save</button>
+<button class="actbtn likebtn" id="likeBtn" onclick="toggleLike()" aria-label="Z Like" aria-pressed="false"><span class="aic"><span class="zheart" aria-hidden="true"><svg viewBox="0 0 24 22"><defs><linearGradient id="zheartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset=".55" stop-color="#f97316"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs><path fill="url(#zheartGrad)" d="M12 21C7 16.8 2.5 13.2 2.5 8.9 2.5 5.6 5 3.2 8 3.2c1.7 0 3.2.8 4 2 .8-1.2 2.3-2 4-2 3 0 5.5 2.4 5.5 5.7 0 4.3-4.5 7.9-9.5 12.1z"/></svg><b>Z</b></span></span><span id="likeLabel">Z Like</span></button>
+<button class="actbtn savebtn" id="saveBtn" onclick="toggleSave()" aria-label="Save" aria-pressed="false"><span class="aic" aria-hidden="true"><svg viewBox="0 0 24 28"><path fill="#f97316" d="M4 1.5h16a1.5 1.5 0 0 1 1.5 1.5v23.2L12 19.4 2.5 26.2V3A1.5 1.5 0 0 1 4 1.5z"/><path d="m8.2 12.4 3.8-3.6 3.8 3.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="saveLabel">Save</span></button>
+<button class="actbtn" onclick="sharePhoto()" aria-label="Share"><span class="aic" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#201713" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.8 10.6 13.7"/><path d="M21.5 2.8 14.9 21.2l-4.3-7.5L3 9.4z"/></svg></span><span>Share</span></button>
+<button class="actbtn" id="commentBtn" onclick="focusComment()" aria-label="Comment"><span class="aic" aria-hidden="true"><svg viewBox="0 0 24 24" width="33" height="33" fill="none" stroke="#201713" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.6c0 4.5-4 8.1-9 8.1-1 0-2-.15-2.9-.43L4 20.6l1.5-3.9C4.55 15.4 4 13.6 4 11.6 4 7.1 8 3.5 12 3.5s9 3.6 9 8.1z"/><circle cx="8.2" cy="11.6" r="1.15" fill="#201713" stroke="none"/><circle cx="12" cy="11.6" r="1.15" fill="#201713" stroke="none"/><circle cx="15.8" cy="11.6" r="1.15" fill="#201713" stroke="none"/></svg><span class="cnt" id="commentCount"></span></span><span>Comment</span></button>
 </div>
 <h2 id="dtitle"></h2>
 <p class="dmeta" id="dmeta"></p>
@@ -523,19 +533,24 @@ let toastTimer=null;
 function showToast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600);}
 function renderSave(){if(!current)return;const b=$("saveBtn"),on=savedSet.has(current.id);
- b.textContent=on?"Saved":"Save";b.classList.toggle("saved",on);
+ $("saveLabel").textContent=on?"Saved":"Save";b.classList.toggle("saved",on);
  b.setAttribute("aria-pressed",on?"true":"false");}
 function loadLikes(){return new Set(loadJSON("zaquna_likes_v1",[]))}
 function renderLike(){if(!current)return;const on=loadLikes().has(current.id),b=$("likeBtn");
  b.classList.toggle("liked",on);b.setAttribute("aria-pressed",on?"true":"false");
- $("likeLabel").textContent=on?"Liked":"Like";}
+ $("likeLabel").textContent=on?"Liked":"Z Like";}
 function toggleLike(){if(!current)return;const likes=loadLikes(),b=$("likeBtn");
  if(likes.has(current.id)){likes.delete(current.id);localStorage.setItem("zaquna_likes_v1",JSON.stringify([...likes]));renderLike();showToast("Like removed");}
  else{likes.add(current.id);localStorage.setItem("zaquna_likes_v1",JSON.stringify([...likes]));renderLike();signal(current,4);
   b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");
-  for(let i=0;i<5;i++){const h=document.createElement("span");h.className="floatheart";h.textContent="\u2665";
-   h.style.left=(10+i*9)+"px";h.style.animationDelay=(i*70)+"ms";b.appendChild(h);setTimeout(()=>h.remove(),1200);}
-  showToast("You liked this post!");}}
+  const burst=document.createElement("div");burst.className="likeburst";burst.setAttribute("aria-hidden","true");
+  burst.innerHTML='<div class="lbcard"><span class="lbheart"><svg viewBox="0 0 24 22"><defs><linearGradient id="zheartBurstGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset=".55" stop-color="#f97316"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs><path fill="url(#zheartBurstGrad)" d="M12 21C7 16.8 2.5 13.2 2.5 8.9 2.5 5.6 5 3.2 8 3.2c1.7 0 3.2.8 4 2 .8-1.2 2.3-2 4-2 3 0 5.5 2.4 5.5 5.7 0 4.3-4.5 7.9-9.5 12.1z"/></svg><b>Z</b></span><div class="lblabel">\u2665 Liked</div></div>';
+  const card=burst.firstChild;
+  [[6,18,20],[24,4,15],[78,8,17],[90,34,21],[12,62,16],[86,66,15],[50,-4,13]].forEach((pos,i)=>{
+   const m=document.createElement("span");m.className="mini";m.textContent="\u2665";
+   m.style.left=pos[0]+"%";m.style.top=pos[1]+"%";m.style.fontSize=pos[2]+"px";
+   m.style.animationDelay=(i*60)+"ms";card.appendChild(m);});
+  document.body.appendChild(burst);setTimeout(()=>burst.remove(),1200);}}
 function toggleSave(){if(!current)return;
  if(savedSet.has(current.id)){savedSet.delete(current.id);persistSaved();renderSave();showToast("Removed from Saved");}
  else{savedSet.add(current.id);persistSaved();renderSave();signal(current,5);showToast("Saved");}
