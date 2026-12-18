@@ -56,11 +56,14 @@ dialog{border:0;border-radius:26px;padding:0;max-width:min(1100px,96vw);width:11
 .modal{display:grid;grid-template-columns:1fr 330px}@media(max-width:700px){.modal{grid-template-columns:1fr}}
 .modal>img{width:100%;height:100%;max-height:88dvh;object-fit:contain;background:#111}.side{padding:22px}.side .btn{margin:6px 4px 6px 0}
 footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
-.bottomnav{position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;max-width:520px;margin:auto;background:rgba(255,251,244,.97);border-radius:28px;box-shadow:0 12px 34px rgba(90,55,10,.20);display:flex;padding:7px 6px;border:1px solid #f6e7d0}
-.bottomnav button{flex:1;border:0;background:transparent;cursor:pointer;font:inherit;color:#241a0d;font-size:12px;font-weight:650;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border-radius:20px}
-.bottomnav .ic{font-size:20px;line-height:1}
-.bottomnav button.on{color:#f97316}
-.bottomnav button.on:after{content:"";width:30px;height:3px;border-radius:99px;background:#f97316}
+.bottomnav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;transform:translateX(-50%);transition:transform .32s ease,opacity .32s ease;background:rgba(255,251,244,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;box-shadow:0 10px 30px rgba(90,55,10,.22);display:flex;gap:2px;padding:5px;border:1px solid rgba(246,231,208,.9)}
+.bottomnav.hide{transform:translate(-50%,calc(100% + 24px));opacity:0;pointer-events:none}
+.bottomnav button{border:0;background:transparent;cursor:pointer;font:inherit;color:#6b5a45;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 16px 5px;border-radius:999px;transition:background .2s,color .2s}
+.bottomnav button:active{transform:scale(.96)}
+.bottomnav .ic{display:grid;place-items:center;line-height:0}
+.bottomnav .ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bottomnav button.on{color:#f97316;background:#fff0df}
+.bottomnav button.on .ic svg{fill:rgba(249,115,22,.16)}
 @media(max-width:640px){
  .top{padding:12px 14px 8px}.logo{font-size:34px}.searchToggle{width:40px;height:40px;flex-basis:40px}
  .search button{width:40px;height:40px;flex-basis:40px;font-size:17px}.search input{font-size:16px}
@@ -110,10 +113,10 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 
 <footer><nav id="catLinks" aria-label="Photo categories" style="display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;max-width:900px;margin:0 auto 14px;text-transform:capitalize"></nav>© 2026 Zaquna · zaquna.online · Free photo library<br><a href="#report">Report / DMCA</a></footer>
 
-<nav class="bottomnav" aria-label="Main">
- <button id="navHome" class="on" onclick="navGo('home')"><span class="ic">⌂</span>Home</button>
- <button id="navExplore" onclick="navGo('explore')"><span class="ic">⌕</span>Explore</button>
- <button id="navSaved" onclick="navGo('saved')"><span class="ic">🔖</span>Saved</button>
+<nav class="bottomnav" id="bottomNav" aria-label="Main">
+ <button id="navHome" class="on" onclick="navGo('home')" aria-label="Home"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>Home</button>
+ <button id="navExplore" onclick="navGo('explore')" aria-label="Explore"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>Explore</button>
+ <button id="navSaved" onclick="navGo('saved')" aria-label="Saved"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></span>Saved</button>
 </nav>
 
 <script>
@@ -465,5 +468,16 @@ function report(){if(!$("rurl").value||!$("rreason").value){$("rstatus").textCon
  const q2=JSON.parse(localStorage.getItem("zaquna_reports")||"[]");q2.push({url:$("rurl").value,reason:$("rreason").value,at:new Date().toISOString()});
  localStorage.setItem("zaquna_reports",JSON.stringify(q2));$("rstatus").textContent="✅ Report received. We review within 48 hours.";}
 load().then(()=>{const pid=params.get('photo');if(pid)openPhoto(pid)});
+
+/* Bottom nav: hide on scroll down, show on scroll up or after 3.5s idle (browser-style) */
+(()=>{const nav=$("bottomNav");if(!nav)return;let lastY=scrollY,timer=null;
+ const show=()=>nav.classList.remove("hide");
+ const arm=()=>{clearTimeout(timer);timer=setTimeout(show,3500)};
+ addEventListener("scroll",()=>{const y=scrollY;
+  if(y<80||y<lastY-6)show();
+  else if(y>lastY+6&&y>140)nav.classList.add("hide");
+  lastY=y;arm();},{passive:true});
+ nav.addEventListener("touchstart",()=>{clearTimeout(timer);show()},{passive:true});
+ arm();})();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script></body></html>
