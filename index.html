@@ -50,7 +50,7 @@ input,select,textarea{width:100%;padding:13px;border:1.5px solid #ecd9bd;border-
 #preview{max-width:220px;border-radius:16px;display:none;margin:12px auto}
 .btn{background:#191410;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}
 .btn.orange{background:#f97316}
-dialog{border:0;border-radius:26px;padding:0;max-width:min(940px,94vw);width:940px}dialog::backdrop{background:rgba(20,12,4,.78)}
+dialog{border:0;border-radius:26px;padding:0;max-width:min(1100px,96vw);width:1100px;max-height:94dvh;overflow-y:auto;background:#fff8ee;overscroll-behavior:contain}dialog::backdrop{background:rgba(20,12,4,.78)}.related{padding:8px 18px 26px}.related h3{margin:10px 2px 14px;font-size:22px}.relgrid{columns:3;column-gap:14px}.relgrid .card,.relgrid .ad{break-inside:avoid;margin-bottom:14px}#relSentinel{height:2px}.relLoading{text-align:center;color:#8a7a66;font-weight:650;min-height:24px}@media(max-width:700px){.relgrid{columns:2;column-gap:10px}.related{padding:6px 12px 22px}}
 .modal{display:grid;grid-template-columns:1fr 330px}@media(max-width:700px){.modal{grid-template-columns:1fr}}
 .modal>img{width:100%;height:100%;max-height:88vh;object-fit:cover;background:#111}.side{padding:22px}.side .btn{margin:6px 4px 6px 0}
 footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
@@ -99,7 +99,7 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 <a class="btn orange" id="ddl" download>⬇ Download free</a>
 <button class="btn" onclick="sharePhoto()">Share</button>
 <div class="ad" style="aspect-ratio:auto;padding:22px;margin-top:16px">Ad space<small>Photo-size ad</small></div>
-<p><small>AI-generated image — labelled for transparency.</small></p></div></div></dialog>
+<p><small>AI-generated image — labelled for transparency.</small></p></div></div><div class="related"><h3>More like this</h3><div class="relgrid" id="relGrid"></div><div id="relSentinel" aria-hidden="true"></div><p class="relLoading" id="relLoading" role="status"></p></div></dialog>
 
 <footer>© 2026 Zaquna · zaquna.online · Free photo library<br><a href="#report">Report / DMCA</a></footer>
 
@@ -378,11 +378,64 @@ function navGo(name){setNav(name);
   document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.c=="all"));resetRender();scrollTo({top:0,behavior:"smooth"});setTimeout(()=>$("q").focus(),350);}
  else if(name==="saved"){showSaved=true;resetRender();scrollTo({top:0,behavior:"smooth"});}
  else{goSection("about");}}
-function openPhoto(id){current=photos.find(p=>p.id==id);if(!current)return;
+/* ---- Related photos (Pinterest-style detail feed) ----
+   Below the opened photo: same-category + shared-tag photos first,
+   blended with the visitor interest score, diversity-capped so one
+   category never floods, and never repeating the opened photo or any
+   photo already opened/shown in this detail session. Scrolling the
+   dialog loads more batches endlessly. */
+const relVisited=new Set();let relList=[],relShown=0;const REL_BATCH=24;
+function relatedFor(base){
+ const baseTags=new Set((base.tags||[]).map(t=>String(t).toLowerCase()));
+ const scored=[];
+ for(const p of photos){
+  if(p.id===base.id||relVisited.has(p.id))continue;
+  let sc=photoScore(p,"foryou"); /* interest + seen penalty + variety */
+  if(p.category===base.category)sc+=9;
+  let shared=0;(p.tags||[]).forEach(t=>{if(baseTags.has(String(t).toLowerCase()))shared++});
+  sc+=shared*2.2;
+  scored.push({p,s:sc});
+ }
+ scored.sort((a,b)=>b.s-a.s);
+ /* greedy diversity: max ~8 of one category per 16, no 3-in-a-row */
+ const pool=scored.slice(0,600),tail=scored.slice(600),out=[],recent=[],catCount={};
+ const bumpC=(p,d)=>{catCount[p.category]=(catCount[p.category]||0)+d};
+ while(pool.length){
+  let bestI=0,bestV=-Infinity;
+  for(let i=0;i<pool.length;i++){const it=pool[i];let v=it.s;
+   const same=catCount[it.p.category]||0;v-=same*1.6;if(same>=8)v-=60;
+   const n=recent.length;
+   if(n>1&&recent[n-1].category===it.p.category&&recent[n-2].category===it.p.category)v-=25;
+   if(v>bestV){bestV=v;bestI=i}}
+  const pick=pool.splice(bestI,1)[0].p;out.push(pick);recent.push(pick);bumpC(pick,1);
+  if(recent.length>16)bumpC(recent.shift(),-1);
+ }
+ for(const it of tail)out.push(it.p);
+ return out;}
+function appendRelated(){
+ if(relShown>=relList.length){$("relLoading").textContent=relList.length?"You reached the end":"";return}
+ const end=Math.min(relList.length,relShown+REL_BATCH),grid=$("relGrid");
+ for(let i=relShown;i<end;i++){
+  if(i&&i%24===0)grid.appendChild(adElement());
+  grid.appendChild(cardElement(relList[i],i));
+ }
+ relShown=end;
+ $("relLoading").textContent=relShown<relList.length?"Scroll for more like this…":"You reached the end";}
+function renderRelated(){
+ relList=relatedFor(current);relShown=0;$("relGrid").innerHTML="";appendRelated();}
+if("IntersectionObserver" in window){
+ new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&$("dlg").open)appendRelated()},
+ {root:$("dlg"),rootMargin:"800px 0px"}).observe($("relSentinel"));
+}
+function openPhoto(id){const next=photos.find(p=>p.id==id);if(!next)return;
+ if(current&&current.id!==next.id)relVisited.add(current.id);
+ current=next;relVisited.add(current.id);
  $("dimg").src=current.file;$("dimg").alt=current.title;$("dtitle").textContent=current.title;
  $("dmeta").textContent=current.category+" · "+(current.w||"")+"×"+(current.h||"")+" · free download";
  $("dtags").textContent=(current.tags||[]).map(t=>"#"+t).join(" ");
- $("ddl").href=current.file;$("ddl").onclick=()=>signal(current,6);signal(current,3);$("dlg").showModal();
+ $("ddl").href=current.file;$("ddl").onclick=()=>signal(current,6);signal(current,3);
+ if(!$("dlg").open)$("dlg").showModal();
+ $("dlg").scrollTop=0;renderRelated();
  history.replaceState(null,"","?photo="+current.id);}
 function sharePhoto(){const url=location.origin+location.pathname+"?photo="+current.id;
  navigator.share?navigator.share({title:current.title+" — Zaquna",url}):navigator.clipboard.writeText(url).then(()=>alert("Link copied"))}
