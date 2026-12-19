@@ -18,7 +18,8 @@ const CATDESC={
  islamic:'Free Islamic photos — mosque, Eid, Ramadan and peaceful Islamic wallpapers.',
  nature:'Free nature photos — trees, forest, waterfalls and green landscapes.',
  cars:'Free car photos and sports car wallpapers.',
- anime:'Free anime wallpapers and anime DP.'};
+ anime:'Free anime wallpapers and anime DP.',
+ emoji:'Free emoji stickers and DP — cute emoji faces, animals, food, hearts and symbols to download.'};
 const desc=c=>CATDESC[c]||`Free ${c} photos and wallpapers to search and download on Zaquna.`;
 const byCat={};for(const p of photos)(byCat[p.category]??=[]).push(p);
 const css=`*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#ffffff;color:#191410}
@@ -53,14 +54,14 @@ fs.mkdirSync('photo',{recursive:true});fs.mkdirSync('category',{recursive:true})
 for(const p of photos){
  const url=`${SITE}/photo/${p.id}`,img=`${SITE}/${p.file}`;
  const title=`${p.title} — ${cap(p.category)} Photo Free Download | Zaquna`;
- const d=`Download ${p.title} free. ${cap(p.category)} photo ${p.w||''}×${p.h||''} for wallpaper, DP and profile. AI-generated, labelled on Zaquna.`;
+ const d=p.category==='emoji'?`Download ${p.title} free. Emoji sticker ${p.w||''}×${p.h||''} for DP, profile and chat. Emoji artwork from Noto Color Emoji.`:`Download ${p.title} free. ${cap(p.category)} photo ${p.w||''}×${p.h||''} for wallpaper, DP and profile. AI-generated, labelled on Zaquna.`;
  const rel=related(p);
  const ld={'@context':'https://schema.org','@type':'ImageObject',name:p.title,contentUrl:img,url,
   width:p.w,height:p.h,license:SITE+'/',acquireLicensePage:url,
-  creator:{'@type':'Organization',name:'Zaquna'},creditText:'Zaquna (AI-generated)'};
+  creator:{'@type':'Organization',name:'Zaquna'},creditText:p.category==='emoji'?'Noto Color Emoji via Zaquna':'Zaquna (AI-generated)'};
  fs.writeFileSync(path.join('photo',p.id+'.html'),
  head(title,d,url,img,ld)+`<main><nav class="meta"><a href="/">Home</a> › <a href="/category/${p.category}">${cap(p.category)}</a> › ${esc(p.title)}</nav>
- <h1>${esc(p.title)}</h1><p class="meta"><span class="ai">AI</span> ${cap(p.category)} · ${p.w||''}×${p.h||''} · Free download</p>
+ <h1>${esc(p.title)}</h1><p class="meta">${p.category==='emoji'?'<span class="ai">Emoji</span>':'<span class="ai">AI</span>'} ${cap(p.category)} · ${p.w||''}×${p.h||''} · Free download</p>
  <img class="hero" src="/${p.file}" alt="${esc(p.title)} — ${esc(p.category)} photo free download" width="${p.w||736}" height="${p.h||1312}" fetchpriority="high" decoding="async">
  <p style="text-align:center"><a class="btn" href="/${p.file}" download="zaquna-${p.id}.webp">⬇ Download free</a>
  <a class="btn dark" href="/?photo=${p.id}">Open in viewer</a></p>
@@ -75,7 +76,7 @@ for(const[c,list]of Object.entries(byCat)){
    itemListElement:list.slice(0,30).map((p,i)=>({'@type':'ListItem',position:i+1,url:`${SITE}/photo/${p.id}`,name:p.title}))}};
  fs.writeFileSync(path.join('category',c+'.html'),
  head(title,d,url,`${SITE}/${list[0].file}`,ld)+`<main><nav class="meta"><a href="/">Home</a> › ${cap(c)}</nav>
- <h1>${cap(c)} Photos</h1><p>${esc(d)} ${list.length.toLocaleString()} photos, free download, AI-labelled.</p>
+ <h1>${cap(c)} Photos</h1><p>${esc(d)} ${list.length.toLocaleString()} photos, free download${c==='emoji'?'':' , AI-labelled'}.</p>
  <div class="grid">${list.slice(0,120).map(card).join('')}</div>
  <p style="text-align:center"><a class="btn" href="/?q=${encodeURIComponent(c)}">See all ${list.length.toLocaleString()} in the feed →</a></p></main>`+foot);
 }

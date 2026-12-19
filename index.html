@@ -212,8 +212,8 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
    off, so a refresh never drops the visitor back down the feed. */
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 scrollTo(0,0);
-const CATS=["all","nature","cars","abstract","dp","model","fashion","mehndi","portrait","islamic","amoled","animals","architecture","food","travel","space","flowers","city","ocean","mountains","interior","technology","sports","art","moon","christmas","winter","anime","aesthetic","cars-gaming","islamic-aesthetic","love","birthday","good-morning","tattoo","hairstyle","nail-art"];
-const ICONS={all:"🔥",nature:"🌿",cars:"🚗",abstract:"▦",dp:"👤",model:"✨",fashion:"👗",mehndi:"🌿",portrait:"🖼",islamic:"🕌",amoled:"🌑",animals:"🐾",architecture:"🏛",food:"🍽",travel:"✈",space:"🚀",flowers:"🌸",city:"🏙",ocean:"🌊",mountains:"⛰",interior:"🛋",technology:"💻",sports:"⚽",art:"🎨",moon:"🌙",christmas:"🎄",winter:"❄️",anime:"🎌",aesthetic:"🌷","cars-gaming":"🎮","islamic-aesthetic":"🌙",love:"❤️",birthday:"🎂","good-morning":"🌅",tattoo:"🖋️",hairstyle:"💇","nail-art":"💅"};
+const CATS=["all","nature","cars","abstract","dp","model","fashion","mehndi","portrait","islamic","amoled","animals","architecture","food","travel","space","flowers","city","ocean","mountains","interior","technology","sports","art","moon","christmas","winter","anime","aesthetic","cars-gaming","islamic-aesthetic","love","birthday","good-morning","tattoo","hairstyle","nail-art","emoji"];
+const ICONS={all:"🔥",nature:"🌿",cars:"🚗",abstract:"▦",dp:"👤",model:"✨",fashion:"👗",mehndi:"🌿",portrait:"🖼",islamic:"🕌",amoled:"🌑",animals:"🐾",architecture:"🏛",food:"🍽",travel:"✈",space:"🚀",flowers:"🌸",city:"🏙",ocean:"🌊",mountains:"⛰",interior:"🛋",technology:"💻",sports:"⚽",art:"🎨",moon:"🌙",christmas:"🎄",winter:"❄️",anime:"🎌",aesthetic:"🌷","cars-gaming":"🎮","islamic-aesthetic":"🌙",love:"❤️",birthday:"🎂","good-morning":"🌅",tattoo:"🖋️",hairstyle:"💇","nail-art":"💅",emoji:"😀"};
 let photos=[],cat="all",current=null,shown=0,filtered=[],cols=[],colHeights=[],appending=false,showSaved=false,lastBase=[],feedCycle=0,shownTotal=0,lastShownIds=[];
 const BATCH=40;
 const $=id=>document.getElementById(id);
@@ -348,6 +348,8 @@ const SYN_GROUPS=[
 [["tattoo","ink"],["ট্যাটু","टैटू","ٹیٹو","وشم","tattoo"]],
 [["hairstyle","hair","salon"],["চুল","হেয়ারস্টাইল","बाल","हेयरस्टाइल","بال","شعر","chul","baal"]],
 [["nail-art","nails","manicure"],["নখ","নেইল আর্ট","नाखून","नेल आर्ट","ناخن","أظافر","nokh","nakhun"]],
+[["emoji","sticker","emoticon"],["ইমোজি","স্টিকার","इमोजी","स्टिकर","ایموجی","اسٹیکر","emoji","sticker"]],
+[["emoji","sticker","emoticon"],["ইমোজি","স্টিকার","इमोजी","स्टिकर","ایموجی","اسٹیکر","emoji","sticker"]],
 [["bridal","bride","wedding"],["কনে","বিয়ে","বিবাহ","दुल्हन","शादी","विवाह","دلہن","شادی","عروس","زفاف","kone","biye","dulhan","shadi","shaadi"]],
 [["sunset"],["সূর্যাস্ত","सूर्यास्त","غروب"]],
 [["sky"],["আকাশ","आसमान","آسمان","سماء","akash","aasman"]],
@@ -584,7 +586,7 @@ function openPhoto(id){const next=photos.find(p=>p.id==id);if(!next)return;
  dimg.src=current.file;dimg.alt=current.title;if(dimg.complete&&dimg.naturalWidth)dimg.classList.remove("blurup");
  if(current.w&&current.h)$("dimg").style.aspectRatio=current.w+"/"+current.h;
  $("viewer").classList.remove("hideui");
- $("dtitle").textContent=current.title;
+ $("dtitle").textContent=current.title;const isAI=current.category!=="emoji";document.querySelector(".vaillabel").style.display=isAI?"":"none";document.querySelector(".ailabel").textContent=isAI?"AI photo · AI-generated image — labelled for transparency.":"Emoji artwork (Noto Color Emoji) · Free download.";
  const catLabel=current.category?current.category.charAt(0).toUpperCase()+current.category.slice(1):"";
  $("dmeta").textContent=[catLabel,(current.w&&current.h)?current.w+"×"+current.h:"","Free download"].filter(Boolean).join(" · ");
  const seenTags=new Set(),cleanTags=[];
