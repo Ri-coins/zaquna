@@ -309,6 +309,32 @@ function rankFeed(list,mode){
   if(merged.slice(0,150).some(p=>p.category===c))continue;
   const j=merged.findIndex((p,i)=>i>=150&&p.category===c);
   if(j>150){const[pick]=merged.splice(j,1);merged.splice(50+Math.floor(hashRand(c)*60),0,pick);}}
+ /* first-screen variety guarantee: a strong interest (e.g. DP+Mehndi)
+    must never own the first screen. First 12 cards are all different
+    categories, first 20 hold at most 2 of any category (>=12 categories),
+    and the two newest categories (emoji/wedding) sit inside the first 12.
+    Interest still decides which photos fill those slots and everything
+    after card 20. Search results are left relevance-ordered. */
+ if(mode!=="search"&&merged.length>=50&&catsPresent.length>=10){
+  const pos=new Map(merged.map((p,i)=>[p,i])),byCat={},maxIdx={};
+  for(const p of merged){(byCat[p.category]=byCat[p.category]||[]).push(p);
+   if(p._idx!=null&&p._idx>(maxIdx[p.category]??-1))maxIdx[p.category]=p._idx;}
+  const newest=catsPresent.slice().sort((a,b)=>(maxIdx[b]??0)-(maxIdx[a]??0)).slice(0,2);
+  const catOrder=catsPresent.slice().sort((a,b)=>pos.get(byCat[a][0])-pos.get(byCat[b][0]));
+  const r0=[...new Set([...catOrder.slice(0,10),...newest])];
+  for(const c of catOrder){if(r0.length>=12)break;if(!r0.includes(c))r0.push(c);}
+  r0.sort((a,b)=>pos.get(byCat[a][0])-pos.get(byCat[b][0]));
+  newest.forEach((c,i)=>{const j=r0.indexOf(c);
+   if(j>=0){r0.splice(j,1);r0.splice(Math.min(2+i*3,r0.length),0,c);}});
+  const head=[],used=new Set(),headCount={};
+  const take=p=>{if(p&&!used.has(p)){used.add(p);head.push(p);
+   headCount[p.category]=(headCount[p.category]||0)+1;}};
+  r0.slice(0,12).forEach(c=>take(byCat[c][0]));
+  for(const p of merged){if(head.length>=20)break;
+   if(!used.has(p)&&(headCount[p.category]||0)<2)take(p);}
+  for(const p of merged){if(head.length>=20)break;
+   if(!used.has(p)&&(headCount[p.category]||0)<3)take(p);}
+  return head.concat(merged.filter(p=>!used.has(p)));}
  return merged;}
 
 /*MLSEARCH_START*/
@@ -504,7 +530,7 @@ function resetRender(){
  if(s&&s.length>2){for(const t of qTokens){const c=t.alts.find(a=>CATS.includes(a));
   if(c)bump("cat",c,3);bump("tag",t.alts[0]||t.orig,2);}}
  lastBase=base;feedCycle=0;shownTotal=0;lastShownIds=[];
- filtered=showSaved?base:rankFeed(base,s?"discover":feedMode);
+ filtered=showSaved?base:rankFeed(base,s?"search":feedMode);
  if(s){const exact=new Set(qTokens.flatMap(t=>[t.orig,...t.alts]));filtered=[...filtered.filter(p=>exact.has(p.category)),...filtered.filter(p=>!exact.has(p.category))];}
  const hasInterest=Object.keys(interest.cat).length>0;
  $("count").textContent=filtered.length.toLocaleString()+" photos"+(showSaved?" saved":cat!="all"?" in "+cat:s?` for \u201c${s}\u201d`:feedMode==="discover"?" · Explore — fresh mix":hasInterest?" · For you — based on your interest":" · Fresh mix");
