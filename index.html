@@ -202,8 +202,8 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 </nav>
 
 <script>
-const CATS=["all","nature","cars","abstract","dp","model","fashion","mehndi","portrait","islamic","amoled","animals","architecture","food","travel","space","flowers","city","ocean","mountains","interior","technology","sports","art","moon"];
-const ICONS={all:"🔥",nature:"🌿",cars:"🚗",abstract:"▦",dp:"👤",model:"✨",fashion:"👗",mehndi:"🌿",portrait:"🖼",islamic:"🕌",amoled:"🌑",animals:"🐾",architecture:"🏛",food:"🍽",travel:"✈",space:"🚀",flowers:"🌸",city:"🏙",ocean:"🌊",mountains:"⛰",interior:"🛋",technology:"💻",sports:"⚽",art:"🎨",moon:"🌙"};
+const CATS=["all","nature","cars","abstract","dp","model","fashion","mehndi","portrait","islamic","amoled","animals","architecture","food","travel","space","flowers","city","ocean","mountains","interior","technology","sports","art","moon","christmas","winter"];
+const ICONS={all:"🔥",nature:"🌿",cars:"🚗",abstract:"▦",dp:"👤",model:"✨",fashion:"👗",mehndi:"🌿",portrait:"🖼",islamic:"🕌",amoled:"🌑",animals:"🐾",architecture:"🏛",food:"🍽",travel:"✈",space:"🚀",flowers:"🌸",city:"🏙",ocean:"🌊",mountains:"⛰",interior:"🛋",technology:"💻",sports:"⚽",art:"🎨",moon:"🌙",christmas:"🎄",winter:"❄️"};
 let photos=[],cat="all",current=null,shown=0,filtered=[],cols=[],colHeights=[],appending=false,showSaved=false;
 const BATCH=40;
 const $=id=>document.getElementById(id);
@@ -312,6 +312,9 @@ const SYN_GROUPS=[
 [["travel"],["ভ্রমণ","সফর","यात्रा","सफर","سفر","سیاحت","سياحة","رحلة","bhromon","yatra","safar"]],
 [["space","galaxy"],["মহাকাশ","अंतरिक्ष","خلا","فضاء","mohakash"]],
 [["star","stars"],["তারা","तारा","ستارہ","نجم","tara"]],
+[["christmas","xmas"],["বড়দিন","ক্রিসমাস","क्रिसमस","کرسمس","borodin","christmas"]],
+[["winter","snow"],["শীত","বরফ","सर्दी","बर्फ","سردی","برف","shit","borof","barf"]],
+[["penguin"],["পেঙ্গুইন","पेंगुइन","پینگون","penguin"]],
 [["moon"],["চাঁদ","चाँद","چاند","قمر","chand"]],
 [["planet"],["গ্রহ","ग्रह","سیارہ","كوكب"]],
 [["flowers","flower","rose","roses"],["ফুল","গোলাপ","फूल","गुलाब","پھول","گلاب","زهرة","ورد","ورود","ful","phool","golap","gulab"]],
