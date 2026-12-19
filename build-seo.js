@@ -80,7 +80,8 @@ for(const p of photos){
  <p>${esc(d)} Browse more <a href="/category/${p.category}">${esc(p.category)} photos</a> on Zaquna — fast, free, no sign-up.</p>
  <h2>More like this</h2><div class="grid">${rel.map(card).join('')}</div></main>`+foot);
 }
-for(const[c,list]of Object.entries(byCat)){
+for(const[c,rawList]of Object.entries(byCat)){
+ const list=[...rawList].reverse(); /* newest uploads first: category page must never bury new photos behind the oldest 120 */
  const url=`${SITE}/category/${c}`,title=`${cap(c)} Photos & Wallpapers — Free Download | Zaquna`,d=desc(c);
  const ld={'@context':'https://schema.org','@type':'CollectionPage',name:title,url,description:d,
   mainEntity:{'@type':'ItemList',numberOfItems:list.length,
