@@ -21,6 +21,7 @@ const CATDESC={
  anime:'Free anime wallpapers and anime DP.',
  wedding:'Free wedding photos — Indian, Bengali, Muslim nikah, bridal lehenga, saree and couple wedding wallpapers to download.',
  scrapbook:'Free festive scrapbook inspiration photos — journal spreads, wrapping paper, cute stickers, ribbons and polaroid memory pages to download.',
+ 'holiday-glam':'Free holiday glam party makeup photos — festive glam looks, hairstyles and beauty inspiration to download.',
  emoji:'Free emoji stickers and DP — cute emoji faces, animals, food, hearts and symbols to download.'};
 const desc=c=>CATDESC[c]||`Free ${c} photos and wallpapers to search and download on Zaquna.`;
 const byCat={};for(const p of photos)(byCat[p.category]??=[]).push(p);
