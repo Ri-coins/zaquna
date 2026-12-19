@@ -48,7 +48,7 @@ function related(p,n=24){
  return photos.filter(x=>x.id!==p.id)
   .map(x=>({x,s:(x.category===p.category?4:0)+(x.tags||[]).filter(t=>tags.has(String(t).toLowerCase())).length*2}))
   .sort((a,b)=>b.s-a.s).slice(0,n).map(o=>o.x);}
-const card=p=>`<a href="/photo/${p.id}" title="${esc(p.title)}"><img src="/${p.file}" alt="${esc(p.title)} — ${esc(p.category)} photo free download" width="${p.w||736}" height="${p.h||1312}" loading="lazy" decoding="async" style="aspect-ratio:${p.w||736}/${p.h||1312}"></a>`;
+const card=p=>{const th=p.file.replace(/^photos\//,"thumbs/").replace(/\.webp$/,"-360"),sizes="(max-width:699px) 50vw,(max-width:1049px) 33vw,300px";return `<a href="/photo/${p.id}" title="${esc(p.title)}"><picture><source type="image/avif" media="(max-width:699px)" srcset="/${th}.avif 360w" sizes="${sizes}"><img src="/${th}.webp" srcset="/${th}.webp 360w, /${p.file} ${p.w||736}w" sizes="${sizes}" alt="${esc(p.title)} — ${esc(p.category)} photo free download" width="${p.w||736}" height="${p.h||1312}" loading="lazy" decoding="async" style="aspect-ratio:${p.w||736}/${p.h||1312}"></picture></a>`};
 fs.mkdirSync('photo',{recursive:true});fs.mkdirSync('category',{recursive:true});
 for(const p of photos){
  const url=`${SITE}/photo/${p.id}`,img=`${SITE}/${p.file}`;
@@ -61,7 +61,7 @@ for(const p of photos){
  fs.writeFileSync(path.join('photo',p.id+'.html'),
  head(title,d,url,img,ld)+`<main><nav class="meta"><a href="/">Home</a> › <a href="/category/${p.category}">${cap(p.category)}</a> › ${esc(p.title)}</nav>
  <h1>${esc(p.title)}</h1><p class="meta"><span class="ai">AI</span> ${cap(p.category)} · ${p.w||''}×${p.h||''} · Free download</p>
- <img class="hero" src="/${p.file}" alt="${esc(p.title)} — ${esc(p.category)} photo free download" width="${p.w||736}" height="${p.h||1312}" fetchpriority="high">
+ <img class="hero" src="/${p.file}" alt="${esc(p.title)} — ${esc(p.category)} photo free download" width="${p.w||736}" height="${p.h||1312}" fetchpriority="high" decoding="async">
  <p style="text-align:center"><a class="btn" href="/${p.file}" download="zaquna-${p.id}.webp">⬇ Download free</a>
  <a class="btn dark" href="/?photo=${p.id}">Open in viewer</a></p>
  <p>${(p.tags||[]).map(t=>`<a class="tag" href="/?q=${encodeURIComponent(t)}">#${esc(t)}</a>`).join('')}</p>

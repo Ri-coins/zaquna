@@ -413,6 +413,8 @@ function markLoaded(img){img.classList.add("loaded");const ph=img.closest(".ph")
 const lazyObserver=("IntersectionObserver" in window)?new IntersectionObserver(entries=>{
  for(const e of entries){if(!e.isIntersecting)continue;const img=e.target;lazyObserver.unobserve(img);
   img.onload=()=>markLoaded(img);img.onerror=()=>markLoaded(img);
+  const pic=img.closest("picture");if(pic){const so=pic.querySelector("source[data-srcset]");if(so)so.srcset=so.dataset.srcset}
+  if(img.dataset.srcset)img.srcset=img.dataset.srcset;
   if(img.dataset.src)img.src=img.dataset.src;}
 },{rootMargin:"900px 0px",threshold:0.01}):null;
 function columnCount(){const w=innerWidth;return w>=1400?5:w>=1050?4:w>=700?3:2}
@@ -429,12 +431,13 @@ function cardElement(p,i){const w=p.w||736,h=p.h||1312;
  if(seenObserver)seenObserver.observe(el);
  el.onclick=()=>openPhoto(p.id);
  const eager=i<6,saved=savedSet.has(p.id);
- el.innerHTML=`<div class="ph" style="aspect-ratio:${w}/${h}"><img ${eager?`src="${esc(p.file)}" fetchpriority="high"`:`data-src="${esc(p.file)}"`} loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" alt="${esc(p.title)} — ${esc(p.category)} photo free download"></div><div class="trow"><button type="button" class="dots" aria-label="Photo details">•••</button><span class="ctitle">${esc(p.title.split(" ").slice(0,3).join(" "))}</span></div>`;
+ const th=p.file.replace(/^photos\//,"thumbs/").replace(/\.webp$/,"-360"),sizes="(max-width:699px) 50vw,(max-width:1049px) 33vw,(max-width:1399px) 25vw,300px";
+ el.innerHTML=`<div class="ph" style="aspect-ratio:${w}/${h}"><picture><source type="image/avif" media="(max-width:699px)" ${eager?`srcset="${esc(th)}.avif 360w"`:`data-srcset="${esc(th)}.avif 360w"`} sizes="${sizes}"><img ${eager?`src="${esc(th)}.webp" srcset="${esc(th)}.webp 360w, ${esc(p.file)} ${w}w" fetchpriority="high"`:`data-src="${esc(th)}.webp" data-srcset="${esc(th)}.webp 360w, ${esc(p.file)} ${w}w"`} sizes="${sizes}" loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" alt="${esc(p.title)} — ${esc(p.category)} photo free download"></picture></div><div class="trow"><button type="button" class="dots" aria-label="Photo details">•••</button><span class="ctitle">${esc(p.title.split(" ").slice(0,3).join(" "))}</span></div>`;
  el.querySelector(".dots").onclick=e=>{e.stopPropagation();openPhoto(p.id)};
  const img=el.querySelector("img");
  if(eager){if(img.complete&&img.naturalWidth)markLoaded(img);else{img.onload=()=>markLoaded(img);img.onerror=()=>markLoaded(img)}}
  else if(lazyObserver)lazyObserver.observe(img);
- else{img.onload=()=>markLoaded(img);img.onerror=()=>markLoaded(img);img.src=p.file}
+ else{img.onload=()=>markLoaded(img);img.onerror=()=>markLoaded(img);const pic=img.closest("picture");if(pic){const so=pic.querySelector("source[data-srcset]");if(so)so.srcset=so.dataset.srcset}if(img.dataset.srcset)img.srcset=img.dataset.srcset;img.src=img.dataset.src||p.file}
  return el}
 function adElement(){const el=document.createElement("div");el.className="ad";
  el.innerHTML="Ad space<small>Your ad here</small>";return el}
