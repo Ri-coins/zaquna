@@ -21,26 +21,26 @@ const CATDESC={
  anime:'Free anime wallpapers and anime DP.'};
 const desc=c=>CATDESC[c]||`Free ${c} photos and wallpapers to search and download on Zaquna.`;
 const byCat={};for(const p of photos)(byCat[p.category]??=[]).push(p);
-const css=`*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#fff8ee;color:#191410}
+const css=`*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#ffffff;color:#191410}
 a{color:inherit}header{display:flex;align-items:center;gap:12px;padding:14px 18px;max-width:1100px;margin:auto}
 .logo{display:flex;align-items:center;gap:3px;line-height:0;margin-top:-4px}.logo .licon{height:36px;width:auto;display:block}.logo .ltext{height:19px;width:auto;display:block}
 main{max-width:1100px;margin:auto;padding:0 16px 40px}h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:14px 0 8px}
-.meta{color:#8a7a66}.hero{display:block;margin:14px auto;max-width:min(560px,100%);width:100%;height:auto;border-radius:24px;background:#111}
-.btn{display:inline-block;background:#f97316;color:#fff;border-radius:999px;padding:13px 24px;font-weight:800;text-decoration:none;margin:8px 8px 8px 0}
+.meta{color:#6f6252}.hero{display:block;margin:14px auto;max-width:min(560px,100%);width:100%;height:auto;border-radius:24px;background:#111}
+.btn{display:inline-block;background:#c2410c;color:#fff;border-radius:999px;padding:13px 24px;font-weight:800;text-decoration:none;margin:8px 8px 8px 0}
 .btn.dark{background:#191410}.grid{columns:3;column-gap:12px;margin-top:18px}@media(max-width:700px){.grid{columns:2}}
 .grid a{display:block;break-inside:avoid;margin-bottom:12px;border-radius:20px;overflow:hidden;background:#f3e3cb}
 .grid img{width:100%;height:auto;display:block}.tag{display:inline-block;background:#ffedd5;border-radius:999px;padding:6px 13px;margin:3px;text-decoration:none;font-size:14px}
-footer{text-align:center;color:#8a7a66;padding:26px 16px;line-height:1.9}.ai{background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px}`;
+footer{text-align:center;color:#6f6252;padding:26px 16px;line-height:1.9}.ai{background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px}`;
 const head=(title,d,url,img,ld)=>`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(title)}</title><meta name="description" content="${esc(d)}">
+<title>${esc(title)}</title><meta name="description" content="${esc(d)}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="Zaquna">
 <link rel="canonical" href="${url}"><meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(d)}"><meta property="og:type" content="website">
 <meta property="og:url" content="${url}"><meta property="og:image" content="${img}">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fff8ee">
+<meta property="og:site_name" content="Zaquna"><meta property="og:locale" content="en_US"><meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(d)}"><meta name="twitter:image" content="${img}"><meta name="twitter:image:alt" content="${esc(title)}"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/photos/brand/zaquna-icon.webp?v=2">
 <script type="application/ld+json">${JSON.stringify(ld)}</script><style>${css}</style></head><body>
-<header><a class="logo" href="/" aria-label="Zaquna home"><img class="licon" src="/photos/brand/zaquna-icon.webp?v=2" alt="" width="162" height="160"><img class="ltext" src="/photos/brand/zaquna-text.webp?v=2" alt="Zaquna" width="493" height="120"></a></header>`;
+<header><a class="logo" href="/" aria-label="Zaquna home"><img class="licon" src="/photos/brand/zaquna-icon.webp?v=2" alt="Zaquna logo" width="162" height="160"><img class="ltext" src="/photos/brand/zaquna-text.webp?v=2" alt="Zaquna" width="493" height="120"></a></header>`;
 const foot=`<footer>© 2026 Zaquna · <a href="/">Free photo library</a> · AI-generated images are labelled AI.<br>
 ${Object.keys(byCat).sort().map(c=>`<a href="/category/${c}">${cap(c)}</a>`).join(' · ')}</footer></body></html>`;
 function related(p,n=24){

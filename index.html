@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zaquna — Free Photos, Wallpapers, DP & Visual Ideas</title>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="keywords" content="free photos, wallpaper, DP, profile picture, mehndi design, anime wallpaper, AMOLED wallpaper, nature photos, Islamic photos">
+<meta name="author" content="Zaquna">
 <meta name="description" content="Zaquna is a free Pinterest-style photo library. Search and download wallpapers, DP, model, fashion, nature, Islamic, AMOLED, cars, animals and more. AI-generated images are labelled.">
 <link rel="canonical" href="https://www.zaquna.online/">
 <link rel="preload" href="data.json" as="fetch" crossorigin>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="Zaquna — Free Photo Library"><meta property="og:description" content="Free photos, wallpapers & DP for every idea."><meta property="og:type" content="website"><meta property="og:url" content="https://www.zaquna.online/"><meta property="og:image" content="https://www.zaquna.online/photos/moon/moon-0001.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Zaquna — Free Photo Library"><meta property="og:description" content="Free photos, wallpapers & DP for every idea."><meta property="og:type" content="website"><meta property="og:url" content="https://www.zaquna.online/"><meta property="og:image" content="https://www.zaquna.online/photos/moon/moon-0001.webp"><meta property="og:site_name" content="Zaquna"><meta property="og:locale" content="en_US"><meta property="og:image:alt" content="Zaquna free photo library"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Zaquna — Free Photo Library"><meta name="twitter:description" content="Free photos, wallpapers & DP for every idea."><meta name="twitter:image" content="https://www.zaquna.online/photos/moon/moon-0001.webp"><meta name="twitter:image:alt" content="Zaquna free photo library">
 <link rel="icon" href="/photos/brand/zaquna-icon.webp?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Zaquna","url":"https://www.zaquna.online/","potentialAction":{"@type":"SearchAction","target":"https://www.zaquna.online/?q={query}","query-input":"required name=query"}}</script>
 <style>
@@ -24,7 +27,9 @@ a{color:inherit}
 .search .mag{font-size:17px;color:#8a7a66;margin-right:9px;line-height:1}
 .search input{flex:1;border:0;outline:0;background:transparent;font-size:18px;min-width:0;color:#191410}
 .search.open{display:flex}
-.search input::placeholder{color:#a8a29e}
+.search input::placeholder{color:#6b6259}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid #c2410c;outline-offset:2px}
 .search button{border:0;background:#f97316;color:#fff;width:44px;height:44px;flex:0 0 44px;border-radius:50%;font-size:19px;cursor:pointer;font-weight:800;display:grid;place-items:center}
 .chips{display:flex;gap:12px;overflow-x:auto;padding:18px 2px 8px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -142,40 +147,41 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
  .chip{padding:13px 19px;font-size:15px}
 }
 </style></head><body>
+<h1 class="sr-only">Zaquna — Free Photos, Wallpapers, DP and Visual Ideas</h1>
 <header class="top">
  <div class="row1">
-  <a class="logo" href="/" aria-label="Zaquna home"><img class="licon" src="/photos/brand/zaquna-icon.webp?v=2" alt="" width="162" height="160" fetchpriority="high"><img class="ltext" src="/photos/brand/zaquna-text.webp?v=2" alt="Zaquna" width="493" height="120"></a><div class="spacer"></div>
-  <button class="searchToggle" id="searchToggle" aria-label="Open search" aria-expanded="false" title="Search" onclick="toggleSearch()">⌕</button>
+  <a class="logo" href="/" aria-label="Zaquna home"><img class="licon" src="/photos/brand/zaquna-icon.webp?v=2" alt="Zaquna logo" width="162" height="160" fetchpriority="high"><img class="ltext" src="/photos/brand/zaquna-text.webp?v=2" alt="Zaquna" width="493" height="120"></a><div class="spacer"></div>
+  <button type="button" class="searchToggle" id="searchToggle" aria-label="Open search" aria-expanded="false" title="Search" onclick="toggleSearch()">⌕</button>
  </div>
- <div class="search" id="searchBar"><input id="q" placeholder="Search · খুঁজুন · खोजें · تلاش کریں · ابحث" aria-label="Search wallpapers" enterkeyhint="search"><button aria-label="Search" title="Search" onclick="resetRender()">⌕</button></div>
+ <div class="search" id="searchBar" role="search"><input id="q" type="search" name="q" autocomplete="off" placeholder="Search · খুঁজুন · खोजें · تلاش کریں · ابحث" aria-label="Search wallpapers" enterkeyhint="search"><button type="button" aria-label="Search" title="Search" onclick="resetRender()">⌕</button></div>
 </header>
 
 <p class="count" id="count">Loading photos…</p>
 <main class="grid" id="grid" aria-live="polite"></main>
 <div id="sentinel" aria-hidden="true"></div>
 <p class="loading" id="loading" role="status"></p>
-<button class="more" id="moreBtn" onclick="more()">Load more photos</button>
+<button type="button" class="more" id="moreBtn" onclick="more()">Load more photos</button>
 
 <section class="box" id="report"><h2>Report / DMCA</h2>
 <p>Copyright or trademark owner? Send the photo URL and proof of ownership. We remove infringing content and repeat infringers are blocked.</p>
-<label>Photo URL<input id="rurl" placeholder="https://zaquna.online/…"></label>
-<label>Reason<textarea id="rreason" rows="3"></textarea></label>
-<button class="btn" onclick="report()">Send report</button><p id="rstatus"></p></section>
+<label for="rurl">Photo URL<input id="rurl" type="url" name="photo-url" autocomplete="off" placeholder="https://www.zaquna.online/photo/…" aria-label="Photo URL"></label>
+<label for="rreason">Reason<textarea id="rreason" name="reason" rows="3" placeholder="Why should this photo be removed?" aria-label="Reason for report"></textarea></label>
+<button type="button" class="btn" onclick="report()">Send report</button><p id="rstatus"></p></section>
 
 <section class="box" id="about"><h2>About Zaquna</h2>
 <p>Zaquna is a Pinterest-style photo library — any photo, any category, searchable: DP and model photos, fashion, wallpapers, nature, Islamic, AMOLED dark, cars, animals, architecture, food, travel, space and more. <span id="statPhotos"></span></p>
 <p>AI-generated images carry an <b>AI</b> label for transparency. Download free for personal use; check each photo before commercial use. No celebrity, logo or trademark images are published.</p></section>
 
-<dialog id="dlg"><div class="viewer" id="viewer"><img id="dimg" alt=""><span class="vaillabel">AI photo</span>
-<button class="vbtn vclose" aria-label="Close" onclick="dlg.close()">←</button>
-<button class="vbtn vfull" aria-label="Fullscreen" onclick="toggleFull()">⛶</button>
+<dialog id="dlg"><div class="viewer" id="viewer"><img id="dimg" alt="Zaquna photo" decoding="async"><span class="vaillabel">AI photo</span>
+<button type="button" class="vbtn vclose" aria-label="Close" onclick="dlg.close()">←</button>
+<button type="button" class="vbtn vfull" aria-label="Fullscreen" onclick="toggleFull()">⛶</button>
 </div>
 <div class="detail">
 <div class="actbar">
-<button class="actbtn likebtn" id="likeBtn" onclick="toggleLike()" aria-label="Z Like" aria-pressed="false"><span class="aic"><span class="zheart" aria-hidden="true"><svg viewBox="0 0 24 22"><defs><linearGradient id="zheartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset=".55" stop-color="#f97316"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs><path fill="url(#zheartGrad)" d="M12 21C7 16.8 2.5 13.2 2.5 8.9 2.5 5.6 5 3.2 8 3.2c1.7 0 3.2.8 4 2 .8-1.2 2.3-2 4-2 3 0 5.5 2.4 5.5 5.7 0 4.3-4.5 7.9-9.5 12.1z"/></svg><b>Z</b></span></span><span id="likeLabel">Z Like</span></button>
-<button class="actbtn savebtn" id="saveBtn" onclick="toggleSave()" aria-label="Save" aria-pressed="false"><span class="aic" aria-hidden="true"><svg viewBox="0 0 24 28"><defs><linearGradient id="saveGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#e11d48"/></linearGradient></defs><path fill="url(#saveGrad)" d="M4 1.5h16a1.5 1.5 0 0 1 1.5 1.5v23.2L12 19.4 2.5 26.2V3A1.5 1.5 0 0 1 4 1.5z"/><path d="m8.2 12.4 3.8-3.6 3.8 3.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="saveLabel">Save</span></button>
-<button class="actbtn sharebtn" onclick="sharePhoto()" aria-label="Share"><span class="aic" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="url(#shareGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="shareGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs><path d="M21.5 2.8 10.6 13.7"/><path d="M21.5 2.8 14.9 21.2l-4.3-7.5L3 9.4z"/></svg></span><span>Share</span></button>
-<button class="actbtn commentbtn" id="commentBtn" onclick="focusComment()" aria-label="Comment"><span class="aic" aria-hidden="true"><svg viewBox="0 0 24 24" width="33" height="33" fill="none" stroke="url(#commentGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="commentGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><path d="M21 11.6c0 4.5-4 8.1-9 8.1-1 0-2-.15-2.9-.43L4 20.6l1.5-3.9C4.55 15.4 4 13.6 4 11.6 4 7.1 8 3.5 12 3.5s9 3.6 9 8.1z"/><circle cx="8.2" cy="11.6" r="1.15" fill="#c026d3" stroke="none"/><circle cx="12" cy="11.6" r="1.15" fill="#c026d3" stroke="none"/><circle cx="15.8" cy="11.6" r="1.15" fill="#c026d3" stroke="none"/></svg><span class="cnt" id="commentCount"></span></span><span>Comment</span></button>
+<button type="button" class="actbtn likebtn" id="likeBtn" onclick="toggleLike()" aria-label="Z Like" aria-pressed="false"><span class="aic"><span class="zheart" aria-hidden="true"><svg viewBox="0 0 24 22"><defs><linearGradient id="zheartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset=".55" stop-color="#f97316"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs><path fill="url(#zheartGrad)" d="M12 21C7 16.8 2.5 13.2 2.5 8.9 2.5 5.6 5 3.2 8 3.2c1.7 0 3.2.8 4 2 .8-1.2 2.3-2 4-2 3 0 5.5 2.4 5.5 5.7 0 4.3-4.5 7.9-9.5 12.1z"/></svg><b>Z</b></span></span><span id="likeLabel">Z Like</span></button>
+<button type="button" class="actbtn savebtn" id="saveBtn" onclick="toggleSave()" aria-label="Save" aria-pressed="false"><span class="aic" aria-hidden="true"><svg viewBox="0 0 24 28"><defs><linearGradient id="saveGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#e11d48"/></linearGradient></defs><path fill="url(#saveGrad)" d="M4 1.5h16a1.5 1.5 0 0 1 1.5 1.5v23.2L12 19.4 2.5 26.2V3A1.5 1.5 0 0 1 4 1.5z"/><path d="m8.2 12.4 3.8-3.6 3.8 3.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="saveLabel">Save</span></button>
+<button type="button" class="actbtn sharebtn" onclick="sharePhoto()" aria-label="Share"><span class="aic" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="url(#shareGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="shareGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs><path d="M21.5 2.8 10.6 13.7"/><path d="M21.5 2.8 14.9 21.2l-4.3-7.5L3 9.4z"/></svg></span><span>Share</span></button>
+<button type="button" class="actbtn commentbtn" id="commentBtn" onclick="focusComment()" aria-label="Comment"><span class="aic" aria-hidden="true"><svg viewBox="0 0 24 24" width="33" height="33" fill="none" stroke="url(#commentGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="commentGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><path d="M21 11.6c0 4.5-4 8.1-9 8.1-1 0-2-.15-2.9-.43L4 20.6l1.5-3.9C4.55 15.4 4 13.6 4 11.6 4 7.1 8 3.5 12 3.5s9 3.6 9 8.1z"/><circle cx="8.2" cy="11.6" r="1.15" fill="#c026d3" stroke="none"/><circle cx="12" cy="11.6" r="1.15" fill="#c026d3" stroke="none"/><circle cx="15.8" cy="11.6" r="1.15" fill="#c026d3" stroke="none"/></svg><span class="cnt" id="commentCount"></span></span><span>Comment</span></button>
 </div>
 <h2 id="dtitle"></h2>
 <p class="dmeta" id="dmeta"></p>
@@ -184,10 +190,10 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 <a class="pagelink" id="dpage" href="#">Open photo page</a>
 <div class="csheetbg" id="commentBg" onclick="closeComments()"></div>
 <div class="comments" id="comments" role="dialog" aria-label="Comments">
-<div class="chead"><h3>Comments</h3><button class="cclose" aria-label="Close comments" onclick="closeComments()">✕</button></div>
+<div class="chead"><h3>Comments</h3><button type="button" class="cclose" aria-label="Close comments" onclick="closeComments()">✕</button></div>
 <p class="cnote">Comments are saved on this device only for now.</p>
 <div class="clist" id="commentList"></div>
-<div class="cform"><input id="commentInput" maxlength="300" placeholder="Add a comment" aria-label="Add a comment" enterkeyhint="send"><button onclick="postComment()">Post</button></div>
+<div class="cform"><input id="commentInput" type="text" name="comment" autocomplete="off" maxlength="300" placeholder="Add a comment" aria-label="Add a comment" enterkeyhint="send"><button type="button" onclick="postComment()">Post</button></div>
 </div>
 </div>
 <div class="related"><h3>More to explore</h3><div class="relgrid" id="relGrid"></div><div id="relSentinel" aria-hidden="true"></div><p class="relLoading" id="relLoading" role="status"></p></div></dialog>
@@ -196,9 +202,9 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 <footer><nav id="catLinks" aria-label="Photo categories" style="display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;max-width:900px;margin:0 auto 14px;text-transform:capitalize"></nav>© 2026 Zaquna · zaquna.online · Free photo library<br><a href="#report">Report / DMCA</a></footer>
 
 <nav class="bottomnav" id="bottomNav" aria-label="Main">
- <button id="navHome" class="on" onclick="navGo('home')" aria-label="Home"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>Home</button>
- <button id="navExplore" onclick="navGo('explore')" aria-label="Explore"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>Explore</button>
- <button id="navSaved" onclick="navGo('saved')" aria-label="Saved"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></span>Saved</button>
+ <button type="button" id="navHome" class="on" onclick="navGo('home')" aria-label="Home"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>Home</button>
+ <button type="button" id="navExplore" onclick="navGo('explore')" aria-label="Explore"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>Explore</button>
+ <button type="button" id="navSaved" onclick="navGo('saved')" aria-label="Saved"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></span>Saved</button>
 </nav>
 
 <script>
@@ -423,7 +429,7 @@ function cardElement(p,i){const w=p.w||736,h=p.h||1312;
  if(seenObserver)seenObserver.observe(el);
  el.onclick=()=>openPhoto(p.id);
  const eager=i<6,saved=savedSet.has(p.id);
- el.innerHTML=`<div class="ph" style="aspect-ratio:${w}/${h}"><img ${eager?`src="${esc(p.file)}" fetchpriority="high"`:`data-src="${esc(p.file)}"`} loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" alt="${esc(p.title)} — ${esc(p.category)} photo free download"></div><div class="trow"><button class="dots" aria-label="Photo details">•••</button><span class="ctitle">${esc(p.title.split(" ").slice(0,3).join(" "))}</span></div>`;
+ el.innerHTML=`<div class="ph" style="aspect-ratio:${w}/${h}"><img ${eager?`src="${esc(p.file)}" fetchpriority="high"`:`data-src="${esc(p.file)}"`} loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" alt="${esc(p.title)} — ${esc(p.category)} photo free download"></div><div class="trow"><button type="button" class="dots" aria-label="Photo details">•••</button><span class="ctitle">${esc(p.title.split(" ").slice(0,3).join(" "))}</span></div>`;
  el.querySelector(".dots").onclick=e=>{e.stopPropagation();openPhoto(p.id)};
  const img=el.querySelector("img");
  if(eager){if(img.complete&&img.naturalWidth)markLoaded(img);else{img.onload=()=>markLoaded(img);img.onerror=()=>markLoaded(img)}}
