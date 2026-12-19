@@ -1,0 +1,4 @@
+Contact: mailto:hello@globalvideocontentstudio.online
+Expires: 2027-12-19T23:59:00.000Z
+Preferred-Languages: en, bn
+Canonical: https://www.zaquna.online/.well-known/security.txt
