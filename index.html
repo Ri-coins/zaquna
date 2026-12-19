@@ -212,8 +212,8 @@ footer{text-align:center;color:#666666;padding:30px 18px 10px;line-height:1.8}
    off, so a refresh never drops the visitor back down the feed. */
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 scrollTo(0,0);
-const CATS=["all","nature","cars","abstract","dp","model","fashion","mehndi","portrait","islamic","amoled","animals","architecture","food","travel","space","flowers","city","ocean","mountains","interior","technology","sports","art","moon","christmas","winter","anime","aesthetic","cars-gaming","islamic-aesthetic","love","birthday","good-morning","tattoo","hairstyle","nail-art","emoji"];
-const ICONS={all:"🔥",nature:"🌿",cars:"🚗",abstract:"▦",dp:"👤",model:"✨",fashion:"👗",mehndi:"🌿",portrait:"🖼",islamic:"🕌",amoled:"🌑",animals:"🐾",architecture:"🏛",food:"🍽",travel:"✈",space:"🚀",flowers:"🌸",city:"🏙",ocean:"🌊",mountains:"⛰",interior:"🛋",technology:"💻",sports:"⚽",art:"🎨",moon:"🌙",christmas:"🎄",winter:"❄️",anime:"🎌",aesthetic:"🌷","cars-gaming":"🎮","islamic-aesthetic":"🌙",love:"❤️",birthday:"🎂","good-morning":"🌅",tattoo:"🖋️",hairstyle:"💇","nail-art":"💅",emoji:"😀"};
+const CATS=["all","nature","cars","abstract","dp","model","fashion","mehndi","portrait","islamic","amoled","animals","architecture","food","travel","space","flowers","city","ocean","mountains","interior","technology","sports","art","moon","christmas","winter","anime","aesthetic","cars-gaming","islamic-aesthetic","love","birthday","good-morning","tattoo","hairstyle","nail-art","emoji","wedding"];
+const ICONS={all:"🔥",nature:"🌿",cars:"🚗",abstract:"▦",dp:"👤",model:"✨",fashion:"👗",mehndi:"🌿",portrait:"🖼",islamic:"🕌",amoled:"🌑",animals:"🐾",architecture:"🏛",food:"🍽",travel:"✈",space:"🚀",flowers:"🌸",city:"🏙",ocean:"🌊",mountains:"⛰",interior:"🛋",technology:"💻",sports:"⚽",art:"🎨",moon:"🌙",christmas:"🎄",winter:"❄️",anime:"🎌",aesthetic:"🌷","cars-gaming":"🎮","islamic-aesthetic":"🌙",love:"❤️",birthday:"🎂","good-morning":"🌅",tattoo:"🖋️",hairstyle:"💇","nail-art":"💅",emoji:"😀",wedding:"💍"};
 let photos=[],cat="all",current=null,shown=0,filtered=[],cols=[],colHeights=[],appending=false,showSaved=false,lastBase=[],feedCycle=0,shownTotal=0,lastShownIds=[];
 const BATCH=40;
 const $=id=>document.getElementById(id);
@@ -367,7 +367,7 @@ const SYN_GROUPS=[
 [["hairstyle","hair","salon"],["চুল","হেয়ারস্টাইল","बाल","हेयरस्टाइल","بال","شعر","chul","baal"]],
 [["nail-art","nails","manicure"],["নখ","নেইল আর্ট","नाखून","नेल आर्ट","ناخن","أظافر","nokh","nakhun"]],
 [["emoji","sticker","emoticon"],["ইমোজি","স্টিকার","इमोजी","स्टिकर","ایموجی","اسٹیکر","emoji","sticker"]],
-[["bridal","bride","wedding"],["কনে","বিয়ে","বিবাহ","दुल्हन","शादी","विवाह","دلہن","شادی","عروس","زفاف","kone","biye","dulhan","shadi","shaadi"]],
+[["wedding","bridal","bride","groom","nikah","shaadi"],["কনে","বিয়ে","বিবাহ","दुल्हन","शादी","विवाह","دلہن","شادی","عروس","زفاف","kone","biye","dulhan","shadi","shaadi","নিকাহ","nikah","निकाह","نکاح","বর","दूल्हा","دلہا"]],
 [["sunset"],["সূর্যাস্ত","सूर्यास्त","غروب"]],
 [["sky"],["আকাশ","आसमान","آسمان","سماء","akash","aasman"]],
 [["cloud"],["মেঘ","बादल","بادل","غيم","megh","badal"]],
