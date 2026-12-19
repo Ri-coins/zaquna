@@ -249,6 +249,7 @@ function hashRand(str){let h=(SESSION_SEED^str.length)>>>0;
  return ((h^(h>>>16))>>>0)/4294967296}
 function photoScore(p,mode){
  let sc=hashRand(p.id)*3.0; /* per-visit variety */
+ if(photos.length&&p._idx!=null)sc+=(p._idx/photos.length)*1.4; /* newest uploads surface, never buried */
  if(mode==="foryou"){
   const c=interest.cat[p.category];if(c)sc+=Math.log1p(c.s)*1.15;
   let ts=0;(p.tags||[]).forEach(t=>{const e=interest.tag[String(t).toLowerCase()];if(e)ts+=Math.log1p(e.s)});
@@ -267,7 +268,7 @@ function rankFeed(list,mode){
     interest can never push all other categories out of reach */
  const scored=all.slice(0,500),rest=[],perCat={};
  for(const it of all.slice(500)){const c=it.p.category;
-  if((perCat[c]=(perCat[c]||0)+1)<=20)scored.push(it);else rest.push(it)}
+  if((perCat[c]=(perCat[c]||0)+1)<=60)scored.push(it);else rest.push(it)}
  /* greedy diversity with O(1) recent-window counts (fast on phones):
     interest lifts a category, but it can never flood the screen */
  const out=[],recent=[],catCount={},tagCount={};
@@ -290,8 +291,25 @@ function rankFeed(list,mode){
   recent.push(pick);bumpCount(pick,1);
   if(recent.length>14)bumpCount(recent.shift(),-1);
  }
- for(const it of rest)out.push(it.p); /* tail: still unique, seen-penalised */
- return out;}
+ /* rest interleaved evenly through the feed, never dumped at the end:
+    every photo (incl. small/new categories) is reachable by scrolling */
+ /* stratify rest round-robin by category so big categories cannot flood */
+ const byCat={};for(const it of rest)(byCat[it.p.category]=byCat[it.p.category]||[]).push(it);
+ const restMix=[];let more=true;
+ while(more){more=false;for(const c in byCat){if(byCat[c].length){restMix.push(byCat[c].shift());more=true}}}
+ rest.length=0;rest.push(...restMix);
+ const merged=[];let ri=0;
+ for(let i=0;i<out.length;i++){merged.push(out[i]);
+  const due=Math.floor((i+1)*rest.length/Math.max(1,out.length));
+  while(ri<due&&ri<rest.length)merged.push(rest[ri++].p);}
+ while(ri<rest.length)merged.push(rest[ri++].p);
+ /* guarantee: every category present appears in the first 150 cards */
+ const catsPresent=[...new Set(merged.map(p=>p.category))];
+ for(const c of catsPresent){
+  if(merged.slice(0,150).some(p=>p.category===c))continue;
+  const j=merged.findIndex((p,i)=>i>=150&&p.category===c);
+  if(j>150){const[pick]=merged.splice(j,1);merged.splice(50+Math.floor(hashRand(c)*60),0,pick);}}
+ return merged;}
 
 /*MLSEARCH_START*/
 /* ---- Multilingual search: Bengali / Hindi / Urdu / Arabic + roman ----
@@ -412,7 +430,7 @@ function showSkeletonFeed(){buildColumns();const ratios=[[736,1312],[864,1152],[
   el.className="card";el.setAttribute("aria-hidden","true");
   el.innerHTML=`<div class="ph" style="aspect-ratio:${w}/${h}"></div><div class="trow"><span class="skelbar"></span></div>`;
   addToMasonry(el,h/w);}}
-async function load(){showSkeletonFeed();try{const raw=await(await fetch("data.json")).json();photos=Array.isArray(raw[0])?raw.map(a=>({id:a[0],category:a[1],title:a[2],tags:a[3],file:"photos/"+a[1]+"/"+a[0]+".webp",w:a[4],h:a[5]})):raw}catch(e){photos=[]}
+async function load(){showSkeletonFeed();try{const raw=await(await fetch("data.json",{cache:"no-cache"})).json();photos=Array.isArray(raw[0])?raw.map(a=>({id:a[0],category:a[1],title:a[2],tags:a[3],file:"photos/"+a[1]+"/"+a[0]+".webp",w:a[4],h:a[5]})):raw;photos.forEach((p,i)=>p._idx=i)}catch(e){photos=[]}
  $("statPhotos").textContent=photos.length.toLocaleString()+" photos in "+(CATS.length-1)+" categories, free download.";resetRender();const pid=params.get('photo');if(pid&&photos.some(p=>p.id===pid)){openPhoto(pid);clearPhotoParam();}}
 function markLoaded(img){img.classList.add("loaded");const ph=img.closest(".ph");if(ph)ph.classList.add("loaded")}
 const lazyObserver=("IntersectionObserver" in window)?new IntersectionObserver(entries=>{
