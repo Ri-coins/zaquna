@@ -202,8 +202,8 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 </nav>
 
 <script>
-const CATS=["all","nature","cars","abstract","dp","model","fashion","mehndi","portrait","islamic","amoled","animals","architecture","food","travel","space","flowers","city","ocean","mountains","interior","technology","sports","art","moon","christmas","winter","anime","aesthetic","cars-gaming","islamic-aesthetic"];
-const ICONS={all:"🔥",nature:"🌿",cars:"🚗",abstract:"▦",dp:"👤",model:"✨",fashion:"👗",mehndi:"🌿",portrait:"🖼",islamic:"🕌",amoled:"🌑",animals:"🐾",architecture:"🏛",food:"🍽",travel:"✈",space:"🚀",flowers:"🌸",city:"🏙",ocean:"🌊",mountains:"⛰",interior:"🛋",technology:"💻",sports:"⚽",art:"🎨",moon:"🌙",christmas:"🎄",winter:"❄️",anime:"🎌",aesthetic:"🌷","cars-gaming":"🎮","islamic-aesthetic":"🌙"};
+const CATS=["all","nature","cars","abstract","dp","model","fashion","mehndi","portrait","islamic","amoled","animals","architecture","food","travel","space","flowers","city","ocean","mountains","interior","technology","sports","art","moon","christmas","winter","anime","aesthetic","cars-gaming","islamic-aesthetic","love","birthday","good-morning","tattoo","hairstyle","nail-art"];
+const ICONS={all:"🔥",nature:"🌿",cars:"🚗",abstract:"▦",dp:"👤",model:"✨",fashion:"👗",mehndi:"🌿",portrait:"🖼",islamic:"🕌",amoled:"🌑",animals:"🐾",architecture:"🏛",food:"🍽",travel:"✈",space:"🚀",flowers:"🌸",city:"🏙",ocean:"🌊",mountains:"⛰",interior:"🛋",technology:"💻",sports:"⚽",art:"🎨",moon:"🌙",christmas:"🎄",winter:"❄️",anime:"🎌",aesthetic:"🌷","cars-gaming":"🎮","islamic-aesthetic":"🌙",love:"❤️",birthday:"🎂","good-morning":"🌅",tattoo:"🖋️",hairstyle:"💇","nail-art":"💅"};
 let photos=[],cat="all",current=null,shown=0,filtered=[],cols=[],colHeights=[],appending=false,showSaved=false;
 const BATCH=40;
 const $=id=>document.getElementById(id);
@@ -333,6 +333,11 @@ const SYN_GROUPS=[
 [["gaming","game","gamer"],["গেমিং","গেম","गेमिंग","गेम","گیمنگ","گیم","ألعاب","gaming","game"]],
 [["islamic-aesthetic","islamic","mosque"],["ইসলামিক এস্থেটিক","মসজিদ","इस्लामिक","मस्जिद","اسلامی","مسجد","masjid"]],
 [["anime","cartoon"],["অ্যানিমে","কার্টুন","एनीमे","कार्टून","اینیمی","کارٹون","أنمي","كرتون"]],
+[["birthday","cake","party"],["জন্মদিন","কেক","जन्मदिन","केक","سالگرہ","کیک","عيد ميلاد","jonmodin","janmadin","salgirah"]],
+[["good-morning","morning","sunrise"],["সুপ্রভাত","সকাল","सुप्रभात","सुबह","صبح","صباح الخير","shuprobhat","subah"]],
+[["tattoo","ink"],["ট্যাটু","टैटू","ٹیٹو","وشم","tattoo"]],
+[["hairstyle","hair","salon"],["চুল","হেয়ারস্টাইল","बाल","हेयरस्टाइल","بال","شعر","chul","baal"]],
+[["nail-art","nails","manicure"],["নখ","নেইল আর্ট","नाखून","नेल आर्ट","ناخن","أظافر","nokh","nakhun"]],
 [["bridal","bride","wedding"],["কনে","বিয়ে","বিবাহ","दुल्हन","शादी","विवाह","دلہن","شادی","عروس","زفاف","kone","biye","dulhan","shadi","shaadi"]],
 [["sunset"],["সূর্যাস্ত","सूर्यास्त","غروب"]],
 [["sky"],["আকাশ","आसमान","آسمان","سماء","akash","aasman"]],
