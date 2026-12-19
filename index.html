@@ -128,8 +128,8 @@ dialog{border:0;border-radius:26px;padding:0;max-width:min(760px,100vw);width:76
 .toast.show{transform:translate(-50%,0);opacity:1}
 @media(max-width:700px){dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}.viewer{padding:0;border-radius:0 0 16px 16px}.viewer img#dimg{border-radius:0 0 16px 16px}.detail{padding:9px 14px 2px}.detail h2{font-size:18px}.detail .pagelink{display:none}.actbtn{padding:1px 1px;font-size:11px}.actbar{padding:2px 2px}}
 dialog::backdrop{background:rgba(20,12,4,.78)}
-.related{padding:4px 16px 26px;background:#ffffff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}.related h3{margin:8px 2px 10px;font-size:18px;font-weight:700;color:#111111}.relgrid{columns:3;column-gap:6px}.relgrid .card,.relgrid .ad{break-inside:avoid;margin-bottom:6px}#relSentinel{height:2px}.relLoading{text-align:center;color:#8a7a66;font-weight:650;min-height:24px}
-@media(max-width:700px){.relgrid{columns:2;column-gap:6px}.relgrid .card,.relgrid .ad{margin-bottom:6px}.related{padding:6px 6px 22px}}
+.related{padding:4px 16px 26px;background:#ffffff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}.related h3{margin:8px 2px 10px;font-size:18px;font-weight:700;color:#111111}.relgrid{display:flex;gap:6px;align-items:flex-start}.relcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.relgrid .card,.relgrid .ad{margin-bottom:0}#relSentinel{height:2px}.relLoading{text-align:center;color:#8a7a66;font-weight:650;min-height:24px}
+@media(max-width:700px){.related{padding:6px 6px 22px}}
 footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 .bottomnav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;transform:translateX(-50%);transition:transform .32s ease,opacity .32s ease;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.16);display:flex;gap:2px;padding:5px;border:1px solid rgba(0,0,0,.07)}
 .bottomnav.hide{transform:translate(-50%,calc(100% + 24px));opacity:0;pointer-events:none}
@@ -430,11 +430,12 @@ const seenObserver=("IntersectionObserver" in window)?new IntersectionObserver(e
  for(const e of es)if(e.isIntersecting){seenObserver.unobserve(e.target);markSeen(e.target.dataset.pid);}
 },{threshold:0.35}):null;
 function displayRatio(p){return (p.h||1312)/(p.w||736)} /* natural aspect: box height/width = photo's own h/w */
-function cardElement(p,i){const w=p.w||736,h=p.h||1312;
+const prefetched=new Set();function prefetchFull(p){if(prefetched.has(p.id))return;prefetched.add(p.id);const im=new Image();im.decoding="async";im.src=p.file;}
+function cardElement(p,i,forceEager){const w=p.w||736,h=p.h||1312;
  const el=document.createElement("article");el.className="card";el.title=p.title;el.dataset.pid=p.id;
  if(seenObserver)seenObserver.observe(el);
- el.onclick=()=>openPhoto(p.id);
- const eager=shownTotal<12,saved=savedSet.has(p.id); /* first screen loads as one batch */
+ el.onclick=()=>openPhoto(p.id);el.addEventListener("touchstart",()=>prefetchFull(p),{passive:true});el.addEventListener("mouseenter",()=>prefetchFull(p));
+ const eager=forceEager||shownTotal<12,saved=savedSet.has(p.id); /* first screen + related first batch load as one batch, both columns together */
  const th=p.file.replace(/^photos\//,"thumbs/").replace(/\.webp$/,"-360"),sizes="(max-width:699px) 50vw,(max-width:1049px) 33vw,(max-width:1399px) 25vw,300px";
  el.innerHTML=`<div class="ph" style="aspect-ratio:${w}/${h}"><picture><source type="image/avif" media="(max-width:699px)" ${eager?`srcset="${esc(th)}.avif 360w"`:`data-srcset="${esc(th)}.avif 360w"`} sizes="${sizes}"><img ${eager?`src="${esc(th)}.webp" srcset="${esc(th)}.webp 360w, ${esc(p.file)} ${w}w" fetchpriority="high"`:`data-src="${esc(th)}.webp" data-srcset="${esc(th)}.webp 360w, ${esc(p.file)} ${w}w"`} sizes="${sizes}" loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" alt="${esc(p.title)} — ${esc(p.category)} photo free download"></picture></div><div class="trow"><button type="button" class="dots" aria-label="Photo details">•••</button><span class="ctitle">${esc(p.title.split(" ").slice(0,3).join(" "))}</span></div>`;
  el.querySelector(".dots").onclick=e=>{e.stopPropagation();openPhoto(p.id)};
@@ -547,17 +548,26 @@ function relatedFor(base){
  }
  for(const it of tail)out.push(it.p);
  return out;}
+let relCols=[],relColH=[];
+function buildRelColumns(){const grid=$("relGrid");grid.innerHTML="";relCols=[];relColH=[];
+ const n=innerWidth<=700?2:3;
+ for(let i=0;i<n;i++){const d=document.createElement("div");d.className="relcol";grid.appendChild(d);relCols.push(d);relColH.push(0)}}
+function addRelated(el,ratio){let m=0;for(let i=1;i<relCols.length;i++)if(relColH[i]<relColH[m])m=i;
+ relCols[m].appendChild(el);relColH[m]+=ratio+0.05}
 function appendRelated(){
  if(relShown>=relList.length){$("relLoading").textContent=relList.length?"You reached the end":"";return}
- const end=Math.min(relList.length,relShown+REL_BATCH),grid=$("relGrid");
+ if(!relCols.length)buildRelColumns();
+ const end=Math.min(relList.length,relShown+REL_BATCH);
  for(let i=relShown;i<end;i++){
-  if(i&&i%24===0)grid.appendChild(adElement());
-  grid.appendChild(cardElement(relList[i],i));
+  if(i&&i%24===0)addRelated(adElement(),12/9);
+  /* first 12 related thumbs eager in one batch so left+right columns appear together; rest lazy */
+  addRelated(cardElement(relList[i],i,i<12),displayRatio(relList[i])+29/Math.max(140,innerWidth/relCols.length));
  }
  relShown=end;
  $("relLoading").textContent=relShown<relList.length?"Scroll for more to explore…":"You reached the end";}
 function renderRelated(){
- relList=relatedFor(current);relShown=0;$("relGrid").innerHTML="";appendRelated();}
+ /* render at once with the viewer photo, never wait for its load */
+ relList=relatedFor(current);relShown=0;buildRelColumns();appendRelated();}
 if("IntersectionObserver" in window){
  new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&$("dlg").open)appendRelated()},
  {root:$("dlg"),rootMargin:"800px 0px"}).observe($("relSentinel"));
