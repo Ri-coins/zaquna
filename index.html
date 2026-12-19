@@ -202,8 +202,8 @@ footer{text-align:center;color:#8a7a66;padding:30px 18px 10px;line-height:1.8}
 </nav>
 
 <script>
-const CATS=["all","nature","cars","abstract","dp","model","fashion","mehndi","portrait","islamic","amoled","animals","architecture","food","travel","space","flowers","city","ocean","mountains","interior","technology","sports","art","moon","christmas","winter","anime","aesthetic"];
-const ICONS={all:"🔥",nature:"🌿",cars:"🚗",abstract:"▦",dp:"👤",model:"✨",fashion:"👗",mehndi:"🌿",portrait:"🖼",islamic:"🕌",amoled:"🌑",animals:"🐾",architecture:"🏛",food:"🍽",travel:"✈",space:"🚀",flowers:"🌸",city:"🏙",ocean:"🌊",mountains:"⛰",interior:"🛋",technology:"💻",sports:"⚽",art:"🎨",moon:"🌙",christmas:"🎄",winter:"❄️",anime:"🎌",aesthetic:"🌷"};
+const CATS=["all","nature","cars","abstract","dp","model","fashion","mehndi","portrait","islamic","amoled","animals","architecture","food","travel","space","flowers","city","ocean","mountains","interior","technology","sports","art","moon","christmas","winter","anime","aesthetic","cars-gaming","islamic-aesthetic"];
+const ICONS={all:"🔥",nature:"🌿",cars:"🚗",abstract:"▦",dp:"👤",model:"✨",fashion:"👗",mehndi:"🌿",portrait:"🖼",islamic:"🕌",amoled:"🌑",animals:"🐾",architecture:"🏛",food:"🍽",travel:"✈",space:"🚀",flowers:"🌸",city:"🏙",ocean:"🌊",mountains:"⛰",interior:"🛋",technology:"💻",sports:"⚽",art:"🎨",moon:"🌙",christmas:"🎄",winter:"❄️",anime:"🎌",aesthetic:"🌷","cars-gaming":"🎮","islamic-aesthetic":"🌙"};
 let photos=[],cat="all",current=null,shown=0,filtered=[],cols=[],colHeights=[],appending=false,showSaved=false;
 const BATCH=40;
 const $=id=>document.getElementById(id);
@@ -330,6 +330,8 @@ const SYN_GROUPS=[
 [["background","wallpaper"],["wallpaper","wallpapers","ওয়ালপেপার","वॉलपेपर","وال","پیپر","خلفية","خلفيات"]],
 [["girl","woman"],["মেয়ে","মহিলা","নারী","लड़की","महिला","औरत","لڑکی","عورت","خاتون","فتاة","امرأة","بنت","meye","ladki","larki"]],
 [["boy","man"],["ছেলে","পুরুষ","লোক","लड़का","आदमी","पुरुष","لڑکا","آدمی","مرد","ولد","رجل","شاب","chele","ladka","larka"]],
+[["gaming","game","gamer"],["গেমিং","গেম","गेमिंग","गेम","گیمنگ","گیم","ألعاب","gaming","game"]],
+[["islamic-aesthetic","islamic","mosque"],["ইসলামিক এস্থেটিক","মসজিদ","इस्लामिक","मस्जिद","اسلامی","مسجد","masjid"]],
 [["anime","cartoon"],["অ্যানিমে","কার্টুন","एनीमे","कार्टून","اینیمی","کارٹون","أنمي","كرتون"]],
 [["bridal","bride","wedding"],["কনে","বিয়ে","বিবাহ","दुल्हन","शादी","विवाह","دلہن","شادی","عروس","زفاف","kone","biye","dulhan","shadi","shaadi"]],
 [["sunset"],["সূর্যাস্ত","सूर्यास्त","غروب"]],
