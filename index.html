@@ -49,8 +49,9 @@ a{color:inherit}
 .ad{margin:0;border:2px dashed #e8e8e8;background:#fafafa;border-radius:26px;aspect-ratio:9/12;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#666666;font-weight:850;text-align:center;padding:16px}
 #sentinel{height:2px}.loading{text-align:center;color:#666666;font-weight:650;min-height:24px}
 .more{display:block;margin:8px auto 30px;background:#f97316;color:#fff;border:0;border-radius:999px;padding:14px 28px;font-weight:800;cursor:pointer;font-size:16px}
-section.box{max-width:920px;margin:26px auto;padding:26px;background:#fff;border-radius:26px;border:1px solid #e8e8e8;width:calc(100% - 36px);box-shadow:0 8px 28px rgba(0,0,0,.06)}
+section.box{display:none;max-width:920px;margin:26px auto;padding:26px;background:#fff;border-radius:26px;border:1px solid #e8e8e8;width:calc(100% - 36px);box-shadow:0 8px 28px rgba(0,0,0,.06)}
 section.box p{color:#333333;line-height:1.65}
+section.box.open{display:block}
 input,select,textarea{width:100%;padding:13px;border:1.5px solid #e5e5e5;border-radius:14px;margin:6px 0 14px;font:inherit;background:#ffffff;color:#111111}
 #drop{border:2px dashed #e8e8e8;border-radius:18px;padding:34px;text-align:center;cursor:pointer;font-weight:700;background:#ffffff}
 #preview{max-width:220px;border-radius:16px;display:none;margin:12px auto}
@@ -221,7 +222,7 @@ footer{text-align:center;color:#666666;padding:30px 18px 10px;line-height:1.8}
 <div class="related"><h3>More to explore</h3><div class="relgrid" id="relGrid"></div><div id="relSentinel" aria-hidden="true"></div><p class="relLoading" id="relLoading" role="status"></p></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<footer><nav id="catLinks" aria-label="Photo categories" style="display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;max-width:900px;margin:0 auto 14px;text-transform:capitalize"></nav>© 2026 Zaquna · zaquna.online · Free photo library<br><a href="#report">Report / DMCA</a></footer>
+<footer><nav id="catLinks" aria-label="Photo categories" style="display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;max-width:900px;margin:0 auto 14px;text-transform:capitalize"></nav>© 2026 Zaquna · zaquna.online · Free photo library<br><a href="#report" onclick="goSection('report');return false">Report / DMCA</a> · <a href="#about" onclick="goSection('about');return false">About</a></footer>
 
 <nav class="bottomnav" id="bottomNav" aria-label="Main">
  <button type="button" id="navHome" class="on" onclick="navGo('home')" aria-label="Home"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>Home</button>
@@ -479,9 +480,13 @@ const params=new URLSearchParams(location.search); if(params.get('q')){$("q").va
 function showSkeletonFeed(){buildColumns();const ratios=[[736,1312],[864,1152],[736,1312],[1024,1024],[736,1312],[864,1152]];
  for(let i=0;i<18;i++){const[w,h]=ratios[i%ratios.length];const el=document.createElement("article");
   el.className="card";el.setAttribute("aria-hidden","true");
-  el.innerHTML=`<div class="ph" style="aspect-ratio:${w}/${h}${p.c?`;background:#${p.c}`:""}"></div><div class="trow"><span class="skelbar"></span></div>`;
+  el.innerHTML=`<div class="ph" style="aspect-ratio:${w}/${h}"></div><div class="trow"><span class="skelbar"></span></div>`;
   addToMasonry(el,h/w);}}
-async function load(){showSkeletonFeed();try{const raw=await(await fetch("data.json",{cache:"no-cache"})).json();photos=Array.isArray(raw[0])?raw.map(a=>({id:a[0],category:a[1],title:a[2],tags:a[3],file:"photos/"+a[1]+"/"+a[0]+".webp",w:a[4],h:a[5],c:a[6]})):raw;photos.forEach((p,i)=>p._idx=i)}catch(e){photos=[]}
+async function load(){try{showSkeletonFeed()}catch(e){}
+ const fetchData=async()=>{const raw=await(await fetch("data.json",{cache:"no-cache"})).json();
+  photos=Array.isArray(raw[0])?raw.map(a=>({id:a[0],category:a[1],title:a[2],tags:a[3],file:"photos/"+a[1]+"/"+a[0]+".webp",w:a[4],h:a[5],c:a[6]})):raw;
+  photos.forEach((p,i)=>p._idx=i)};
+ try{await fetchData()}catch(e){try{await new Promise(r=>setTimeout(r,800));await fetchData()}catch(e2){photos=[]}}
  $("statPhotos").textContent=photos.length.toLocaleString()+" photos in "+(CATS.length-1)+" categories, free download.";resetRender();const pid=params.get('photo');if(pid&&photos.some(p=>p.id===pid)){openPhoto(pid);clearPhotoParam();}}
 function markLoaded(img){img.classList.add("loaded");const ph=img.closest(".ph");if(ph)ph.classList.add("loaded")}
 const lazyObserver=("IntersectionObserver" in window)?new IntersectionObserver(entries=>{
@@ -508,7 +513,7 @@ function cardElement(p,i,forceEager){const w=p.w||736,h=p.h||1312;
  const eager=forceEager||shownTotal<4,saved=savedSet.has(p.id); /* first screen + related first batch load as one batch, both columns together */
  const th=p.file.replace(/^photos\//,"thumbs/").replace(/\.webp$/,"-360"),sizes="(max-width:699px) 50vw,(max-width:1049px) 33vw,(max-width:1399px) 25vw,300px";
  const prio=forceEager?"low":(shownTotal===0?"high":"auto");
- el.innerHTML=`<div class="ph" style="aspect-ratio:${w}/${h}"><picture><source type="image/avif" media="(max-width:699px)" ${eager?`srcset="${esc(th)}.avif 360w"`:`data-srcset="${esc(th)}.avif 360w"`} sizes="${sizes}"><source type="image/webp" media="(min-width:700px)" ${eager?`srcset="${esc(th)}.webp 360w, ${esc(p.file)} ${w}w"`:`data-srcset="${esc(th)}.webp 360w, ${esc(p.file)} ${w}w"`} sizes="${sizes}"><img ${eager?`src="${esc(th)}.webp" srcset="${esc(th)}.webp 360w"`:`data-src="${esc(th)}.webp" data-srcset="${esc(th)}.webp 360w"`} sizes="${sizes}" fetchpriority="${prio}" loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" alt="${esc(p.title)} — ${esc(p.category)} photo free download"></picture></div><div class="trow"><button type="button" class="dots" aria-label="Photo details">•••</button><span class="ctitle">${esc(p.title.split(" ").slice(0,3).join(" "))}</span></div>`;
+ el.innerHTML=`<div class="ph" style="aspect-ratio:${w}/${h}${/^[0-9a-f]{3,6}$/i.test(p.c||"")?`;background:#${p.c}`:""}"><picture><source type="image/avif" media="(max-width:699px)" ${eager?`srcset="${esc(th)}.avif 360w"`:`data-srcset="${esc(th)}.avif 360w"`} sizes="${sizes}"><source type="image/webp" media="(min-width:700px)" ${eager?`srcset="${esc(th)}.webp 360w, ${esc(p.file)} ${w}w"`:`data-srcset="${esc(th)}.webp 360w, ${esc(p.file)} ${w}w"`} sizes="${sizes}"><img ${eager?`src="${esc(th)}.webp" srcset="${esc(th)}.webp 360w"`:`data-src="${esc(th)}.webp" data-srcset="${esc(th)}.webp 360w"`} sizes="${sizes}" fetchpriority="${prio}" loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" alt="${esc(p.title)} — ${esc(p.category)} photo free download"></picture></div><div class="trow"><button type="button" class="dots" aria-label="Photo details">•••</button><span class="ctitle">${esc(p.title.split(" ").slice(0,3).join(" "))}</span></div>`;
  el.querySelector(".dots").onclick=e=>{e.stopPropagation();openPhoto(p.id)};
  const img=el.querySelector("img");
  if(eager){if(img.complete&&img.naturalWidth)markLoaded(img);else{img.onload=()=>markLoaded(img);img.onerror=()=>markLoaded(img)}}
@@ -567,6 +572,7 @@ function resetRender(){
  const hasInterest=Object.keys(interest.cat).length>0;
  $("count").textContent=filtered.length.toLocaleString()+" photos"+(showSaved?" saved":cat!="all"?" in "+cat:s?` for \u201c${s}\u201d`:feedMode==="discover"?" · Explore — fresh mix":hasInterest?" · For you — based on your interest":" · Fresh mix");
  shown=0;buildColumns();
+ if(!photos.length){$("grid").innerHTML="<p>Loading photos\u2026</p>";$("count").textContent="Loading photos\u2026";updateMoreUI();return}
  if(!filtered.length){$("grid").innerHTML=showSaved?"<p>No saved photos yet. Tap ♡ on any photo to save it here.</p>":"<p>No photos found. Try another search.</p>";updateMoreUI();return}
  appendBatch();}
 function more(){appendBatch()}
@@ -581,7 +587,7 @@ addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(
 },180)});
 function setNav(name){["Home","Explore","Saved"].forEach(n=>$("nav"+n).classList.toggle("on",n.toLowerCase()===name))}
 function toggleSearch(force){const bar=$("searchBar"),btn=$("searchToggle");const open=typeof force==="boolean"?force:!bar.classList.contains("open");bar.classList.toggle("open",open);btn.classList.toggle("on",open);btn.setAttribute("aria-expanded",open);btn.setAttribute("aria-label",open?"Close search":"Open search");if(open){document.querySelector(".top").classList.remove("hide");setTimeout(()=>$("q").focus(),50)}else{if(scrollY>=80)document.querySelector(".top").classList.add("hide");if($("q").value){$("q").value="";resetRender()}}}
-function goSection(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
+function goSection(id){const el=document.getElementById(id);el.classList.add("open");el.scrollIntoView({behavior:"smooth"})}
 function goTop(){scrollTo(0,0);document.querySelector(".top").classList.remove("hide");
  $("bottomNav").classList.remove("hide");requestAnimationFrame(()=>scrollTo(0,0));}
 function navGo(name){setNav(name);
@@ -783,7 +789,7 @@ function sharePhoto(){const url=location.origin+"/photo/"+current.id;
 function report(){if(!$("rurl").value||!$("rreason").value){$("rstatus").textContent="URL and reason required.";return}
  const q2=JSON.parse(localStorage.getItem("zaquna_reports")||"[]");q2.push({url:$("rurl").value,reason:$("rreason").value,at:new Date().toISOString()});
  localStorage.setItem("zaquna_reports",JSON.stringify(q2));$("rstatus").textContent="✅ Report received. We review within 48 hours.";}
-clearPhotoParam();load();
+clearPhotoParam();load();if(location.hash==="#report"||location.hash==="#about")goSection(location.hash.slice(1));
 
 /* Header: shown only at the very top (first load / refresh / Home tap
    scrolls back to top). Once scrolled down it hides and does NOT return

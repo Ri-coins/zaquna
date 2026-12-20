@@ -1,6 +1,6 @@
 // Zaquna service worker: fast repeat loads + instant downloads.
 // Photos are immutable -> cache-first. Shell/data -> stale-while-revalidate.
-const C='zaquna-v4';
+const C='zaquna-v5';
 self.addEventListener('install',e=>{self.skipWaiting();
  e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/data.json','/manifest.json'])).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil(
