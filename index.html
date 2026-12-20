@@ -212,8 +212,8 @@ footer{text-align:center;color:#666666;padding:30px 18px 10px;line-height:1.8}
    off, so a refresh never drops the visitor back down the feed. */
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 scrollTo(0,0);
-const CATS=["all","nature","cars","abstract","dp","model","fashion","mehndi","portrait","islamic","amoled","animals","architecture","food","travel","space","flowers","city","ocean","mountains","interior","technology","sports","art","moon","christmas","winter","anime","aesthetic","cars-gaming","islamic-aesthetic","love","birthday","good-morning","tattoo","hairstyle","nail-art","emoji","wedding","scrapbook","holiday-glam"];
-const ICONS={all:"🔥",nature:"🌿",cars:"🚗",abstract:"▦",dp:"👤",model:"✨",fashion:"👗",mehndi:"🌿",portrait:"🖼",islamic:"🕌",amoled:"🌑",animals:"🐾",architecture:"🏛",food:"🍽",travel:"✈",space:"🚀",flowers:"🌸",city:"🏙",ocean:"🌊",mountains:"⛰",interior:"🛋",technology:"💻",sports:"⚽",art:"🎨",moon:"🌙",christmas:"🎄",winter:"❄️",anime:"🎌",aesthetic:"🌷","cars-gaming":"🎮","islamic-aesthetic":"🌙",love:"❤️",birthday:"🎂","good-morning":"🌅",tattoo:"🖋️",hairstyle:"💇","nail-art":"💅",emoji:"😀",wedding:"💍",scrapbook:"📔","holiday-glam":"💄"};
+const CATS=["all","nature","cars","abstract","dp","model","fashion","mehndi","portrait","islamic","amoled","animals","architecture","food","travel","space","flowers","city","ocean","mountains","interior","technology","sports","art","moon","christmas","winter","anime","aesthetic","cars-gaming","islamic-aesthetic","love","birthday","good-morning","tattoo","hairstyle","nail-art","emoji","wedding","scrapbook","holiday-glam","earthy-wood"];
+const ICONS={all:"🔥",nature:"🌿",cars:"🚗",abstract:"▦",dp:"👤",model:"✨",fashion:"👗",mehndi:"🌿",portrait:"🖼",islamic:"🕌",amoled:"🌑",animals:"🐾",architecture:"🏛",food:"🍽",travel:"✈",space:"🚀",flowers:"🌸",city:"🏙",ocean:"🌊",mountains:"⛰",interior:"🛋",technology:"💻",sports:"⚽",art:"🎨",moon:"🌙",christmas:"🎄",winter:"❄️",anime:"🎌",aesthetic:"🌷","cars-gaming":"🎮","islamic-aesthetic":"🌙",love:"❤️",birthday:"🎂","good-morning":"🌅",tattoo:"🖋️",hairstyle:"💇","nail-art":"💅",emoji:"😀",wedding:"💍",scrapbook:"📔","holiday-glam":"💄","earthy-wood":"🪵"};
 let photos=[],cat="all",current=null,shown=0,filtered=[],cols=[],colHeights=[],appending=false,showSaved=false,lastBase=[],feedCycle=0,shownTotal=0,lastShownIds=[];
 const BATCH=40;
 const $=id=>document.getElementById(id);
@@ -342,6 +342,7 @@ function rankFeed(list,mode){
    Photo titles/tags are English; a foreign word expands to its English
    equivalents, so মেহেদি / मेहंदी / مہندی / حناء all find "mehndi". */
 const SYN_GROUPS=[
+[["earthy wood","wood home decor","wooden decor","home decor"],["কাঠের ডেকর","ঘর সাজানো","लकड़ी डेकोर","घर सजावट","لکڑی ڈیکور","wood decor"]],
 [["holiday glam","party makeup","glam makeup","festive makeup"],["হলিডে গ্ল্যাম","পার্টি মেকআপ","मेकअप","पार्टी मेकअप","میک اپ","makeup look"]],
 [["scrapbook","journal","journaling","scrapbooking"],["স্ক্র্যাপবুক","জার্নাল","स्क्रैपबुक","जर्नल","اسکریپ بک","skrapbuk"]],
 [["mehndi","henna"],["মেহেদি","মেহেন্দি","মেহেদী","হেনা","मेहंदी","मेहँदी","हिना","مہندی","حنا","حناء","حنة","mehandi","mehendi"]],
