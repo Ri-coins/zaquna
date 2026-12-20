@@ -479,9 +479,9 @@ const params=new URLSearchParams(location.search); if(params.get('q')){$("q").va
 function showSkeletonFeed(){buildColumns();const ratios=[[736,1312],[864,1152],[736,1312],[1024,1024],[736,1312],[864,1152]];
  for(let i=0;i<18;i++){const[w,h]=ratios[i%ratios.length];const el=document.createElement("article");
   el.className="card";el.setAttribute("aria-hidden","true");
-  el.innerHTML=`<div class="ph" style="aspect-ratio:${w}/${h}"></div><div class="trow"><span class="skelbar"></span></div>`;
+  el.innerHTML=`<div class="ph" style="aspect-ratio:${w}/${h}${p.c?`;background:#${p.c}`:""}"></div><div class="trow"><span class="skelbar"></span></div>`;
   addToMasonry(el,h/w);}}
-async function load(){showSkeletonFeed();try{const raw=await(await fetch("data.json",{cache:"no-cache"})).json();photos=Array.isArray(raw[0])?raw.map(a=>({id:a[0],category:a[1],title:a[2],tags:a[3],file:"photos/"+a[1]+"/"+a[0]+".webp",w:a[4],h:a[5]})):raw;photos.forEach((p,i)=>p._idx=i)}catch(e){photos=[]}
+async function load(){showSkeletonFeed();try{const raw=await(await fetch("data.json",{cache:"no-cache"})).json();photos=Array.isArray(raw[0])?raw.map(a=>({id:a[0],category:a[1],title:a[2],tags:a[3],file:"photos/"+a[1]+"/"+a[0]+".webp",w:a[4],h:a[5],c:a[6]})):raw;photos.forEach((p,i)=>p._idx=i)}catch(e){photos=[]}
  $("statPhotos").textContent=photos.length.toLocaleString()+" photos in "+(CATS.length-1)+" categories, free download.";resetRender();const pid=params.get('photo');if(pid&&photos.some(p=>p.id===pid)){openPhoto(pid);clearPhotoParam();}}
 function markLoaded(img){img.classList.add("loaded");const ph=img.closest(".ph");if(ph)ph.classList.add("loaded")}
 const lazyObserver=("IntersectionObserver" in window)?new IntersectionObserver(entries=>{
@@ -505,9 +505,9 @@ function cardElement(p,i,forceEager){const w=p.w||736,h=p.h||1312;
  const el=document.createElement("article");el.className="card";el.title=p.title;el.dataset.pid=p.id;
  if(seenObserver)seenObserver.observe(el);
  el.onclick=()=>openPhoto(p.id);el.addEventListener("touchstart",()=>prefetchFull(p),{passive:true});el.addEventListener("mouseenter",()=>prefetchFull(p));
- const eager=forceEager||shownTotal<12,saved=savedSet.has(p.id); /* first screen + related first batch load as one batch, both columns together */
+ const eager=forceEager||shownTotal<4,saved=savedSet.has(p.id); /* first screen + related first batch load as one batch, both columns together */
  const th=p.file.replace(/^photos\//,"thumbs/").replace(/\.webp$/,"-360"),sizes="(max-width:699px) 50vw,(max-width:1049px) 33vw,(max-width:1399px) 25vw,300px";
- const prio=forceEager?"low":(shownTotal<6?"high":"auto");
+ const prio=forceEager?"low":(shownTotal===0?"high":"auto");
  el.innerHTML=`<div class="ph" style="aspect-ratio:${w}/${h}"><picture><source type="image/avif" media="(max-width:699px)" ${eager?`srcset="${esc(th)}.avif 360w"`:`data-srcset="${esc(th)}.avif 360w"`} sizes="${sizes}"><source type="image/webp" media="(min-width:700px)" ${eager?`srcset="${esc(th)}.webp 360w, ${esc(p.file)} ${w}w"`:`data-srcset="${esc(th)}.webp 360w, ${esc(p.file)} ${w}w"`} sizes="${sizes}"><img ${eager?`src="${esc(th)}.webp" srcset="${esc(th)}.webp 360w"`:`data-src="${esc(th)}.webp" data-srcset="${esc(th)}.webp 360w"`} sizes="${sizes}" fetchpriority="${prio}" loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" alt="${esc(p.title)} — ${esc(p.category)} photo free download"></picture></div><div class="trow"><button type="button" class="dots" aria-label="Photo details">•••</button><span class="ctitle">${esc(p.title.split(" ").slice(0,3).join(" "))}</span></div>`;
  el.querySelector(".dots").onclick=e=>{e.stopPropagation();openPhoto(p.id)};
  const img=el.querySelector("img");
@@ -548,7 +548,13 @@ function appendBatch(count=BATCH){
   const p=filtered[i];addToMasonry(cardElement(p,i),displayRatio(p)+29/Math.max(140,innerWidth/columnCount()));
   shownTotal++;lastShownIds.push(p.id);if(lastShownIds.length>160)lastShownIds=lastShownIds.slice(-160);
  }
- shown=end;appending=false;pruneDOM();updateMoreUI();});}
+ shown=end;appending=false;pruneDOM();updateMoreUI();preloadNext8();});}
+const preloadedThumbs=new Set();
+function preloadNext8(){const next=filtered.slice(shown,shown+8);if(!next.length)return;
+ const run=()=>{for(const p of next){if(preloadedThumbs.has(p.id))continue;preloadedThumbs.add(p.id);
+  const l=document.createElement("link");l.rel="preload";l.as="image";l.type="image/avif";
+  l.href="thumbs/"+p.category+"/"+p.id+"-360.avif";document.head.appendChild(l);}};
+ if("requestIdleCallback" in window)requestIdleCallback(run,{timeout:2000});else setTimeout(run,600);}
 function resetRender(){
  const s=$("q").value.trim();
  const qTokens=expandQuery(s);
@@ -660,7 +666,7 @@ $("dlg").addEventListener("close",clearPhotoParam);
 function openPhoto(id){const next=photos.find(p=>p.id==id);if(!next)return;
  if(current&&current.id!==next.id)relVisited.add(current.id);
  current=next;relVisited.add(current.id);
- const dimg=$("dimg");dimg.alt=current.title;
+ const dimg=$("dimg");dimg.alt=current.title;if(current.c)dimg.style.background="#"+current.c;
  /* instant open: show the card thumbnail (already in cache) first,
     then swap in the full photo when it arrives — no blank wait */
  const thumb="thumbs/"+current.category+"/"+current.id+"-360.webp",fullId=current.id;

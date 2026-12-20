@@ -4,7 +4,7 @@ const fs=require('fs'),path=require('path');
 const SITE='https://www.zaquna.online';
 const raw=JSON.parse(fs.readFileSync('data.json','utf8'));
 const photos=Array.isArray(raw[0])
- ? raw.map(a=>({id:a[0],category:a[1],title:a[2],tags:a[3],file:`photos/${a[1]}/${a[0]}.webp`,w:a[4],h:a[5]}))
+ ? raw.map(a=>({id:a[0],category:a[1],title:a[2],tags:a[3],file:`photos/${a[1]}/${a[0]}.webp`,w:a[4],h:a[5],c:a[6]}))
  : raw;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cap=s=>s.replace(/\b\w/g,c=>c.toUpperCase());
@@ -101,5 +101,5 @@ const urls=[`<url><loc>${SITE}/</loc><lastmod>${today}</lastmod><changefreq>dail
  ...photos.map(p=>`<url><loc>${SITE}/photo/${p.id}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority><image:image><image:loc>${SITE}/${p.file}</image:loc><image:title>${esc(p.title)}</image:title></image:image></url>`)];
 fs.writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>\n`);
 // compact data.json for fast first load (index.html supports both formats)
-fs.writeFileSync('data.json',JSON.stringify(photos.map(p=>[p.id,p.category,p.title,p.tags,p.w,p.h])));
+fs.writeFileSync('data.json',JSON.stringify(photos.map(p=>[p.id,p.category,p.title,p.tags,p.w,p.h,p.c||'ececec'])));
 console.log('seo pages:',photos.length,'categories:',Object.keys(byCat).length,'sitemap urls:',urls.length);
