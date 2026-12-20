@@ -189,7 +189,7 @@ footer{text-align:center;color:#666666;padding:30px 18px 10px;line-height:1.8}
 <p>Zaquna is a Pinterest-style photo library — any photo, any category, searchable: DP and model photos, fashion, wallpapers, nature, Islamic, AMOLED dark, cars, animals, architecture, food, travel, space and more. <span id="statPhotos"></span></p>
 <p>AI-generated images carry an <b>AI</b> label for transparency. Download free for personal use; check each photo before commercial use. No celebrity, logo or trademark images are published.</p></section>
 
-<dialog id="dlg"><div class="viewer" id="viewer"><img id="dimg" alt="Zaquna photo" decoding="async" draggable="false"><span class="vaillabel">AI photo</span>
+<dialog id="dlg"><div class="viewer" id="viewer"><img id="dimg" alt="Zaquna photo" decoding="async" fetchpriority="high" draggable="false"><span class="vaillabel">AI photo</span>
 <button type="button" class="vbtn vclose" aria-label="Back" onclick="closeViewer()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span><span class="vdot" aria-hidden="true"></span></button>
 <button type="button" class="vbtn vmore" id="vmoreBtn" aria-label="More options" aria-haspopup="menu" aria-expanded="false" onclick="toggleViewerMenu(event)"><span class="vdots" aria-hidden="true"><i></i><i></i><i></i></span><span>More</span></button>
 <div class="vmenu" id="viewerMenu" role="menu" aria-label="Photo options">
@@ -487,10 +487,10 @@ function markLoaded(img){img.classList.add("loaded");const ph=img.closest(".ph")
 const lazyObserver=("IntersectionObserver" in window)?new IntersectionObserver(entries=>{
  for(const e of entries){if(!e.isIntersecting)continue;const img=e.target;lazyObserver.unobserve(img);
   img.onload=()=>markLoaded(img);img.onerror=()=>markLoaded(img);
-  const pic=img.closest("picture");if(pic){const so=pic.querySelector("source[data-srcset]");if(so)so.srcset=so.dataset.srcset}
+  const pic=img.closest("picture");if(pic)pic.querySelectorAll("source[data-srcset]").forEach(so=>so.srcset=so.dataset.srcset);
   if(img.dataset.srcset)img.srcset=img.dataset.srcset;
   if(img.dataset.src)img.src=img.dataset.src;}
-},{rootMargin:"900px 0px",threshold:0.01}):null;
+},{rootMargin:"2200px 0px",threshold:0.01}):null;
 function columnCount(){const w=innerWidth;return w>=1400?5:w>=1050?4:w>=700?3:2}
 function buildColumns(){const n=columnCount();$("grid").innerHTML="";cols=[];colHeights=Array(n).fill(0);
  for(let i=0;i<n;i++){const d=document.createElement("div");d.className="col";$("grid").appendChild(d);cols.push(d)}}
@@ -507,12 +507,13 @@ function cardElement(p,i,forceEager){const w=p.w||736,h=p.h||1312;
  el.onclick=()=>openPhoto(p.id);el.addEventListener("touchstart",()=>prefetchFull(p),{passive:true});el.addEventListener("mouseenter",()=>prefetchFull(p));
  const eager=forceEager||shownTotal<12,saved=savedSet.has(p.id); /* first screen + related first batch load as one batch, both columns together */
  const th=p.file.replace(/^photos\//,"thumbs/").replace(/\.webp$/,"-360"),sizes="(max-width:699px) 50vw,(max-width:1049px) 33vw,(max-width:1399px) 25vw,300px";
- el.innerHTML=`<div class="ph" style="aspect-ratio:${w}/${h}"><picture><source type="image/avif" media="(max-width:699px)" ${eager?`srcset="${esc(th)}.avif 360w"`:`data-srcset="${esc(th)}.avif 360w"`} sizes="${sizes}"><img ${eager?`src="${esc(th)}.webp" srcset="${esc(th)}.webp 360w, ${esc(p.file)} ${w}w" fetchpriority="high"`:`data-src="${esc(th)}.webp" data-srcset="${esc(th)}.webp 360w, ${esc(p.file)} ${w}w"`} sizes="${sizes}" loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" alt="${esc(p.title)} — ${esc(p.category)} photo free download"></picture></div><div class="trow"><button type="button" class="dots" aria-label="Photo details">•••</button><span class="ctitle">${esc(p.title.split(" ").slice(0,3).join(" "))}</span></div>`;
+ const prio=forceEager?"low":(shownTotal<6?"high":"auto");
+ el.innerHTML=`<div class="ph" style="aspect-ratio:${w}/${h}"><picture><source type="image/avif" media="(max-width:699px)" ${eager?`srcset="${esc(th)}.avif 360w"`:`data-srcset="${esc(th)}.avif 360w"`} sizes="${sizes}"><source type="image/webp" media="(min-width:700px)" ${eager?`srcset="${esc(th)}.webp 360w, ${esc(p.file)} ${w}w"`:`data-srcset="${esc(th)}.webp 360w, ${esc(p.file)} ${w}w"`} sizes="${sizes}"><img ${eager?`src="${esc(th)}.webp" srcset="${esc(th)}.webp 360w"`:`data-src="${esc(th)}.webp" data-srcset="${esc(th)}.webp 360w"`} sizes="${sizes}" fetchpriority="${prio}" loading="${eager?"eager":"lazy"}" decoding="async" width="${w}" height="${h}" alt="${esc(p.title)} — ${esc(p.category)} photo free download"></picture></div><div class="trow"><button type="button" class="dots" aria-label="Photo details">•••</button><span class="ctitle">${esc(p.title.split(" ").slice(0,3).join(" "))}</span></div>`;
  el.querySelector(".dots").onclick=e=>{e.stopPropagation();openPhoto(p.id)};
  const img=el.querySelector("img");
  if(eager){if(img.complete&&img.naturalWidth)markLoaded(img);else{img.onload=()=>markLoaded(img);img.onerror=()=>markLoaded(img)}}
  else if(lazyObserver)lazyObserver.observe(img);
- else{img.onload=()=>markLoaded(img);img.onerror=()=>markLoaded(img);const pic=img.closest("picture");if(pic){const so=pic.querySelector("source[data-srcset]");if(so)so.srcset=so.dataset.srcset}if(img.dataset.srcset)img.srcset=img.dataset.srcset;img.src=img.dataset.src||p.file}
+ else{img.onload=()=>markLoaded(img);img.onerror=()=>markLoaded(img);const pic=img.closest("picture");if(pic)pic.querySelectorAll("source[data-srcset]").forEach(so=>so.srcset=so.dataset.srcset);if(img.dataset.srcset)img.srcset=img.dataset.srcset;img.src=img.dataset.src||p.file}
  return el}
 function adElement(){const el=document.createElement("div");el.className="ad";
  el.innerHTML="Ad space<small>Your ad here</small>";return el}
@@ -565,7 +566,7 @@ function resetRender(){
 function more(){appendBatch()}
 if("IntersectionObserver" in window){
  new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))appendBatch()},
- {rootMargin:"1400px 0px"}).observe($("sentinel"));
+ {rootMargin:"2600px 0px"}).observe($("sentinel"));
 }
 let resizeTimer,lastCols=columnCount();
 addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{
@@ -649,7 +650,7 @@ function renderRelated(){
  relList=relatedFor(current);relShown=0;buildRelColumns();appendRelated();}
 if("IntersectionObserver" in window){
  new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&$("dlg").open)appendRelated()},
- {root:$("dlg"),rootMargin:"800px 0px"}).observe($("relSentinel"));
+ {root:$("dlg"),rootMargin:"1800px 0px"}).observe($("relSentinel"));
 }
 /* Never keep ?photo= in the URL: refresh must stay on home, not reopen
    the last viewed photo. Share links use /photo/<id> pages instead. */
@@ -659,8 +660,18 @@ $("dlg").addEventListener("close",clearPhotoParam);
 function openPhoto(id){const next=photos.find(p=>p.id==id);if(!next)return;
  if(current&&current.id!==next.id)relVisited.add(current.id);
  current=next;relVisited.add(current.id);
- const dimg=$("dimg");dimg.classList.add("blurup");dimg.onload=()=>dimg.classList.remove("blurup");dimg.onerror=()=>dimg.classList.remove("blurup");
- dimg.src=current.file;dimg.alt=current.title;if(dimg.complete&&dimg.naturalWidth)dimg.classList.remove("blurup");
+ const dimg=$("dimg");dimg.alt=current.title;
+ /* instant open: show the card thumbnail (already in cache) first,
+    then swap in the full photo when it arrives — no blank wait */
+ const thumb="thumbs/"+current.category+"/"+current.id+"-360.webp",fullId=current.id;
+ dimg.classList.remove("blurup");dimg.src=thumb;
+ const full=new Image();full.decoding="async";full.fetchPriority="high";
+ full.onload=()=>{if(current&&current.id===fullId){dimg.src=current.file;dimg.classList.remove("blurup")}};
+ full.onerror=()=>{if(current&&current.id===fullId)dimg.src=current.file};
+ full.src=current.file;
+ /* prefetch neighbours so swipe is instant too */
+ setTimeout(()=>{const list=filtered.length?filtered:photos;const i=list.findIndex(p=>p.id===fullId);
+  if(i>=0){[list[(i+1)%list.length],list[(i-1+list.length)%list.length]].forEach(p=>p&&prefetchFull(p))}},350);
  if(current.w&&current.h)$("dimg").style.aspectRatio=current.w+"/"+current.h;
  closeViewerMenu();
  $("dtitle").textContent=current.title;const isAI=current.category!=="emoji";document.querySelector(".vaillabel").style.display=isAI?"":"none";document.querySelector(".ailabel").textContent=isAI?"AI photo · AI-generated image — labelled for transparency.":"Emoji artwork (Noto Color Emoji) · Free download.";
@@ -672,7 +683,9 @@ function openPhoto(id){const next=photos.find(p=>p.id==id);if(!next)return;
  $("dpage").href="photo/"+current.id;signal(current,3);
  closeComments();renderSave();renderLike();renderComments();
  if(!$("dlg").open)$("dlg").showModal();
- $("dlg").scrollTop=0;renderRelated();
+ $("dlg").scrollTop=0;
+ /* related list is heavy to rank: let the photo paint first */
+ requestAnimationFrame(()=>setTimeout(()=>{if($("dlg").open)renderRelated()},0));
  clearPhotoParam();}
 function stepPhoto(d){const list=filtered.length?filtered:photos;let i=list.findIndex(p=>p.id===current.id);
  if(i<0)i=0;const n=list[(i+d+list.length)%list.length];if(n)openPhoto(n.id)}
