@@ -127,6 +127,7 @@ dialog{border:0;border-radius:26px;padding:0;max-width:min(760px,100vw);width:76
 .detail .dtags{margin:3px 0 0;color:#555555;font-size:12.5px;font-weight:500;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .detail .ailabel{margin:5px 0 0;color:#767676;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .detail .pagelink{display:inline-block;margin-top:5px;color:#111;font-weight:700;font-size:12.5px}
+.detail h2{cursor:pointer}.detail h2 .chev{font-size:13px;color:#f97316;font-weight:800;margin-left:6px}.detailExtra{display:none}.detailExtra.open{display:block}
 .csheetbg{position:fixed;inset:0;z-index:118;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s}
 .csheetbg.open{opacity:1;pointer-events:auto}
 .comments{position:fixed;left:0;right:0;bottom:0;z-index:120;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);padding:16px 18px calc(16px + env(safe-area-inset-bottom));max-height:72dvh;overflow-y:auto;transform:translateY(110%);visibility:hidden;transition:transform .3s ease,visibility .3s}
@@ -206,10 +207,12 @@ footer{text-align:center;color:#666666;padding:30px 18px 10px;line-height:1.8}
 <button type="button" class="actbtn sharebtn" onclick="sharePhoto()" aria-label="Share"><span class="aic" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="url(#shareGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="shareGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs><path d="M21.5 2.8 10.6 13.7"/><path d="M21.5 2.8 14.9 21.2l-4.3-7.5L3 9.4z"/></svg></span><span>Share</span></button>
 <button type="button" class="actbtn commentbtn" id="commentBtn" onclick="focusComment()" aria-label="Comment"><span class="aic" aria-hidden="true"><svg viewBox="0 0 24 24" width="33" height="33" fill="none" stroke="url(#commentGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="commentGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><path d="M21 11.6c0 4.5-4 8.1-9 8.1-1 0-2-.15-2.9-.43L4 20.6l1.5-3.9C4.55 15.4 4 13.6 4 11.6 4 7.1 8 3.5 12 3.5s9 3.6 9 8.1z"/><circle cx="8.2" cy="11.6" r="1.15" fill="#c026d3" stroke="none"/><circle cx="12" cy="11.6" r="1.15" fill="#c026d3" stroke="none"/><circle cx="15.8" cy="11.6" r="1.15" fill="#c026d3" stroke="none"/></svg><span class="cnt" id="commentCount"></span></span><span>Comment</span></button>
 </div>
-<h2 id="dtitle"></h2>
+<h2 id="dtitle" role="button" tabindex="0" aria-expanded="false" aria-controls="detailExtra" title="Photo details" onclick="toggleDetailExtra()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDetailExtra()}"></h2>
+<div class="detailExtra" id="detailExtra">
 <p class="dmeta" id="dmeta"></p>
 <p class="dtags" id="dtags"></p>
 <p class="ailabel">AI photo · AI-generated image — labelled for transparency.</p>
+</div>
 <a class="pagelink" id="dpage" href="#">Open photo page</a>
 <div class="csheetbg" id="commentBg" onclick="closeComments()"></div>
 <div class="comments" id="comments" role="dialog" aria-label="Comments">
@@ -686,7 +689,7 @@ function openPhoto(id){const next=photos.find(p=>p.id==id);if(!next)return;
   if(i>=0){[list[(i+1)%list.length],list[(i-1+list.length)%list.length]].forEach(p=>p&&prefetchFull(p))}},350);
  if(current.w&&current.h)$("dimg").style.aspectRatio=current.w+"/"+current.h;
  closeViewerMenu();
- $("dtitle").textContent=current.title;const isAI=current.category!=="emoji";document.querySelector(".vaillabel").style.display=isAI?"":"none";document.querySelector(".ailabel").textContent=isAI?"AI photo · AI-generated image — labelled for transparency.":"Emoji artwork (Noto Color Emoji) · Free download.";
+ $("dtitle").innerHTML="";$("dtitle").append(document.createTextNode(current.title));const _ch=document.createElement("span");_ch.className="chev";_ch.textContent="▾";$("dtitle").append(_ch);$("detailExtra").classList.remove("open");$("dtitle").setAttribute("aria-expanded","false");const isAI=current.category!=="emoji";document.querySelector(".vaillabel").style.display=isAI?"":"none";document.querySelector(".ailabel").textContent=isAI?"AI photo · AI-generated image — labelled for transparency.":"Emoji artwork (Noto Color Emoji) · Free download.";
  const catLabel=current.category?current.category.charAt(0).toUpperCase()+current.category.slice(1):"";
  $("dmeta").textContent=[catLabel,(current.w&&current.h)?current.w+"×"+current.h:"","Free download"].filter(Boolean).join(" · ");
  const seenTags=new Set(),cleanTags=[];
@@ -703,6 +706,7 @@ function stepPhoto(d){const list=filtered.length?filtered:photos;let i=list.find
  if(i<0)i=0;const n=list[(i+d+list.length)%list.length];if(n)openPhoto(n.id)}
 /* Three-dot menu (Download / Share / Report). No fullscreen button:
    tapping the photo never zooms — Back and More always stay visible. */
+function toggleDetailExtra(){const x=$("detailExtra"),o=x.classList.toggle("open");$("dtitle").setAttribute("aria-expanded",o?"true":"false");const c=document.querySelector("#dtitle .chev");if(c)c.textContent=o?"▴":"▾"}
 function closeViewerMenu(){const m=$("viewerMenu");if(m)m.classList.remove("open");
  const b=$("vmoreBtn");if(b)b.setAttribute("aria-expanded","false");}
 function toggleViewerMenu(e){if(e)e.stopPropagation();
