@@ -101,5 +101,5 @@ const urls=[`<url><loc>${SITE}/</loc><lastmod>${today}</lastmod><changefreq>dail
  ...photos.map(p=>`<url><loc>${SITE}/photo/${p.id}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority><image:image><image:loc>${SITE}/${p.file}</image:loc><image:title>${esc(p.title)}</image:title></image:image></url>`)];
 fs.writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>\n`);
 // compact data.json for fast first load (index.html supports both formats)
-fs.writeFileSync('data.json',JSON.stringify(photos.map(p=>[p.id,p.category,p.title,p.tags,p.w,p.h,p.c||'ececec'])));
+fs.writeFileSync('data.json',JSON.stringify(photos.map(p=>[p.id,p.category,p.title,p.tags,p.w,p.h,p.c||'eee'])));
 console.log('seo pages:',photos.length,'categories:',Object.keys(byCat).length,'sitemap urls:',urls.length);
